@@ -4,6 +4,7 @@ import { sizeSchema } from './catalog';
 import { DomainError } from './errors';
 import { localizedTextSchema } from './localized';
 import { Money, moneySchema } from './money';
+import { secretEquals } from './secret';
 
 export const orderStatusSchema = z.enum(['pending', 'confirmed', 'in_production', 'shipped', 'delivered', 'cancelled']);
 export type OrderStatus = z.infer<typeof orderStatusSchema>;
@@ -94,13 +95,8 @@ export class Order {
     return Money.fromData(this.data.total);
   }
 
-  /** Compares in constant time so the token cannot be guessed character by character. */
   isTrackedBy(token: string): boolean {
-    const expected = this.data.trackingToken;
-    if (token.length !== expected.length) return false;
-    let diff = 0;
-    for (let i = 0; i < expected.length; i++) diff |= expected.charCodeAt(i) ^ token.charCodeAt(i);
-    return diff === 0;
+    return secretEquals(this.data.trackingToken, token);
   }
 
   canMoveTo(next: OrderStatus): boolean {

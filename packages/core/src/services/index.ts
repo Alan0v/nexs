@@ -1,3 +1,4 @@
 export * from './catalog-service';
 export * from './payment-registry';
 export * from './checkout-service';
+export * from './custom-request-service';

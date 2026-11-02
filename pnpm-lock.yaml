@@ -279,6 +279,9 @@ importers:
       '@nexs/config':
         specifier: workspace:*
         version: link:../config
+      '@nexs/stitch':
+        specifier: workspace:*
+        version: link:../stitch
       zod:
         specifier: ^4.6.7
         version: 4.6.7

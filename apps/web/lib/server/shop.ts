@@ -1,11 +1,13 @@
 import 'server-only';
 import { cookies } from 'next/headers';
 import { brand, getRegion, regionIdSchema, type RegionId } from '@nexs/config';
-import { CatalogService, CheckoutService, OrderTrackingService, PaymentRegistry } from '@nexs/core';
+import { CatalogService, CheckoutService, CustomRequestService, OrderTrackingService, PaymentRegistry } from '@nexs/core';
 import {
   CashOnDeliveryProvider,
   FlatRateShipping,
   InMemoryCatalogRepository,
+  InMemoryCustomRequestRepository,
+  InMemoryFileStorage,
   InMemoryOrderRepository,
   LogNotifier,
   RandomIds,
@@ -34,6 +36,15 @@ export const checkout = new CheckoutService({
 });
 
 export const tracking = new OrderTrackingService(orderRepo);
+
+export const customRequests = new CustomRequestService({
+  requests: new InMemoryCustomRequestRepository(),
+  catalog: catalogRepo,
+  files: new InMemoryFileStorage(),
+  notifier: new LogNotifier(),
+  clock: new SystemClock(),
+  ids: new RandomIds(),
+});
 
 export const REGION_COOKIE = 'nexs-region';
 const DEFAULT_REGION: RegionId = 'iraq-krg';

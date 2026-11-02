@@ -1,7 +1,7 @@
 // Ports: what the application needs from the outside world. Adapters implement them
 // (in-memory now, Firestore and real payment providers later); services depend only on these.
 import type { PaymentMethodId, RegionId } from '@nexs/config';
-import type { Cart, Category, Money, Order, Product, Yarn } from '../domain';
+import type { Cart, Category, CustomRequest, Money, Order, Product, Yarn } from '../domain';
 
 export interface CatalogRepository {
   listCategories(): Promise<Category[]>;
@@ -34,8 +34,23 @@ export interface ShippingCalculator {
   quote(region: RegionId, cart: Cart): Money;
 }
 
+export interface CustomRequestRepository {
+  save(request: CustomRequest): Promise<void>;
+  findByNumber(number: string): Promise<CustomRequest | null>;
+  /** Next human-readable request number, e.g. CR-000012. */
+  nextNumber(): Promise<string>;
+}
+
+/** Private file store (shopper uploads). Files are never public; the app serves them after checking access. */
+export interface FileStorage {
+  put(key: string, bytes: Uint8Array, contentType: string): Promise<void>;
+  get(key: string): Promise<{ bytes: Uint8Array; contentType: string } | null>;
+  exists(key: string): Promise<boolean>;
+}
+
 export interface Notifier {
   orderPlaced(order: Order): Promise<void>;
+  customRequestSubmitted(request: CustomRequest): Promise<void>;
 }
 
 export interface Clock {

@@ -5,3 +5,5 @@ export * from './catalog';
 export * from './cart';
 export * from './order';
 export * from './phone';
+export * from './secret';
+export * from './custom-request';

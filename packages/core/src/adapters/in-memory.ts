@@ -1,5 +1,5 @@
-import type { Category, Order, Product, Yarn } from '../domain';
-import type { CatalogRepository, OrderRepository } from '../ports';
+import type { Category, CustomRequest, Order, Product, Yarn } from '../domain';
+import type { CatalogRepository, CustomRequestRepository, FileStorage, OrderRepository } from '../ports';
 
 /** Catalogue held in memory, built from seed data. Stands in for Firestore until the admin feeds it. */
 export class InMemoryCatalogRepository implements CatalogRepository {
@@ -46,5 +46,41 @@ export class InMemoryOrderRepository implements OrderRepository {
   async nextNumber() {
     this.counter += 1;
     return `NX-${String(this.counter).padStart(6, '0')}`;
+  }
+}
+
+/** Custom requests held in memory. Lost on restart: for development and tests only. */
+export class InMemoryCustomRequestRepository implements CustomRequestRepository {
+  private readonly requests = new Map<string, CustomRequest>();
+  private counter = 0;
+
+  async save(request: CustomRequest) {
+    this.requests.set(request.number, request);
+  }
+
+  async findByNumber(number: string) {
+    return this.requests.get(number) ?? null;
+  }
+
+  async nextNumber() {
+    this.counter += 1;
+    return `CR-${String(this.counter).padStart(6, '0')}`;
+  }
+}
+
+/** Files held in memory. Lost on restart: swap for Cloud Storage for Firebase. */
+export class InMemoryFileStorage implements FileStorage {
+  private readonly files = new Map<string, { bytes: Uint8Array; contentType: string }>();
+
+  async put(key: string, bytes: Uint8Array, contentType: string) {
+    this.files.set(key, { bytes: bytes.slice(), contentType });
+  }
+
+  async get(key: string) {
+    return this.files.get(key) ?? null;
+  }
+
+  async exists(key: string) {
+    return this.files.has(key);
   }
 }

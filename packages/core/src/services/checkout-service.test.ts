@@ -22,7 +22,7 @@ function checkout() {
     orders,
     shipping: new FlatRateShipping(),
     payments: new PaymentRegistry([new CashOnDeliveryProvider(), new WhatsAppProvider('+964 750 000 0000')]),
-    notifier: { orderPlaced: async () => {} },
+    notifier: { orderPlaced: async () => {}, customRequestSubmitted: async () => {} },
     clock: { now: () => new Date('2026-11-02T10:00:00Z') },
     ids: { next: () => `id-${String(++n).padStart(30, '0')}` },
   });
