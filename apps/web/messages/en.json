@@ -1,0 +1,128 @@
+{
+  "site": {
+    "title": "Nexş",
+    "description": "Handmade crochet clothing."
+  },
+  "localeSwitcher": {
+    "label": "Language"
+  },
+  "announce": {
+    "one": "Every piece is handmade to order",
+    "two": "Pay on delivery, by card or on WhatsApp",
+    "three": "Design your own piece in the studio",
+    "label": "Announcements"
+  },
+  "nav": {
+    "new": "New in",
+    "shop": "Shop",
+    "studio": "Custom studio",
+    "story": "Our story",
+    "search": "Search",
+    "searchPlaceholder": "Search cardigans, tops, bags…",
+    "account": "Account",
+    "bag": "Bag",
+    "menu": "Menu",
+    "main": "Main"
+  },
+  "hero": {
+    "eyebrow": "Drop 01 · Handmade crochet",
+    "title": "Made by hand, one stitch at a time.",
+    "body": "Crochet pieces made to order in your size and colour. Pick one from the drop, or design your own down to the last stitch.",
+    "ctaShop": "Shop the drop",
+    "ctaDesign": "Design your own",
+    "chip": "Nexş · Drop 01"
+  },
+  "categories": {
+    "title": "Shop by category",
+    "custom": "Your design"
+  },
+  "listing": {
+    "title": "New in",
+    "all": "All",
+    "sort": "Sort",
+    "sortFeatured": "Featured",
+    "sortLow": "Price: low to high",
+    "sortHigh": "Price: high to low",
+    "resultsWord": "results",
+    "noResults": "No pieces match your search.",
+    "filter": "Filter by category"
+  },
+  "product": {
+    "quickAdd": "Quick add",
+    "addToBag": "Add to bag",
+    "added": "Added to bag",
+    "badgeNew": "New",
+    "badgeMadeToOrder": "Made to order",
+    "badgeOneOfAKind": "One of a kind",
+    "size": "Size",
+    "colour": "Colour",
+    "customSize": "Custom",
+    "customise": "Customise this piece",
+    "view": "View",
+    "oneSize": "One size",
+    "save": "Save",
+    "material": "Material"
+  },
+  "studio": {
+    "eyebrow": "Custom studio",
+    "title": "Change every stitch.",
+    "body": "Start from any piece or a blank pattern. Pick the yarn, give us your measurements, and edit the chart down to a single stitch. We make it by hand.",
+    "cta": "Open the studio",
+    "hint": "Drag across the sweater to recolour stitches.",
+    "reset": "Reset",
+    "canvas": "Stitch editor",
+    "count": "{done} / {total} sts",
+    "soon": "The full studio opens in a later release."
+  },
+  "process": {
+    "title": "How a custom piece is made",
+    "step1": "Take your measurements",
+    "step2": "Choose yarn and stitches",
+    "step3": "We crochet it by hand",
+    "meta1": "Chest · waist · hips · length",
+    "meta2": "Yarn · colour · stitch",
+    "meta3": "Hook · hands · time"
+  },
+  "usp": {
+    "handmade": "Handmade to order",
+    "measured": "Made to your measurements",
+    "payment": "Cash on delivery, card or WhatsApp",
+    "delivery": "Delivery in Iraq, Turkey and abroad"
+  },
+  "footer": {
+    "title": "Join the next drop",
+    "body": "One email when a new drop opens. Nothing else.",
+    "email": "Email address",
+    "cta": "Notify me",
+    "shop": "Shop",
+    "help": "Help",
+    "sizing": "Size guide",
+    "care": "Care",
+    "shipping": "Delivery",
+    "faq": "Questions",
+    "about": "About",
+    "contact": "Contact",
+    "pay": "Ways to pay",
+    "payCod": "Cash on delivery",
+    "payCard": "Card",
+    "payWhatsapp": "WhatsApp",
+    "concept": "Concept only: nothing was sent.",
+    "legal": "© 2026 Nexş · Concept, sample products and prices",
+    "draft": "Translations are drafts for native review"
+  },
+  "cart": {
+    "title": "Your bag",
+    "empty": "Your bag is empty.",
+    "subtotal": "Subtotal",
+    "checkout": "Checkout",
+    "note": "Delivery and payment are chosen at checkout.",
+    "remove": "Remove",
+    "checkoutSoon": "Checkout is the next screen to design.",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity"
+  },
+  "common": {
+    "close": "Close",
+    "skip": "Skip to content"
+  }
+}

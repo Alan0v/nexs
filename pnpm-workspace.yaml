@@ -1,0 +1,25 @@
+packages:
+  - apps/*
+  - packages/*
+
+# pnpm 11+ blocks dependency build scripts unless listed here.
+# None of these are needed for the foundation (firebase-tools native extras only).
+allowBuilds:
+  '@firebase/util': false
+  '@parcel/watcher': false
+  '@swc/core': false
+  protobufjs: false
+  re2: false
+
+minimumReleaseAgeExclude:
+  - '@firebase/auth-compat@0.6.14'
+  - '@firebase/auth@1.13.9'
+  - '@firebase/crashlytics@0.1.0'
+  - '@firebase/firestore-compat@0.4.17'
+  - '@firebase/firestore@4.19.1'
+  - '@next/eslint-plugin-next@16.4.4'
+  - '@vitest/mocker@5.1.0'
+  - eslint-config-next@16.4.4
+  - firebase@13.2.0
+  - next@16.4.4
+  - vitest@5.1.0

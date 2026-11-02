@@ -1,0 +1,12 @@
+rules_version = '2';
+
+// Deny ALL client access by default.
+// Uploads and downloads go through the Next.js server (Admin SDK, signed URLs),
+// which bypasses these rules. Open specific paths here only if client access is needed.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

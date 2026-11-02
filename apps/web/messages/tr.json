@@ -1,0 +1,131 @@
+{
+  "_meta": {
+    "reviewed": false
+  },
+  "site": {
+    "title": "Nexş",
+    "description": "El yapımı tığ işi giysiler."
+  },
+  "localeSwitcher": {
+    "label": "Dil"
+  },
+  "announce": {
+    "one": "Her parça sipariş üzerine el yapımıdır",
+    "two": "Kapıda ödeme, kartla veya WhatsApp üzerinden ödeme",
+    "three": "Kendi parçanızı stüdyoda tasarlayın",
+    "label": "Duyurular"
+  },
+  "nav": {
+    "new": "Yeni gelenler",
+    "shop": "Mağaza",
+    "studio": "Özel stüdyo",
+    "story": "Hikayemiz",
+    "search": "Ara",
+    "searchPlaceholder": "Hırka, bluz, çanta ara…",
+    "account": "Hesabım",
+    "bag": "Sepet",
+    "menu": "Menü",
+    "main": "Ana gezinme"
+  },
+  "hero": {
+    "eyebrow": "Koleksiyon 01 · El yapımı tığ işi",
+    "title": "El yapımı, ilmek ilmek.",
+    "body": "Bedeninize ve renginize göre sipariş üzerine üretilen tığ işi parçalar. Koleksiyondan bir parça seçin ya da son ilmeğine kadar kendi tasarımınızı yapın.",
+    "ctaShop": "Koleksiyonu incele",
+    "ctaDesign": "Kendi tasarımınızı yapın",
+    "chip": "Nexş · Koleksiyon 01"
+  },
+  "categories": {
+    "title": "Kategoriye göre alışveriş",
+    "custom": "Sizin tasarımınız"
+  },
+  "listing": {
+    "title": "Yeni gelenler",
+    "all": "Tümü",
+    "sort": "Sırala",
+    "sortFeatured": "Öne çıkanlar",
+    "sortLow": "Fiyat: düşükten yükseğe",
+    "sortHigh": "Fiyat: yüksekten düşüğe",
+    "resultsWord": "sonuç",
+    "noResults": "Aramanızla eşleşen parça bulunamadı.",
+    "filter": "Kategoriye göre filtrele"
+  },
+  "product": {
+    "quickAdd": "Hızlı ekle",
+    "addToBag": "Sepete ekle",
+    "added": "Sepete eklendi",
+    "badgeNew": "Yeni",
+    "badgeMadeToOrder": "Siparişe özel",
+    "badgeOneOfAKind": "Tek örnek",
+    "size": "Beden",
+    "colour": "Renk",
+    "customSize": "Özel ölçü",
+    "customise": "Bu parçayı kişiselleştirin",
+    "view": "Görüntüle",
+    "oneSize": "Tek beden",
+    "save": "Kaydet",
+    "material": "Malzeme"
+  },
+  "studio": {
+    "eyebrow": "Özel stüdyo",
+    "title": "Her ilmeği değiştirin.",
+    "body": "Herhangi bir parçadan ya da boş bir desenden başlayın. İpliği seçin, ölçülerinizi bize iletin ve şemayı tek bir ilmeğe kadar düzenleyin. Her şeyi elle üretiyoruz.",
+    "cta": "Stüdyoyu açın",
+    "hint": "İlmekleri yeniden boyamak için kazağın üzerinde sürükleyin.",
+    "reset": "Sıfırla",
+    "canvas": "İlmek editörü",
+    "count": "{done} / {total} ilmek",
+    "soon": "Tam stüdyo sonraki sürümde açılacak."
+  },
+  "process": {
+    "title": "Özel bir parça nasıl üretilir",
+    "step1": "Ölçülerinizi girin",
+    "step2": "İplik ve ilmekleri seçin",
+    "step3": "Parçanızı elle örüyoruz",
+    "meta1": "Göğüs · bel · kalça · boy",
+    "meta2": "İplik · renk · ilmek",
+    "meta3": "Tığ · eller · zaman"
+  },
+  "usp": {
+    "handmade": "Siparişe özel el yapımı",
+    "measured": "Ölçülerinize göre üretim",
+    "payment": "Kapıda ödeme, kart veya WhatsApp",
+    "delivery": "Irak, Türkiye ve yurt dışına teslimat"
+  },
+  "footer": {
+    "title": "Sıradaki koleksiyondan haberdar olun",
+    "body": "Yeni bir koleksiyon açıldığında tek bir e-posta. Başka hiçbir şey.",
+    "email": "E-posta adresi",
+    "cta": "Bana haber verin",
+    "shop": "Mağaza",
+    "help": "Yardım",
+    "sizing": "Beden rehberi",
+    "care": "Bakım",
+    "shipping": "Teslimat",
+    "faq": "Sorular",
+    "about": "Hakkımızda",
+    "contact": "İletişim",
+    "pay": "Ödeme yöntemleri",
+    "payCod": "Kapıda ödeme",
+    "payCard": "Kart",
+    "payWhatsapp": "WhatsApp",
+    "concept": "Yalnızca konsept: hiçbir şey gönderilmedi.",
+    "legal": "© 2026 Nexş · Konsept, örnek ürünler ve fiyatlar",
+    "draft": "Çeviriler, ana dili konuşanlarca gözden geçirilmek üzere taslaktır"
+  },
+  "cart": {
+    "title": "Sepetiniz",
+    "empty": "Sepetiniz boş.",
+    "subtotal": "Ara toplam",
+    "checkout": "Ödemeye geç",
+    "note": "Teslimat ve ödeme yöntemi ödeme adımında seçilir.",
+    "remove": "Kaldır",
+    "checkoutSoon": "Ödeme, tasarlanacak bir sonraki ekrandır.",
+    "decrease": "Adedi azalt",
+    "increase": "Adedi artır"
+  },
+  "common": {
+    "close": "Kapat",
+    "skip": "İçeriğe geç"
+  }
+}

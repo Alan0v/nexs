@@ -1,0 +1,131 @@
+{
+  "_meta": {
+    "reviewed": false
+  },
+  "site": {
+    "title": "Nexş",
+    "description": "Cilên krochet ên bi dest çêkirî."
+  },
+  "localeSwitcher": {
+    "label": "Ziman"
+  },
+  "announce": {
+    "one": "Her perçe li gorî fermanê bi destan tê çêkirin.",
+    "two": "Dema teslîmê bidin, bi kartê an jî bi WhatsApp.",
+    "three": "Perçeya xwe li stûdyoyê dîzayn bikin.",
+    "label": "Daxuyanî"
+  },
+  "nav": {
+    "new": "Nûtirîn",
+    "shop": "Dikan",
+    "studio": "Stûdyoya taybet",
+    "story": "Çîroka me",
+    "search": "Lêgerîn",
+    "searchPlaceholder": "Li kardîgan, bluz û çantan bigerin…",
+    "account": "Hesab",
+    "bag": "Sele",
+    "menu": "Menû",
+    "main": "Navîgasyona sereke"
+  },
+  "hero": {
+    "eyebrow": "Kolleksiyon 01 · Çinîna destçêkirî",
+    "title": "Destçêkirî, girê bi girê.",
+    "body": "Perçeyên çinînê li gorî mezinahî û rengê we tên çêkirin. Yekî ji kolleksiyonê hilbijêrin, an jî perçeya xwe heta girê dawîn dîzayn bikin.",
+    "ctaShop": "Kolleksiyonê bikirin",
+    "ctaDesign": "Ya xwe dîzayn bikin",
+    "chip": "Nexş · Kolleksiyon 01"
+  },
+  "categories": {
+    "title": "Li gorî kategoriyê bikirin",
+    "custom": "Dîzayna we"
+  },
+  "listing": {
+    "title": "Nûtirîn",
+    "all": "Hemû",
+    "sort": "Rêzkirin",
+    "sortFeatured": "Yên bijartî",
+    "sortLow": "Biha: ji kêm ber bi zêde",
+    "sortHigh": "Biha: ji zêde ber bi kêm",
+    "resultsWord": "encam",
+    "noResults": "Ji bo lêgerîna we perçe nehatin dîtin.",
+    "filter": "Li gorî kategoriyê fîltre bikin"
+  },
+  "product": {
+    "quickAdd": "Zêdekirina bilez",
+    "addToBag": "Li selê zêde bikin",
+    "added": "Li selê hate zêdekirin",
+    "badgeNew": "Nû",
+    "badgeMadeToOrder": "Li gorî fermanê tê çêkirin",
+    "badgeOneOfAKind": "Tenê yek heye",
+    "size": "Mezinahî",
+    "colour": "Reng",
+    "customSize": "Mezinahiya taybet",
+    "customise": "Vê perçeyê taybet bikin",
+    "view": "Binêrin",
+    "oneSize": "Yek qebare",
+    "save": "Tomar bike",
+    "material": "Materyal"
+  },
+  "studio": {
+    "eyebrow": "Stûdyoya taybet",
+    "title": "Her girêyê biguherîne.",
+    "body": "Ji her perçeyekê an jî nexşeyeke vala dest pê bikin. Rîsê hilbijêrin, pîvanên xwe ji me re bişînin û nexşeyê heta girekî tenê biguherînin. Em bi destan çêdikin.",
+    "cta": "Stûdyoyê vekin",
+    "hint": "Ji bo guhertina rengê girêyan, li ser pulover bikişînin.",
+    "reset": "Ji nû ve saz bike",
+    "canvas": "Edîtora girêyan",
+    "count": "{done} / {total} gir",
+    "soon": "Stûdyoya tevahî di guhertoyeke pêşerojê de vedibe."
+  },
+  "process": {
+    "title": "Perçeyek taybet çawa tê çêkirin",
+    "step1": "Pîvanên xwe bidin",
+    "step2": "Rîs û girêyan hilbijêrin",
+    "step3": "Em bi destan dicinînin",
+    "meta1": "Sîng · navik · hip · dirêjî",
+    "meta2": "Rîs · reng · gir",
+    "meta3": "Çengel · dest · dem"
+  },
+  "usp": {
+    "handmade": "Li gorî fermanê, bi destan çêkirî",
+    "measured": "Li gorî pîvanên we hatiye çêkirin",
+    "payment": "Dema teslîmê, bi kartê an jî WhatsApp",
+    "delivery": "Şandin li Îraqê, Tirkiyê û derveyî welat"
+  },
+  "footer": {
+    "title": "Beşdarî kolleksiyona bê bibin",
+    "body": "Emaileke dema kolleksiyoneke nû vedibe. Tiştekî din tune.",
+    "email": "Navnîşana e-nameyê",
+    "cta": "Min agahdar bikin",
+    "shop": "Dikan",
+    "help": "Alîkarî",
+    "sizing": "Rêbera mezinahiyê",
+    "care": "Lênêrîn",
+    "shipping": "Şandin",
+    "faq": "Pirs",
+    "about": "Derbarê me",
+    "contact": "Têkilî",
+    "pay": "Rêyên dayînê",
+    "payCod": "Nexd dema teslîmê",
+    "payCard": "Kart",
+    "payWhatsapp": "WhatsApp",
+    "concept": "Tenê konsept: tiştek nehat şandin.",
+    "legal": "© 2026 Nexş · Konsept, berhem û bihayên nimûne",
+    "draft": "Wergêr pêşnûme ne, ji bo kontrolkirina axaftvanên xwemalî"
+  },
+  "cart": {
+    "title": "Selê we",
+    "empty": "Selê we vala ye.",
+    "subtotal": "Berhevok",
+    "checkout": "Temamkirina fermanê",
+    "note": "Şandin û dayîn di dema temamkirina fermanê de tên hilbijartin.",
+    "remove": "Rakirin",
+    "checkoutSoon": "Temamkirina fermanê dîmena din a ku dê were sêwirandin e.",
+    "decrease": "Hejmarê kêm bike",
+    "increase": "Hejmarê zêde bike"
+  },
+  "common": {
+    "close": "Bigire",
+    "skip": "Biçe naverokê"
+  }
+}

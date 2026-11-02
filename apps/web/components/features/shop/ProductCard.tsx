@@ -1,0 +1,118 @@
+'use client';
+
+import type { CSSProperties } from 'react';
+import { useTranslations } from 'next-intl';
+import type { Product } from '@nexs/core';
+import { HeartIcon } from '@/components/ui/icons';
+import { IconButton } from '@/components/ui/IconButton';
+import { useAddToBag } from '@/components/features/cart/use-add-to-bag';
+import { Link } from '@/i18n/navigation';
+import { gsap } from '@/lib/motion/gsap';
+import { motionAllowed } from '@/lib/motion/use-motion';
+import { tint } from '@/lib/shop/color';
+import { useShopText } from '@/lib/shop/use-shop-text';
+import { useUiStore } from '@/lib/stores/ui-store';
+import { useWishStore } from '@/lib/stores/wish-store';
+import { ProductArt } from './ProductArt';
+import { ProductBadges } from './ProductBadges';
+import { useShop } from './ShopProvider';
+import { useSizeLabel } from './use-size-label';
+
+const view = 'absolute inset-0 grid place-items-center transition-[opacity,transform,rotate,scale] duration-[600ms] ease-expo';
+
+/** A listing card: two colourway views that swap on hover, wishlist, quick view and quick add. */
+export function ProductCard({ product, hidden }: { product: Product; hidden: boolean }) {
+  const t = useTranslations('product');
+  const { yarnById } = useShop();
+  const { text, price, categoryName } = useShopText();
+  const sizeLabel = useSizeLabel();
+  const addToBag = useAddToBag();
+  const openQuickView = useUiStore((s) => s.openQuickView);
+  const saved = useWishStore((s) => s.ids.includes(product.id));
+  const toggleWish = useWishStore((s) => s.toggle);
+
+  const { colorways, sizes, name } = product.data;
+  const first = colorways[0]!;
+  const second = colorways[1] ?? first;
+  const hexOf = (yarnId: string) => yarnById.get(yarnId)?.hex;
+  const label = text(name);
+
+  return (
+    <article
+      hidden={hidden}
+      data-card
+      data-testid="product-card"
+      data-category={product.data.categoryId}
+      data-flip-id={product.id}
+      className="group/card grid min-w-0 content-start gap-3"
+    >
+      <div
+        className="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-sunk transition-colors duration-500 ease-expo group-hover/card:bg-[var(--tint)]"
+        style={{ '--tint': tint(hexOf(second.yarnId) ?? 'transparent', 22) } as CSSProperties}
+      >
+        <button type="button" aria-label={`${t('view')}: ${label}`} onClick={() => openQuickView(product.id)} className="absolute inset-0 z-[1] cursor-pointer border-0 bg-transparent" />
+        <ProductBadges badges={product.data.badges} className="absolute start-3 top-3 z-[2] pointer-events-none" />
+        <IconButton
+          label={`${t('save')}: ${label}`}
+          aria-pressed={saved}
+          onClick={(e) => {
+            toggleWish(product.id);
+            if (!saved && motionAllowed()) gsap.fromTo(e.currentTarget.querySelector('svg'), { scale: 0.6 }, { scale: 1, duration: 0.6, ease: 'elastic.out(1, .4)' });
+          }}
+          className="absolute end-2 top-2 z-[3] bg-bg/85 hover:bg-bg aria-pressed:[&_svg]:fill-accent aria-pressed:[&_svg]:stroke-accent"
+        >
+          <HeartIcon className="size-5" />
+        </IconButton>
+        <div className="pointer-events-none absolute inset-0">
+          <span className={`${view} group-hover/card:scale-[1.04] group-hover/card:-rotate-3 group-hover/card:opacity-0`}>
+            <ProductArt product={product} colorwayId={first.id} className="size-[76%]" />
+          </span>
+          <span className={`${view} scale-[.94] rotate-3 opacity-0 group-hover/card:scale-100 group-hover/card:rotate-0 group-hover/card:opacity-100`}>
+            <ProductArt product={product} colorwayId={second.id} className="size-[76%]" />
+          </span>
+        </div>
+        <div className="absolute inset-x-2.5 bottom-2.5 z-[2] grid translate-y-[calc(100%+14px)] gap-2 rounded-[14px] bg-bg p-2.5 shadow-[0_16px_30px_-18px_rgb(0_0_0/.45)] transition-transform duration-[450ms] ease-expo group-focus-within/card:translate-y-0 group-hover/card:translate-y-0 max-[640px]:hidden">
+          <span className="text-[.78rem] font-bold text-muted">{t('quickAdd')}</span>
+          <div className="flex gap-1">
+            {sizes.map((size) => (
+              <button
+                key={size}
+                type="button"
+                data-size={size}
+                onClick={(e) => addToBag(product, { colorwayId: first.id, size }, e.currentTarget)}
+                className="flex-1 rounded-[9px] border border-line bg-bg py-[7px] text-[.8rem] font-semibold hover:border-coal hover:bg-coal hover:text-snow"
+              >
+                {sizeLabel(size)}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="grid gap-1">
+        <div className="flex items-baseline justify-between gap-2.5">
+          <h3 className="font-latin text-[1.15rem] font-[650] tracking-[-0.02em]">
+            <Link href={`/shop/${product.slug}`} className="no-underline hover:underline">
+              {label}
+            </Link>
+          </h3>
+          <span className="font-bold tabular-nums whitespace-nowrap [unicode-bidi:plaintext]">{price(product)}</span>
+        </div>
+        <span className="text-[.88rem] text-muted">{text(product.data.material)}</span>
+        <span className="sr-only">{categoryName(product)}</span>
+        <span className="mt-1 flex gap-1.5">
+          {colorways.map((colorway) => {
+            const yarn = yarnById.get(colorway.yarnId);
+            return (
+              <span
+                key={colorway.id}
+                title={yarn ? text(yarn.name) : undefined}
+                className="size-3.5 rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/.18)]"
+                style={{ backgroundColor: yarn?.hex }}
+              />
+            );
+          })}
+        </span>
+      </div>
+    </article>
+  );
+}

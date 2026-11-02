@@ -1,0 +1,154 @@
+@import 'tailwindcss';
+
+/* ==========================================================================
+   COLOR TOKENS: the Nexş palette. Every color value in the project lives in
+   this block. Primaries coal/snow, secondary gold, accents rose (lead) and
+   midnight (support). The -2 variants are the lighter ones, for use on coal
+   and for hover.
+
+   Contrast rules (WCAG, measured on these exact values):
+   - rose on snow 3.3:1  -> large text (24px+), fills and graphics only
+   - gold on snow 1.9:1  -> never text on snow; coal text on gold is fine
+   - midnight on coal 2.7:1 -> use midnight-2, large text only
+   - buttons: coal on rose or gold, snow on midnight
+   ========================================================================== */
+@theme static {
+  /* Palette */
+  --color-coal: #1c1c1c;
+  --color-snow: #f3f4f6;
+  --color-gold: #f59e0b;
+  --color-gold-2: #fbbf24;
+  --color-rose: #f43f5e;
+  --color-rose-2: #fb7185;
+  --color-midnight: #4f46e5;
+  --color-midnight-2: #6366f1;
+  /* Derived neutral, not a brand color */
+  --color-stone: #8a8b8f;
+
+  /* Semantic tokens: components should prefer these */
+  --color-bg: var(--color-snow);
+  --color-fg: var(--color-coal);
+  --color-accent: var(--color-rose);
+  --color-on-accent: var(--color-coal);
+  --color-muted: color-mix(in oklab, var(--color-coal) 64%, var(--color-snow));
+  --color-line: color-mix(in oklab, var(--color-coal) 12%, transparent);
+  --color-sunk: color-mix(in oklab, var(--color-snow) 93%, var(--color-coal));
+}
+/* ============================ END COLOR TOKENS ============================ */
+
+/* Motion */
+@theme {
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-hotspot: hotspot 1.8s var(--ease-expo) infinite;
+
+  @keyframes hotspot {
+    from {
+      transform: scale(0.7);
+      opacity: 1;
+    }
+    to {
+      transform: scale(2);
+      opacity: 0;
+    }
+  }
+}
+
+/* Page width: centred, 1360px max, with the device safe areas as the minimum side gutter. */
+@utility wrap {
+  max-inline-size: 1360px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Typography: next/font provides the family variables (see app/fonts.ts).
+   Fonts follow the locale: Arabic uses Tajawal, Sorani uses Vazirmatn. */
+:root {
+  --nx-font-body: var(--font-body), system-ui, sans-serif;
+  --nx-font-heading: var(--font-display), system-ui, sans-serif;
+  --nx-font-latin-display: var(--font-display), system-ui, sans-serif;
+  --nx-font-mono: var(--font-mono), ui-monospace, monospace;
+  --nx-heading-track: -0.035em;
+}
+:root[lang='ar'] {
+  --nx-font-body: var(--font-arabic), Tahoma, sans-serif;
+  --nx-font-heading: var(--font-arabic), Tahoma, sans-serif;
+  --nx-heading-track: 0;
+}
+:root[lang='ckb'] {
+  --nx-font-body: var(--font-sorani), Tahoma, sans-serif;
+  --nx-font-heading: var(--font-sorani), Tahoma, sans-serif;
+  --nx-heading-track: 0;
+}
+
+@theme inline {
+  --font-sans: var(--nx-font-body);
+  --font-heading: var(--nx-font-heading);
+  /* Product and brand names stay in the Latin display face in every locale. */
+  --font-latin: var(--nx-font-latin-display);
+  --font-mono: var(--nx-font-mono);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    min-block-size: 100dvh;
+    font-family: var(--nx-font-body);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--nx-font-heading);
+    font-weight: 650;
+    letter-spacing: var(--nx-heading-track);
+    text-wrap: balance;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-midnight);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* Mono labels are Latin-only; in RTL locales translated labels use the body face. */
+@utility label-mono {
+  font-family: var(--nx-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  :root[dir='rtl'] & {
+    font-family: var(--nx-font-body);
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: 0.85rem;
+  }
+}
+
+/* Mirror directional icons (arrows) in RTL. */
+@utility flip-rtl {
+  :root[dir='rtl'] & {
+    transform: scaleX(-1);
+  }
+}
+
+/* Motion baseline: no animation or smooth scrolling when the user opts out. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

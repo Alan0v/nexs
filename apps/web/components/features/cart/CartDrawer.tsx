@@ -1,0 +1,152 @@
+'use client';
+
+import { useMemo } from 'react';
+import { useTranslations } from 'next-intl';
+import { Cart, DomainError, type CartLine } from '@nexs/core';
+import { Knot } from '@/components/brand/Knot';
+import { CloseIcon } from '@/components/ui/icons';
+import { Button, ButtonLink } from '@/components/ui/Button';
+import { Drawer } from '@/components/ui/Drawer';
+import { IconButton } from '@/components/ui/IconButton';
+import { ProductArt } from '@/components/features/shop/ProductArt';
+import { useShop } from '@/components/features/shop/ShopProvider';
+import { useSizeLabel } from '@/components/features/shop/use-size-label';
+import { tint } from '@/lib/shop/color';
+import { useShopText } from '@/lib/shop/use-shop-text';
+import { useBag, useCartStore } from '@/lib/stores/cart-store';
+import { useUiStore } from '@/lib/stores/ui-store';
+
+function CartLineItem({ line }: { line: CartLine }) {
+  const t = useTranslations('cart');
+  const { productById, yarnById, currency } = useShop();
+  const { text, locale } = useShopText();
+  const sizeLabel = useSizeLabel();
+  const setQuantity = useCartStore((s) => s.setQuantity);
+  const remove = useCartStore((s) => s.remove);
+  const product = productById.get(line.productId);
+  if (!product) return null;
+
+  const key = Cart.keyOf(line);
+  const yarn = yarnById.get(product.data.colorways.find((c) => c.id === line.colorwayId)?.yarnId ?? '');
+  const total = product.priceIn(currency)?.multiply(line.quantity).format(locale) ?? '';
+
+  return (
+    <li className="grid grid-cols-[84px_minmax(0,1fr)_auto] items-center gap-3.5 border-b border-dashed border-line py-3.5">
+      <span
+        className="grid aspect-[4/5] place-items-center rounded-xl"
+        style={{ backgroundColor: yarn ? tint(yarn.hex, 20) : undefined }}
+      >
+        <ProductArt product={product} colorwayId={line.colorwayId} className="w-4/5" />
+      </span>
+      <div>
+        <div className="font-latin font-semibold tracking-[-0.02em]">{text(product.data.name)}</div>
+        <div className="text-[.85rem] text-muted">
+          {yarn ? text(yarn.name) : ''} · {sizeLabel(line.size)}
+        </div>
+        <div className="mt-2 inline-flex items-center rounded-full border border-line">
+          <button
+            type="button"
+            aria-label={t('decrease')}
+            onClick={() => setQuantity(key, line.quantity - 1)}
+            className="size-[30px] rounded-full border-0 bg-transparent"
+          >
+            −
+          </button>
+          <span className="min-w-[22px] text-center font-semibold tabular-nums">{line.quantity}</span>
+          <button
+            type="button"
+            aria-label={t('increase')}
+            onClick={() => setQuantity(key, line.quantity + 1)}
+            className="size-[30px] rounded-full border-0 bg-transparent"
+          >
+            +
+          </button>
+        </div>
+      </div>
+      <div className="grid justify-items-end gap-2">
+        <span className="font-bold tabular-nums whitespace-nowrap [unicode-bidi:plaintext]">{total}</span>
+        <button
+          type="button"
+          onClick={() => remove(key)}
+          className="border-0 bg-transparent p-0 text-[.82rem] text-muted underline decoration-dashed underline-offset-4"
+        >
+          {t('remove')}
+        </button>
+      </div>
+    </li>
+  );
+}
+
+/** The bag, as a drawer from the inline-end edge. Totals come from the domain `Cart`. */
+export function CartDrawer() {
+  const t = useTranslations();
+  const open = useUiStore((s) => s.cartOpen);
+  const setOpen = useUiStore((s) => s.setCartOpen);
+  const showToast = useUiStore((s) => s.showToast);
+  const { productById, currency } = useShop();
+  const { locale } = useShopText();
+  const { cart } = useBag();
+
+  const subtotal = useMemo(() => {
+    try {
+      return cart.subtotal(productById, currency).format(locale);
+    } catch (error) {
+      if (error instanceof DomainError) return '';
+      throw error;
+    }
+  }, [cart, productById, currency, locale]);
+
+  return (
+    <Drawer
+      open={open}
+      onClose={() => setOpen(false)}
+      aria-labelledby="cart-title"
+      data-testid="cart-drawer"
+      className="w-[min(440px,100vw)]"
+    >
+      <div className="grid h-dvh grid-rows-[auto_1fr_auto] pb-[env(safe-area-inset-bottom,0px)]">
+        <div className="wrap flex items-center justify-between border-b border-line pt-[calc(env(safe-area-inset-top,0px)+18px)] pb-3.5">
+          <h2 id="cart-title" className="text-2xl">
+            {t('cart.title')}
+          </h2>
+          <IconButton label={t('common.close')} onClick={() => setOpen(false)}>
+            <CloseIcon />
+          </IconButton>
+        </div>
+
+        {cart.isEmpty ? (
+          <div className="grid content-start justify-items-center gap-3.5 px-5 py-[60px] text-center text-muted">
+            <Knot className="size-16 text-line" />
+            <p>{t('cart.empty')}</p>
+            <ButtonLink variant="stitch" href="/shop" onClick={() => setOpen(false)}>
+              {t('hero.ctaShop')}
+            </ButtonLink>
+          </div>
+        ) : (
+          <ul className="wrap grid content-start gap-1 overflow-auto py-2">
+            {cart.lines.map((line) => (
+              <CartLineItem key={`${line.productId}:${line.colorwayId}:${line.size}`} line={line} />
+            ))}
+          </ul>
+        )}
+
+        {cart.isEmpty ? (
+          <div />
+        ) : (
+          <div className="wrap grid gap-2.5 border-t border-line pt-4 pb-5">
+            <div className="flex justify-between text-[1.05rem] font-bold">
+              <span>{t('cart.subtotal')}</span>
+              <span className="tabular-nums [unicode-bidi:plaintext]" data-testid="cart-subtotal">
+                {subtotal}
+              </span>
+            </div>
+            <p className="text-[.85rem] text-muted">{t('cart.note')}</p>
+            <Button variant="primary" wide onClick={() => showToast(t('cart.checkoutSoon'))}>
+              {t('cart.checkout')}
+            </Button>
+          </div>
+        )}
+      </div>
+    </Drawer>
+  );
+}
