@@ -1,6 +1,25 @@
 import { describe, expect, it } from 'vitest';
 import { seedProducts } from '../seed/catalog';
-import { Cart, DomainError, Money, Order } from './index';
+import { Cart, DomainError, Money, Order, normalizePhone } from './index';
+
+describe('normalizePhone', () => {
+  it.each([
+    ['0750 123 4567', 'iraq-krg', '+9647501234567'],
+    ['٠٧٥٠١٢٣٤٥٦٧', 'iraq-krg', '+9647501234567'],
+    ['۰۷۵۰-۱۲۳-۴۵۶۷', 'iraq-krg', '+9647501234567'],
+    ['00964 750 123 4567', 'turkey', '+9647501234567'],
+    ['0532 123 45 67', 'turkey', '+905321234567'],
+    ['+44 20 7946 0958', 'international', '+442079460958'],
+  ] as const)('%s in %s -> %s', (input, region, expected) => {
+    expect(normalizePhone(input, region)).toBe(expected);
+  });
+
+  it('rejects local numbers where the region has no calling code, and junk', () => {
+    expect(normalizePhone('0750 123 4567', 'international')).toBeNull();
+    expect(normalizePhone('12', 'iraq-krg')).toBeNull();
+    expect(normalizePhone('call me', 'iraq-krg')).toBeNull();
+  });
+});
 
 const products = new Map(seedProducts.map((p) => [p.id, p]));
 
@@ -49,6 +68,7 @@ describe('Order', () => {
     {
       id: 'o1',
       number: 'NX-000001',
+      trackingToken: 'tok-0123456789abcdefghij',
       locale: 'en',
       regionId: 'iraq-krg',
       currency: 'IQD',
@@ -64,6 +84,12 @@ describe('Order', () => {
     expect(order.data.subtotal.amount).toBe(184000);
     expect(order.total.amount).toBe(189000);
     expect(order.status).toBe('pending');
+  });
+
+  it('is only found with its exact tracking token', () => {
+    expect(order.isTrackedBy('tok-0123456789abcdefghij')).toBe(true);
+    expect(order.isTrackedBy('tok-0123456789abcdefghiX')).toBe(false);
+    expect(order.isTrackedBy('')).toBe(false);
   });
 
   it('only allows the defined status changes', () => {

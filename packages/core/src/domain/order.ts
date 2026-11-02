@@ -45,6 +45,8 @@ export type OrderLine = z.infer<typeof orderLineSchema>;
 export const orderDataSchema = z.object({
   id: z.string().min(1),
   number: z.string().regex(/^NX-\d{6}$/),
+  /** Secret in the shopper's tracking link. Order numbers are sequential, so the number alone must never be enough. */
+  trackingToken: z.string().min(20),
   status: orderStatusSchema,
   locale: localeCodeSchema,
   regionId: regionIdSchema,
@@ -90,6 +92,15 @@ export class Order {
   }
   get total(): Money {
     return Money.fromData(this.data.total);
+  }
+
+  /** Compares in constant time so the token cannot be guessed character by character. */
+  isTrackedBy(token: string): boolean {
+    const expected = this.data.trackingToken;
+    if (token.length !== expected.length) return false;
+    let diff = 0;
+    for (let i = 0; i < expected.length; i++) diff |= expected.charCodeAt(i) ^ token.charCodeAt(i);
+    return diff === 0;
   }
 
   canMoveTo(next: OrderStatus): boolean {

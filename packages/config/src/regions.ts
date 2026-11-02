@@ -10,6 +10,8 @@ export const regionSchema = z.object({
   currency: currencyCodeSchema,
   /** Flat shipping rate in major units of `currency`. */
   flatRate: z.number().nonnegative(),
+  /** Country calling code for local numbers typed without one (e.g. 0750… in Iraq). */
+  dialCode: z.string().regex(/^[1-9]\d{0,3}$/).optional(),
 });
 export type RegionConfig = z.infer<typeof regionSchema>;
 
@@ -19,8 +21,8 @@ export type RegionConfig = z.infer<typeof regionSchema>;
  * / admin later.
  */
 export const regions: readonly RegionConfig[] = z.array(regionSchema).parse([
-  { id: 'iraq-krg', name: 'Iraq (Kurdistan Region)', currency: 'IQD', flatRate: 5000 },
-  { id: 'turkey', name: 'Türkiye', currency: 'TRY', flatRate: 100 },
+  { id: 'iraq-krg', name: 'Iraq (Kurdistan Region)', currency: 'IQD', flatRate: 5000, dialCode: '964' },
+  { id: 'turkey', name: 'Türkiye', currency: 'TRY', flatRate: 100, dialCode: '90' },
   { id: 'international', name: 'International', currency: 'USD', flatRate: 25 },
 ]);
 

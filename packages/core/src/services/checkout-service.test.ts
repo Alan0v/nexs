@@ -9,13 +9,14 @@ import {
 import { DomainError } from '../domain';
 import { seedCategories, seedProducts, seedYarns } from '../seed/catalog';
 import { CatalogService } from './catalog-service';
-import { CheckoutService } from './checkout-service';
+import { CheckoutService, OrderTrackingService } from './checkout-service';
 import { PaymentRegistry } from './payment-registry';
 
 const catalog = new InMemoryCatalogRepository({ categories: seedCategories, yarns: seedYarns, products: seedProducts });
 
 function checkout() {
   const orders = new InMemoryOrderRepository();
+  let n = 0;
   const service = new CheckoutService({
     catalog,
     orders,
@@ -23,7 +24,7 @@ function checkout() {
     payments: new PaymentRegistry([new CashOnDeliveryProvider(), new WhatsAppProvider('+964 750 000 0000')]),
     notifier: { orderPlaced: async () => {} },
     clock: { now: () => new Date('2026-11-02T10:00:00Z') },
-    ids: { next: () => 'order-1' },
+    ids: { next: () => `id-${String(++n).padStart(30, '0')}` },
   });
   return { service, orders };
 }
@@ -31,7 +32,7 @@ function checkout() {
 const customer = { name: 'Test Shopper', phone: '+9647500000000', address: { city: 'Erbil', line1: '100m Street 12' } };
 const cart = { lines: [{ productId: 'bobble-cardigan', colorwayId: 'rose', size: 'M', quantity: 1 }] };
 
-describe('CheckoutService', () => {
+describe('CheckoutService.placeOrder', () => {
   it('places an order priced from the catalogue in the region currency', async () => {
     const { service, orders } = checkout();
     const { order, payment } = await service.placeOrder({ cart, regionId: 'iraq-krg', paymentMethod: 'cash_on_delivery', customer, locale: 'en' });
@@ -39,6 +40,17 @@ describe('CheckoutService', () => {
     expect(order.total.amount).toBe(165000 + 5000);
     expect(payment).toEqual({ kind: 'pay_on_delivery' });
     expect(await orders.findByNumber('NX-000001')).not.toBeNull();
+  });
+
+  it('normalises a locally typed phone number for the region', async () => {
+    const { service } = checkout();
+    const { order } = await service.placeOrder({ cart, regionId: 'iraq-krg', paymentMethod: 'cash_on_delivery', customer: { ...customer, phone: '0750 123 4567' }, locale: 'ckb' });
+    expect(order.data.customer.phone).toBe('+9647501234567');
+  });
+
+  it('rejects a phone number it cannot normalise', async () => {
+    const { service } = checkout();
+    await expect(service.placeOrder({ cart, regionId: 'international', paymentMethod: 'whatsapp', customer: { ...customer, phone: '0750 123 4567' }, locale: 'en' })).rejects.toMatchObject({ code: 'phone_invalid' });
   });
 
   it('builds a WhatsApp hand-off link with the order summary', async () => {
@@ -61,6 +73,38 @@ describe('CheckoutService', () => {
     const { service } = checkout();
     const bad = { lines: [{ productId: 'mesh-bag', colorwayId: 'snow', size: 'M', quantity: 1 }] };
     await expect(service.placeOrder({ cart: bad, regionId: 'iraq-krg', paymentMethod: 'cash_on_delivery', customer, locale: 'en' })).rejects.toMatchObject({ code: 'size_unavailable' });
+  });
+});
+
+describe('CheckoutService.quote', () => {
+  it('prices the bag and lists what cannot be bought instead of failing', async () => {
+    const { service } = checkout();
+    const quote = await service.quote(
+      { lines: [...cart.lines, { productId: 'gone-forever', colorwayId: 'rose', size: 'M', quantity: 1 }] },
+      'turkey',
+    );
+    expect(quote.currency).toBe('TRY');
+    expect(quote.lines).toHaveLength(1);
+    expect(quote.lines[0]!.lineTotal).toEqual({ amount: 425000, currency: 'TRY' });
+    expect(quote.unavailable).toEqual([{ line: expect.objectContaining({ productId: 'gone-forever' }), reason: 'product_unavailable' }]);
+    expect(quote.total.amount).toBe(425000 + 10000);
+    expect(quote.paymentMethods).toEqual(['cash_on_delivery', 'whatsapp']);
+  });
+
+  it('charges no shipping on an empty bag', async () => {
+    const quote = await checkout().service.quote({ lines: [] }, 'iraq-krg');
+    expect(quote.total.amount).toBe(0);
+  });
+});
+
+describe('OrderTrackingService', () => {
+  it('finds an order only with its token', async () => {
+    const { service, orders } = checkout();
+    const { order } = await service.placeOrder({ cart, regionId: 'iraq-krg', paymentMethod: 'cash_on_delivery', customer, locale: 'en' });
+    const tracking = new OrderTrackingService(orders);
+    expect(await tracking.find(order.number, order.data.trackingToken)).not.toBeNull();
+    expect(await tracking.find(order.number, 'not-the-token-at-all-000000')).toBeNull();
+    expect(await tracking.find('NX-999999', order.data.trackingToken)).toBeNull();
   });
 });
 
