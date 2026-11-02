@@ -1,4 +1,4 @@
-import { getRegion, type RegionId } from '@nexs/config';
+import { getRegion, regions, type RegionId } from '@nexs/config';
 
 const E164 = /^\+[1-9]\d{7,14}$/;
 
@@ -18,5 +18,12 @@ export function normalizePhone(input: string, region: RegionId): string | null {
     if (!dialCode) return null;
     s = `+${dialCode}${s.replace(/^0+/, '')}`;
   }
-  return E164.test(s) ? s : null;
+  if (!E164.test(s)) return null;
+  // Where we know a country's number length, hold the number to it, whichever region was chosen.
+  for (const { dialCode, nationalDigits } of regions) {
+    if (!dialCode || !nationalDigits || !s.startsWith(`+${dialCode}`)) continue;
+    const national = s.length - 1 - dialCode.length;
+    if (national < nationalDigits.min || national > nationalDigits.max) return null;
+  }
+  return s;
 }

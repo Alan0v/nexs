@@ -17,6 +17,9 @@ describe('normalizePhone', () => {
   it('rejects local numbers where the region has no calling code, and junk', () => {
     expect(normalizePhone('0750 123 4567', 'international')).toBeNull();
     expect(normalizePhone('12', 'iraq-krg')).toBeNull();
+    expect(normalizePhone('12345', 'iraq-krg')).toBeNull();
+    expect(normalizePhone('+90 532 123 45', 'international')).toBeNull();
+    expect(normalizePhone('066 123 4567', 'iraq-krg')).toBe('+964661234567');
     expect(normalizePhone('call me', 'iraq-krg')).toBeNull();
   });
 });

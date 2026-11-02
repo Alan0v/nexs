@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { locales } from '@nexs/config';
 import { GlobeIcon } from '@/components/ui/icons';
 import { Link } from '@/i18n/navigation';
 import { shortLabel } from '@/lib/locale-labels';
+import { useDetailsDismiss } from './use-details-dismiss';
 import { useLocaleHref } from './use-locale-href';
 
 /** Language dropdown. Each entry links to the same page in that language. */
@@ -15,20 +16,7 @@ export function LanguageMenu() {
   const href = useLocaleHref();
   const root = useRef<HTMLDetailsElement>(null);
 
-  useEffect(() => {
-    const close = (e: Event) => {
-      if (e.target instanceof Node && !root.current?.contains(e.target)) root.current?.removeAttribute('open');
-    };
-    const escape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') root.current?.removeAttribute('open');
-    };
-    document.addEventListener('pointerdown', close);
-    document.addEventListener('keydown', escape);
-    return () => {
-      document.removeEventListener('pointerdown', close);
-      document.removeEventListener('keydown', escape);
-    };
-  }, []);
+  useDetailsDismiss(root);
 
   return (
     <details ref={root} className="group relative max-[640px]:hidden">

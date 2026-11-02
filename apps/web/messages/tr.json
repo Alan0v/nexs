@@ -120,12 +120,141 @@
     "checkout": "Ödemeye geç",
     "note": "Teslimat ve ödeme yöntemi ödeme adımında seçilir.",
     "remove": "Kaldır",
-    "checkoutSoon": "Ödeme, tasarlanacak bir sonraki ekrandır.",
     "decrease": "Adedi azalt",
-    "increase": "Adedi artır"
+    "increase": "Adedi artır",
+    "unavailable": "Artık mevcut değil"
   },
   "common": {
     "close": "Kapat",
     "skip": "İçeriğe geç"
+  },
+  "regions": {
+    "label": "Teslimat bölgesi",
+    "iraq-krg": "Irak (Kürdistan)",
+    "turkey": "Türkiye",
+    "international": "Uluslararası"
+  },
+  "checkout": {
+    "title": "Ödeme",
+    "loading": "Sepetiniz yükleniyor…",
+    "honeypot": "Bu alanı boş bırakın",
+    "sections": {
+      "details": "Bilgileriniz",
+      "delivery": "Teslimat",
+      "payment": "Ödeme"
+    },
+    "fields": {
+      "name": "Ad soyad",
+      "phone": "Telefon numarası",
+      "email": "E-posta (isteğe bağlı)",
+      "region": "Teslimat bölgesi",
+      "city": "Şehir",
+      "address": "Adres",
+      "notes": "Teslimat notları (isteğe bağlı)"
+    },
+    "phone": {
+      "hintLocal": "Örneğin <num>{example}</num>",
+      "hintInternational": "Ülke kodunu ekleyin, örneğin <num>{example}</num>",
+      "savedAs": "Kullanılacak numara:"
+    },
+    "regionHint": "Para birimini, kargo ücretini ve ödeme seçeneklerini belirler.",
+    "addressHint": "Sokak, bina ve mümkünse bir yer tarifi.",
+    "payment": {
+      "legend": "Ödeme yöntemi",
+      "cash_on_delivery": {
+        "label": "Kapıda ödeme",
+        "hint": "Siparişiniz geldiğinde kuryeye nakit ödersiniz."
+      },
+      "whatsapp": {
+        "label": "WhatsApp",
+        "hint": "Siparişinizi WhatsApp sohbetinde onaylar, ödemeyi orada ayarlarız."
+      },
+      "card": {
+        "label": "Kart",
+        "hint": "Kartla çevrimiçi ödeyin."
+      }
+    },
+    "summary": {
+      "title": "Sipariş özeti",
+      "subtotal": "Ara toplam",
+      "shipping": "Kargo",
+      "total": "Toplam",
+      "quantity": "{count} adet",
+      "loading": "Toplamınız güncelleniyor…",
+      "error": "Sepetiniz fiyatlandırılamadı. Bağlantınızı kontrol edip tekrar deneyin.",
+      "retry": "Tekrar dene"
+    },
+    "unavailable": {
+      "title": "Bazı ürünler sipariş edilemiyor",
+      "body": "Devam etmek için bunları kaldırın. Diğer ürünler sepetinizde kalır.",
+      "remove": "Kaldır",
+      "unknownItem": "Artık mağazada olmayan bir ürün",
+      "reason": {
+        "product_unavailable": "Artık mevcut değil",
+        "size_unavailable": "Bu beden artık mevcut değil",
+        "colorway_unavailable": "Bu renk artık mevcut değil",
+        "price_missing": "Bu bölgede satılmıyor"
+      }
+    },
+    "cannotPlace": "Devam etmek için sipariş edilemeyen ürünleri kaldırın.",
+    "submit": "Siparişi ver",
+    "submitting": "Siparişiniz veriliyor…",
+    "empty": {
+      "title": "Sepetiniz boş",
+      "body": "Beğendiğiniz bir parça seçin, sonra ödeme için buraya dönün.",
+      "cta": "Mağazaya dön"
+    }
+  },
+  "order": {
+    "title": "Siparişiniz alındı",
+    "thanks": "Teşekkürler",
+    "number": "Sipariş numarası",
+    "placedOn": "Sipariş tarihi: {date}",
+    "keepLink": "Bu sayfayı yer imlerine ekleyin. Siparişinizi bu bağlantıyla takip edersiniz.",
+    "progress": "Sipariş durumu",
+    "status": {
+      "pending": "Beklemede",
+      "confirmed": "Onaylandı",
+      "in_production": "Üretimde",
+      "shipped": "Kargoya verildi",
+      "delivered": "Teslim edildi",
+      "cancelled": "İptal edildi"
+    },
+    "stepDone": "tamamlandı",
+    "stepCurrent": "geçerli adım",
+    "cancelled": "Bu sipariş iptal edildi.",
+    "cancelledOn": "Bu sipariş {date} tarihinde iptal edildi.",
+    "items": "Ürünleriniz",
+    "delivery": {
+      "title": "Teslimat",
+      "to": "Teslimat şehri: {city}."
+    },
+    "payment": {
+      "title": "Ödeme",
+      "cash": "Siparişiniz geldiğinde <money>{total}</money> tutarını nakit ödeyin.",
+      "whatsapp": "Siparişi onaylayıp ödemeyi ayarlayabilmemiz için bize WhatsApp'tan gönderin.",
+      "openWhatsapp": "WhatsApp'ı aç"
+    },
+    "continue": "Alışverişe devam et"
+  },
+  "errors": {
+    "generic": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
+    "rateLimited": "Bu bağlantıdan çok fazla sipariş verildi. Lütfen birkaç dakika bekleyip tekrar deneyin.",
+    "cart_empty": "Sepetiniz boş.",
+    "payment_unavailable": "Bu ödeme yöntemi bölgenizde kullanılamıyor. Lütfen başka bir yöntem seçin.",
+    "phone_invalid": "Bu telefon numarası teslimat bölgenizde geçerli değil.",
+    "product_unavailable": "Sepetinizdeki bir ürün artık mevcut değil. Kaldırıp tekrar deneyin.",
+    "size_unavailable": "Sepetinizdeki bir beden artık mevcut değil. Kaldırıp tekrar deneyin.",
+    "colorway_unavailable": "Sepetinizdeki bir renk artık mevcut değil. Kaldırıp tekrar deneyin.",
+    "price_missing": "Sepetinizdeki bir ürün bölgenizde satılmıyor. Kaldırıp tekrar deneyin.",
+    "summary": "Lütfen şu alanları düzeltin",
+    "fields": {
+      "name": "Adınızı ve soyadınızı girin.",
+      "phone": "Teslimat bölgenizde geçerli bir telefon numarası girin.",
+      "email": "Geçerli bir e-posta adresi girin veya boş bırakın.",
+      "city": "Şehrinizi girin.",
+      "address": "Açık adresinizi girin.",
+      "notes": "Teslimat notları en fazla 300 karakter olabilir."
+    }
   }
 }

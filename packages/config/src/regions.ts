@@ -12,6 +12,8 @@ export const regionSchema = z.object({
   flatRate: z.number().nonnegative(),
   /** Country calling code for local numbers typed without one (e.g. 0750… in Iraq). */
   dialCode: z.string().regex(/^[1-9]\d{0,3}$/).optional(),
+  /** Digits after the calling code, e.g. Iraqi landlines have 9 and mobiles 10. */
+  nationalDigits: z.object({ min: z.number().int().min(4), max: z.number().int().max(14) }).optional(),
 });
 export type RegionConfig = z.infer<typeof regionSchema>;
 
@@ -21,8 +23,8 @@ export type RegionConfig = z.infer<typeof regionSchema>;
  * / admin later.
  */
 export const regions: readonly RegionConfig[] = z.array(regionSchema).parse([
-  { id: 'iraq-krg', name: 'Iraq (Kurdistan Region)', currency: 'IQD', flatRate: 5000, dialCode: '964' },
-  { id: 'turkey', name: 'Türkiye', currency: 'TRY', flatRate: 100, dialCode: '90' },
+  { id: 'iraq-krg', name: 'Iraq (Kurdistan Region)', currency: 'IQD', flatRate: 5000, dialCode: '964', nationalDigits: { min: 9, max: 10 } },
+  { id: 'turkey', name: 'Türkiye', currency: 'TRY', flatRate: 100, dialCode: '90', nationalDigits: { min: 10, max: 10 } },
   { id: 'international', name: 'International', currency: 'USD', flatRate: 25 },
 ]);
 

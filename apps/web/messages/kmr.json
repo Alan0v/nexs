@@ -120,12 +120,141 @@
     "checkout": "Temamkirina fermanê",
     "note": "Şandin û dayîn di dema temamkirina fermanê de tên hilbijartin.",
     "remove": "Rakirin",
-    "checkoutSoon": "Temamkirina fermanê dîmena din a ku dê were sêwirandin e.",
     "decrease": "Hejmarê kêm bike",
-    "increase": "Hejmarê zêde bike"
+    "increase": "Hejmarê zêde bike",
+    "unavailable": "Êdî ne berdest e"
   },
   "common": {
     "close": "Bigire",
     "skip": "Biçe naverokê"
+  },
+  "regions": {
+    "label": "Herêma şandinê",
+    "iraq-krg": "Îraq (Kurdistan)",
+    "turkey": "Tirkiye",
+    "international": "Navneteweyî"
+  },
+  "checkout": {
+    "title": "Temamkirina fermanê",
+    "loading": "Sela we tê barkirin…",
+    "honeypot": "Vê qadê vala bihêlin",
+    "sections": {
+      "details": "Agahiyên we",
+      "delivery": "Şandin",
+      "payment": "Dayîn"
+    },
+    "fields": {
+      "name": "Navê temam",
+      "phone": "Hejmara telefonê",
+      "email": "E-name (ne mecbûr)",
+      "region": "Herêma şandinê",
+      "city": "Bajar",
+      "address": "Navnîşan",
+      "notes": "Têbiniyên şandinê (ne mecbûr)"
+    },
+    "phone": {
+      "hintLocal": "Mînak <num>{example}</num>",
+      "hintInternational": "Koda welatê xwe jî binivîsin, mînak <num>{example}</num>",
+      "savedAs": "Em ê vê hejmarê bi kar bînin"
+    },
+    "regionHint": "Diravê, bihayê şandinê û awayên dayînê diyar dike.",
+    "addressHint": "Kolan, avahî û heke bibe nîşanekê nêzîk.",
+    "payment": {
+      "legend": "Awayê dayînê",
+      "cash_on_delivery": {
+        "label": "Nexd dema teslîmê",
+        "hint": "Dema fermana we digihîje, bi nexdî bidin kuriyerê."
+      },
+      "whatsapp": {
+        "label": "WhatsApp",
+        "hint": "Em fermana we di sohbetekê WhatsApp de piştrast dikin û dayînê li wir saz dikin."
+      },
+      "card": {
+        "label": "Kart",
+        "hint": "Bi kartê serhêl bidin."
+      }
+    },
+    "summary": {
+      "title": "Kurteya fermanê",
+      "subtotal": "Berhevok",
+      "shipping": "Şandin",
+      "total": "Giştî",
+      "quantity": "Hejmar: {count}",
+      "loading": "Giştiya we nû dibe…",
+      "error": "Bihayê sela we nehate hesibandin. Girêdana xwe kontrol bikin û dîsa biceribînin.",
+      "retry": "Dîsa biceribîne"
+    },
+    "unavailable": {
+      "title": "Hin berhem nayên ferman kirin",
+      "body": "Ji bo berdewamiyê wan rakin. Yên din di selê de dimînin.",
+      "remove": "Rakirin",
+      "unknownItem": "Perçeyek ku êdî ne di dikanê de ye",
+      "reason": {
+        "product_unavailable": "Êdî ne berdest e",
+        "size_unavailable": "Ev mezinahî êdî ne berdest e",
+        "colorway_unavailable": "Ev reng êdî ne berdest e",
+        "price_missing": "Li vê herêmê nayê firotin"
+      }
+    },
+    "cannotPlace": "Ji bo berdewamiyê berhemên ku nayên ferman kirin rakin.",
+    "submit": "Fermanê bide",
+    "submitting": "Ferman tê dayîn…",
+    "empty": {
+      "title": "Selê we vala ye",
+      "body": "Perçeyek ku hez dikin hilbijêrin, paşê ji bo temamkirina fermanê vegerin vir.",
+      "cta": "Vegere dikanê"
+    }
+  },
+  "order": {
+    "title": "Ferman hat stendin",
+    "thanks": "Spas",
+    "number": "Hejmara fermanê",
+    "placedOn": "Dîroka fermanê: {date}",
+    "keepLink": "Vê rûpelê nîşan bikin. Bi vê girêdanê hûn fermana xwe dişopînin.",
+    "progress": "Rewşa fermanê",
+    "status": {
+      "pending": "Li bendê",
+      "confirmed": "Piştrastkirî",
+      "in_production": "Di çêkirinê de",
+      "shipped": "Hate şandin",
+      "delivered": "Hate teslîmkirin",
+      "cancelled": "Hate betalkirin"
+    },
+    "stepDone": "temam bû",
+    "stepCurrent": "gava heyî",
+    "cancelled": "Ev ferman hate betalkirin.",
+    "cancelledOn": "Ev ferman di {date} de hate betalkirin.",
+    "items": "Perçeyên we",
+    "delivery": {
+      "title": "Şandin",
+      "to": "Şandin ji bo {city}."
+    },
+    "payment": {
+      "title": "Dayîn",
+      "cash": "Dema ferman digihîje <money>{total}</money> bi nexdî bidin.",
+      "whatsapp": "Fermana xwe bi WhatsApp ji me re bişînin da ku em piştrast bikin û dayînê saz bikin.",
+      "openWhatsapp": "WhatsApp veke"
+    },
+    "continue": "Bi kirînê ve berdewam bike"
+  },
+  "errors": {
+    "generic": "Tiştek şaş çû. Ji kerema xwe dîsa biceribînin.",
+    "rateLimited": "Ji vê girêdanê gelek ferman hatin dayîn. Ji kerema xwe çend hûrdeman bisekinin û dîsa biceribînin.",
+    "cart_empty": "Selê we vala ye.",
+    "payment_unavailable": "Ev awayê dayînê li herêma we berdest nîne. Ji kerema xwe awayekî din hilbijêrin.",
+    "phone_invalid": "Ev hejmara telefonê ji bo herêma şandinê derbasdar nîne.",
+    "product_unavailable": "Perçeyek di selê we de êdî ne berdest e. Wê rakin û dîsa biceribînin.",
+    "size_unavailable": "Mezinahiyek di selê we de êdî ne berdest e. Wê rakin û dîsa biceribînin.",
+    "colorway_unavailable": "Rengek di selê we de êdî ne berdest e. Wê rakin û dîsa biceribînin.",
+    "price_missing": "Perçeyek di selê we de li herêma we nayê firotin. Wê rakin û dîsa biceribînin.",
+    "summary": "Ji kerema xwe van qadan rast bikin",
+    "fields": {
+      "name": "Navê xwe yê temam binivîsin.",
+      "phone": "Hejmareke telefonê ya ji bo herêma şandinê derbasdar binivîsin.",
+      "email": "E-nameyeke derbasdar binivîsin an jî vala bihêlin.",
+      "city": "Bajarê xwe binivîsin.",
+      "address": "Navnîşana xwe ya temam binivîsin.",
+      "notes": "Têbiniyên şandinê heta 300 tîp dikarin bin."
+    }
   }
 }

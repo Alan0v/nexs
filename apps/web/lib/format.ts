@@ -7,3 +7,16 @@ import { resolveIntlLocale, type LocaleCode } from '@nexs/config';
 export function formatCount(value: number, locale: LocaleCode): string {
   return new Intl.NumberFormat(resolveIntlLocale(locale), { numberingSystem: 'latn', useGrouping: true }).format(value);
 }
+
+/**
+ * A calendar date (Gregorian, Latin digits) in the locale's fixed Intl tag. Order pages render on
+ * the server only, so the server's time zone is the one dates are read in; no time of day is shown
+ * because that would make the zone matter.
+ */
+export function formatDate(value: string | Date, locale: LocaleCode): string {
+  return new Intl.DateTimeFormat(resolveIntlLocale(locale), {
+    calendar: 'gregory',
+    numberingSystem: 'latn',
+    dateStyle: 'medium',
+  }).format(new Date(value));
+}

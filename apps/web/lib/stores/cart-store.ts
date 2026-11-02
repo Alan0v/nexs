@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useSyncExternalStore } from 'react';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { Cart, cartSchema, type CartData, type CartLine } from '@nexs/core';
@@ -9,8 +9,8 @@ type CartState = {
   add: (line: Omit<CartLine, 'quantity'>, quantity?: number) => void;
   setQuantity: (key: string, quantity: number) => void;
   remove: (key: string) => void;
-  /** Drops lines the catalogue no longer sells (old saved bags). */
-  retain: (keep: (line: CartLine) => boolean) => void;
+  /** Empties the bag, after an order has been placed. */
+  clear: () => void;
 };
 
 /** Every change goes through the domain `Cart`, which validates it and caps quantities. */
@@ -23,8 +23,7 @@ export const useCartStore = create<CartState>()(
       add: (line, quantity = 1) => set(change((c) => c.add(line, quantity))),
       setQuantity: (key, quantity) => set(change((c) => c.setQuantity(key, quantity))),
       remove: (key) => set(change((c) => c.remove(key))),
-      retain: (keep) =>
-        set(change((c) => c.lines.filter((l) => !keep(l)).reduce((next, l) => next.remove(Cart.keyOf(l)), c))),
+      clear: () => set({ cart: Cart.empty().toData() }),
     }),
     {
       name: 'nexs-cart',
@@ -42,4 +41,16 @@ export function useBag() {
   const data = useCartStore((s) => s.cart);
   const cart = useMemo(() => Cart.fromData(data), [data]);
   return { cart, count: cart.count };
+}
+
+/**
+ * True once the saved bag has been read from localStorage. The store skips hydration so the server
+ * and first client render agree (empty); pages that must not flash "empty bag" wait for this.
+ */
+export function useCartHydrated() {
+  return useSyncExternalStore(
+    (notify) => useCartStore.persist.onFinishHydration(notify),
+    () => useCartStore.persist.hasHydrated(),
+    () => false,
+  );
 }

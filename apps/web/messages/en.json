@@ -117,12 +117,141 @@
     "checkout": "Checkout",
     "note": "Delivery and payment are chosen at checkout.",
     "remove": "Remove",
-    "checkoutSoon": "Checkout is the next screen to design.",
     "decrease": "Decrease quantity",
-    "increase": "Increase quantity"
+    "increase": "Increase quantity",
+    "unavailable": "No longer available"
   },
   "common": {
     "close": "Close",
     "skip": "Skip to content"
+  },
+  "regions": {
+    "label": "Delivery region",
+    "iraq-krg": "Iraq (Kurdistan)",
+    "turkey": "Türkiye",
+    "international": "International"
+  },
+  "checkout": {
+    "title": "Checkout",
+    "loading": "Loading your bag…",
+    "honeypot": "Leave this field empty",
+    "sections": {
+      "details": "Your details",
+      "delivery": "Delivery",
+      "payment": "Payment"
+    },
+    "fields": {
+      "name": "Full name",
+      "phone": "Phone number",
+      "email": "Email (optional)",
+      "region": "Delivery region",
+      "city": "City",
+      "address": "Address",
+      "notes": "Delivery notes (optional)"
+    },
+    "phone": {
+      "hintLocal": "For example <num>{example}</num>",
+      "hintInternational": "Include your country code, for example <num>{example}</num>",
+      "savedAs": "We'll use"
+    },
+    "regionHint": "Sets your currency, shipping cost and payment options.",
+    "addressHint": "Street, building and a landmark if you can.",
+    "payment": {
+      "legend": "Payment method",
+      "cash_on_delivery": {
+        "label": "Cash on delivery",
+        "hint": "Pay the courier in cash when your order arrives."
+      },
+      "whatsapp": {
+        "label": "WhatsApp",
+        "hint": "We confirm your order in a WhatsApp chat and arrange payment there."
+      },
+      "card": {
+        "label": "Card",
+        "hint": "Pay online by card."
+      }
+    },
+    "summary": {
+      "title": "Order summary",
+      "subtotal": "Subtotal",
+      "shipping": "Shipping",
+      "total": "Total",
+      "quantity": "Qty {count}",
+      "loading": "Updating your total…",
+      "error": "We couldn't price your bag. Check your connection and try again.",
+      "retry": "Try again"
+    },
+    "unavailable": {
+      "title": "Some items can't be ordered",
+      "body": "Remove them to continue. Everything else stays in your bag.",
+      "remove": "Remove",
+      "unknownItem": "A piece that is no longer in the shop",
+      "reason": {
+        "product_unavailable": "No longer available",
+        "size_unavailable": "This size is no longer available",
+        "colorway_unavailable": "This colour is no longer available",
+        "price_missing": "Not sold in this region"
+      }
+    },
+    "cannotPlace": "Remove the items that can't be ordered to continue.",
+    "submit": "Place order",
+    "submitting": "Placing your order…",
+    "empty": {
+      "title": "Your bag is empty",
+      "body": "Pick a piece you love, then come back here to check out.",
+      "cta": "Back to the shop"
+    }
+  },
+  "order": {
+    "title": "Order received",
+    "thanks": "Thank you",
+    "number": "Order number",
+    "placedOn": "Placed on {date}",
+    "keepLink": "Bookmark this page. The link is how you follow your order.",
+    "progress": "Order progress",
+    "status": {
+      "pending": "Pending",
+      "confirmed": "Confirmed",
+      "in_production": "In production",
+      "shipped": "Shipped",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled"
+    },
+    "stepDone": "completed",
+    "stepCurrent": "current step",
+    "cancelled": "This order was cancelled.",
+    "cancelledOn": "This order was cancelled on {date}.",
+    "items": "Your items",
+    "delivery": {
+      "title": "Delivery",
+      "to": "Delivering to {city}."
+    },
+    "payment": {
+      "title": "Payment",
+      "cash": "Pay <money>{total}</money> in cash when it arrives.",
+      "whatsapp": "Send your order to us on WhatsApp so we can confirm it and arrange payment.",
+      "openWhatsapp": "Open WhatsApp"
+    },
+    "continue": "Continue shopping"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "rateLimited": "Too many orders from this connection. Please wait a few minutes and try again.",
+    "cart_empty": "Your bag is empty.",
+    "payment_unavailable": "That payment method isn't available in your region. Please choose another.",
+    "phone_invalid": "That phone number doesn't work for your delivery region.",
+    "product_unavailable": "A piece in your bag is no longer available. Remove it and try again.",
+    "size_unavailable": "A size in your bag is no longer available. Remove it and try again.",
+    "colorway_unavailable": "A colour in your bag is no longer available. Remove it and try again.",
+    "price_missing": "A piece in your bag isn't sold in your region. Remove it and try again.",
+    "summary": "Please fix these fields",
+    "fields": {
+      "name": "Enter your full name.",
+      "phone": "Enter a phone number that works in your delivery region.",
+      "email": "Enter a valid email address, or leave it empty.",
+      "city": "Enter your city.",
+      "address": "Enter your street address.",
+      "notes": "Delivery notes can be up to 300 characters."
+    }
   }
 }

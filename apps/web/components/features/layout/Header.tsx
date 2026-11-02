@@ -9,6 +9,7 @@ import { Link } from '@/i18n/navigation';
 import { useBag } from '@/lib/stores/cart-store';
 import { useUiStore } from '@/lib/stores/ui-store';
 import { LanguageMenu } from './LanguageMenu';
+import { RegionMenu } from './RegionMenu';
 import { ShopMenu } from './ShopMenu';
 
 const navItem =
@@ -59,6 +60,7 @@ export function Header() {
           <Suspense fallback={null}>
             <LanguageMenu />
           </Suspense>
+          <RegionMenu />
           <IconButton label={t('nav.account')} className="max-[640px]:hidden">
             <UserIcon />
           </IconButton>

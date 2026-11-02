@@ -1,12 +1,13 @@
 'use client';
 
 import { createContext, use, useEffect, useMemo, type ReactNode } from 'react';
-import type { CurrencyCode } from '@nexs/config';
+import type { CurrencyCode, RegionId } from '@nexs/config';
 import { Product, type Category, type ProductData, type Yarn } from '@nexs/core';
 import { useCartStore } from '@/lib/stores/cart-store';
 import { useWishStore } from '@/lib/stores/wish-store';
 
 export type ShopData = {
+  regionId: RegionId;
   currency: CurrencyCode;
   products: ProductData[];
   categories: Category[];
@@ -14,6 +15,7 @@ export type ShopData = {
 };
 
 type ShopValue = {
+  regionId: RegionId;
   currency: CurrencyCode;
   /** Products sold in the shopper's currency, in featured order. */
   products: Product[];
@@ -33,6 +35,7 @@ export function ShopProvider({ data, children }: { data: ShopData; children: Rea
   const value = useMemo<ShopValue>(() => {
     const products = data.products.map((p) => Product.fromData(p));
     return {
+      regionId: data.regionId,
       currency: data.currency,
       products,
       categories: data.categories,
@@ -42,14 +45,10 @@ export function ShopProvider({ data, children }: { data: ShopData; children: Rea
     };
   }, [data]);
 
+  // Saved bags are not pruned here: lines the shop no longer sells stay visible so checkout can
+  // tell the shopper and let them remove each one.
   useEffect(() => {
-    const { productById } = value;
-    Promise.resolve(useCartStore.persist.rehydrate()).then(() =>
-      useCartStore.getState().retain((line) => {
-        const product = productById.get(line.productId);
-        return !!product && product.hasColorway(line.colorwayId) && product.hasSize(line.size);
-      }),
-    );
+    void useCartStore.persist.rehydrate();
     void useWishStore.persist.rehydrate();
   }, [value]);
 

@@ -2,12 +2,13 @@
 
 import { Suspense } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { locales } from '@nexs/config';
+import { getRegion, locales, regions } from '@nexs/config';
 import { Knot } from '@/components/brand/Knot';
 import { CloseIcon } from '@/components/ui/icons';
 import { Drawer } from '@/components/ui/Drawer';
 import { IconButton } from '@/components/ui/IconButton';
 import { Link } from '@/i18n/navigation';
+import { useSetRegion } from '@/lib/shop/use-set-region';
 import { useUiStore } from '@/lib/stores/ui-store';
 import { useLocaleHref } from './use-locale-href';
 
@@ -33,6 +34,30 @@ function LanguageChips({ onPick }: { onPick: () => void }) {
           >
             {nativeName}
           </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function RegionChips({ onPick }: { onPick: () => void }) {
+  const t = useTranslations('regions');
+  const { regionId, setRegion } = useSetRegion();
+  return (
+    <ul aria-label={t('label')} className="mt-3 flex flex-wrap gap-1.5">
+      {regions.map(({ id }) => (
+        <li key={id}>
+          <button
+            type="button"
+            aria-current={id === regionId ? 'true' : undefined}
+            onClick={() => {
+              setRegion(id);
+              onPick();
+            }}
+            className="rounded-full border border-line bg-transparent px-3 py-[7px] aria-[current=true]:bg-coal aria-[current=true]:text-snow"
+          >
+            {t(id)} · {getRegion(id).currency}
+          </button>
         </li>
       ))}
     </ul>
@@ -75,6 +100,7 @@ export function MobileMenu() {
         <Suspense fallback={null}>
           <LanguageChips onPick={close} />
         </Suspense>
+        <RegionChips onPick={close} />
       </div>
     </Drawer>
   );

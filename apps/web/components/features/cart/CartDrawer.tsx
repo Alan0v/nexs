@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Cart, DomainError, type CartLine } from '@nexs/core';
 import { Knot } from '@/components/brand/Knot';
 import { CloseIcon } from '@/components/ui/icons';
-import { Button, ButtonLink } from '@/components/ui/Button';
+import { ButtonLink } from '@/components/ui/Button';
 import { Drawer } from '@/components/ui/Drawer';
 import { IconButton } from '@/components/ui/IconButton';
 import { ProductArt } from '@/components/features/shop/ProductArt';
@@ -24,9 +24,24 @@ function CartLineItem({ line }: { line: CartLine }) {
   const setQuantity = useCartStore((s) => s.setQuantity);
   const remove = useCartStore((s) => s.remove);
   const product = productById.get(line.productId);
-  if (!product) return null;
-
   const key = Cart.keyOf(line);
+
+  // A saved bag can hold a piece the shop no longer sells. Keep the row so it can be removed.
+  if (!product) {
+    return (
+      <li className="flex items-center justify-between gap-3.5 border-b border-dashed border-line py-3.5 text-muted">
+        <span>{t('unavailable')}</span>
+        <button
+          type="button"
+          onClick={() => remove(key)}
+          className="border-0 bg-transparent p-0 text-[.82rem] underline decoration-dashed underline-offset-4"
+        >
+          {t('remove')}
+        </button>
+      </li>
+    );
+  }
+
   const yarn = yarnById.get(product.data.colorways.find((c) => c.id === line.colorwayId)?.yarnId ?? '');
   const total = product.priceIn(currency)?.multiply(line.quantity).format(locale) ?? '';
 
@@ -82,7 +97,6 @@ export function CartDrawer() {
   const t = useTranslations();
   const open = useUiStore((s) => s.cartOpen);
   const setOpen = useUiStore((s) => s.setCartOpen);
-  const showToast = useUiStore((s) => s.showToast);
   const { productById, currency } = useShop();
   const { locale } = useShopText();
   const { cart } = useBag();
@@ -141,9 +155,9 @@ export function CartDrawer() {
               </span>
             </div>
             <p className="text-[.85rem] text-muted">{t('cart.note')}</p>
-            <Button variant="primary" wide onClick={() => showToast(t('cart.checkoutSoon'))}>
+            <ButtonLink variant="primary" wide href="/checkout" onClick={() => setOpen(false)}>
               {t('cart.checkout')}
-            </Button>
+            </ButtonLink>
           </div>
         )}
       </div>

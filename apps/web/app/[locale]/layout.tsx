@@ -42,7 +42,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   setRequestLocale(locale);
 
   const { dir } = getLocale(locale);
-  const { currency } = await shopperRegion();
+  const { id: regionId, currency } = await shopperRegion();
   const [t, products, categories, yarns] = await Promise.all([
     getTranslations('common'),
     catalog.listing({ currency }),
@@ -54,7 +54,7 @@ export default async function LocaleLayout({ children, params }: Props) {
     <html lang={locale} dir={dir} className={fontVariables}>
       <body className="overflow-x-clip">
         <NextIntlClientProvider>
-          <ShopProvider data={{ currency, products: products.map((p) => p.data), categories, yarns }}>
+          <ShopProvider data={{ regionId, currency, products: products.map((p) => p.data), categories, yarns }}>
             <a
               href="#main"
               className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[110] focus:rounded-full focus:bg-coal focus:px-5 focus:py-3 focus:text-snow"
