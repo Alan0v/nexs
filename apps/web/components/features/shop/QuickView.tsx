@@ -61,7 +61,7 @@ function QuickViewBody({ product, onClose }: { product: Product; onClose: () => 
   );
 }
 
-/** Quick view dialog, opened from product cards, search results and the hero hotspot. */
+/** Quick view dialog, opened from product cards, search results and the hero shop window. */
 export function QuickView() {
   const t = useTranslations('common');
   const id = useUiStore((s) => s.quickViewId);

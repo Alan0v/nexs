@@ -6,7 +6,7 @@ import { FooterWordmark } from './FooterWordmark';
 import { NewsletterForm } from './NewsletterForm';
 
 const columnTitle = 'mb-1 text-[.85rem] font-medium text-snow/55';
-const columnLink = 'no-underline hover:text-gold-2';
+const columnLink = 'no-underline hover:text-gold-2 max-[640px]:py-[9px]';
 const HELP = [
   ['/about', 'about'],
   ['/size-guide', 'sizing'],

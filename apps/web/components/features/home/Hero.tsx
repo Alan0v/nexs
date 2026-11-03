@@ -1,12 +1,11 @@
 import { getTranslations } from 'next-intl/server';
-import { Diorama } from '@/components/brand/Diorama';
 import { ArrowIcon } from '@/components/ui/icons';
 import { ButtonLink } from '@/components/ui/Button';
 import { Magnetic } from '@/components/ui/Magnetic';
 import { HeroCopy } from './HeroCopy';
-import { HeroHotspot } from './HeroHotspot';
+import { ShopWindow } from './ShopWindow';
 
-/** Home hero: the pitch and two calls to action, beside the paper diorama with its shoppable hotspot. */
+/** Home hero: the pitch and two calls to action, beside the shop window. */
 export async function Hero() {
   const [t, usp, footer] = await Promise.all([getTranslations('hero'), getTranslations('usp'), getTranslations('footer')]);
   const words = t('title').split(/\s+/);
@@ -48,12 +47,7 @@ export async function Hero() {
             ))}
           </ul>
         </HeroCopy>
-        <Diorama>
-          <HeroHotspot />
-          <span className="label-mono absolute start-[18px] bottom-[18px] rounded-full border border-snow/22 bg-coal/70 px-3 py-[7px] text-snow backdrop-blur-[6px]">
-            {t('chip')}
-          </span>
-        </Diorama>
+        <ShopWindow />
       </div>
     </section>
   );

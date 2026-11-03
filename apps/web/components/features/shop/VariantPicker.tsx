@@ -10,7 +10,7 @@ import { useShopText } from '@/lib/shop/use-shop-text';
 import type { Selection } from '@/components/features/cart/use-add-to-bag';
 
 const chip =
-  'min-w-12 rounded-full border-[1.5px] border-dashed border-coal/35 bg-transparent px-3 py-[9px] text-[.9rem] font-semibold no-underline aria-pressed:border-solid aria-pressed:border-coal aria-pressed:bg-coal aria-pressed:text-snow';
+  'min-w-12 rounded-full border-[1.5px] border-dashed border-coal/35 bg-transparent px-3 py-[11px] text-[.9rem] font-semibold no-underline aria-pressed:border-solid aria-pressed:border-coal aria-pressed:bg-coal aria-pressed:text-snow';
 
 /** Colourway and size choice for one piece. The first colourway and a middle size are preselected. */
 export function useSelection(product: Product) {
@@ -55,7 +55,7 @@ export function VariantPicker({ product, selection, onColorway, onSize, onCustom
               aria-pressed={colorway.id === selection.colorwayId}
               onClick={() => onColorway(colorway.id)}
               style={{ backgroundColor: yarnById.get(colorway.yarnId)?.hex }}
-              className="size-[34px] rounded-full border-0 shadow-[inset_0_0_0_1px_rgb(0_0_0/.18)] aria-pressed:outline-2 aria-pressed:outline-offset-[3px] aria-pressed:outline-coal"
+              className="size-10 rounded-full border-0 shadow-[inset_0_0_0_1px_rgb(0_0_0/.18)] aria-pressed:outline-2 aria-pressed:outline-offset-[3px] aria-pressed:outline-coal"
             />
           ))}
         </div>

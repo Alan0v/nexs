@@ -83,7 +83,7 @@ export default async function InfoPageRoute({ params }: Props) {
         <ul className="flex flex-wrap gap-2">
           {INFO_SLUGS.filter((other) => other !== name).map((other) => (
             <li key={other}>
-              <Link href={`/${other}`} className="inline-block rounded-full border-[1.5px] border-dashed border-coal/35 px-4 py-1.5 text-[.9rem] no-underline hover:border-solid hover:border-coal">
+              <Link href={`/${other}`} className="inline-block rounded-full border-[1.5px] border-dashed border-coal/35 px-4 py-2.5 text-[.9rem] no-underline hover:border-solid hover:border-coal">
                 {footer(FOOTER_LABEL[other])}
               </Link>
             </li>

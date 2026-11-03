@@ -23,7 +23,7 @@ export function FooterWordmark({ children }: { children: string }) {
     <div
       ref={ref}
       aria-hidden="true"
-      className="-mb-[5vw] text-center font-latin text-[31vw] leading-[.74] font-[750] tracking-[-0.06em] whitespace-nowrap text-[color-mix(in_oklab,var(--color-snow)_6%,var(--color-coal))] select-none"
+      className="pb-[3vw] text-center font-latin text-[31vw] leading-[.9] font-[750] tracking-[-0.06em] whitespace-nowrap text-[color-mix(in_oklab,var(--color-snow)_6%,var(--color-coal))] select-none"
     >
       {children}
     </div>

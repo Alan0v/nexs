@@ -48,7 +48,7 @@ export function StartStep() {
         <LoopVideo
           src="/video/studio-loop.webm"
           poster="/video/studio-loop.webp"
-          className="absolute inset-y-0 left-1/2 aspect-video h-full max-w-none -translate-x-1/2 object-cover [mask-image:linear-gradient(90deg,transparent,#000_16%,#000_84%,transparent)]"
+          className="absolute inset-y-0 start-1/2 aspect-video h-full max-w-none -translate-x-1/2 object-cover rtl:translate-x-1/2 [mask-image:linear-gradient(90deg,transparent,#000_16%,#000_84%,transparent)]"
         />
       </div>
       <section aria-labelledby="blank-title" className="grid gap-4">

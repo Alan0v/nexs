@@ -39,18 +39,6 @@
 /* Motion */
 @theme {
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --animate-hotspot: hotspot 1.8s var(--ease-expo) infinite;
-
-  @keyframes hotspot {
-    from {
-      transform: scale(0.7);
-      opacity: 1;
-    }
-    to {
-      transform: scale(2);
-      opacity: 0;
-    }
-  }
 }
 
 /* Page width: centred, 1360px max, with the device safe areas as the minimum side gutter. */
@@ -110,6 +98,18 @@
     letter-spacing: var(--nx-heading-track);
     text-wrap: balance;
   }
+  /* Arabic-script text keeps its own face wherever it appears (a language switcher entry on a
+     Latin page, for one), and is never tracked: letter-spacing breaks the joins between letters. */
+  :lang(ar) {
+    font-family: var(--font-arabic), Tahoma, sans-serif;
+  }
+  :lang(ckb) {
+    font-family: var(--font-sorani), Tahoma, sans-serif;
+  }
+  :lang(ar),
+  :lang(ckb) {
+    letter-spacing: 0;
+  }
   button {
     cursor: pointer;
   }
@@ -151,4 +151,21 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* If the inline script showed the curtain but the app never started, it still clears itself. */
+.nx-curtain {
+  animation: nx-curtain-failsafe 0.01s linear 8s forwards;
+}
+
+@keyframes nx-curtain-failsafe {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* Arabic-script headings: the tight leading used for Latin display type clips dots and tails.
+   Unlayered on purpose, so it beats the leading-* utilities in these two languages only. */
+:is(:lang(ar), :lang(ckb)) :is(h1, h2, h3, h4) {
+  line-height: 1.35;
 }

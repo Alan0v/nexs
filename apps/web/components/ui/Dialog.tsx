@@ -15,7 +15,7 @@ export function Dialog({ open, onClose, className, ...rest }: Props) {
       className={cn(
         'm-auto max-h-[calc(100dvh-48px)] w-full max-w-[min(1000px,calc(100vw-32px))] overflow-auto rounded-3xl bg-bg p-0 text-fg',
         'scale-[.98] opacity-0 transition-[opacity,scale] duration-300 ease-expo data-[open]:scale-100 data-[open]:opacity-100',
-        'backdrop:bg-coal/50 backdrop:backdrop-blur-[3px]',
+        'backdrop:bg-coal/0 backdrop:transition-colors backdrop:duration-300 data-[open]:backdrop:bg-coal/50 backdrop:backdrop-blur-[3px]',
         className,
       )}
       {...rest}

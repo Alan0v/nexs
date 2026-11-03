@@ -10,7 +10,7 @@ import { MobileMenu } from '@/components/features/layout/MobileMenu';
 import { SearchDialog } from '@/components/features/layout/SearchDialog';
 import { Toast } from '@/components/features/layout/Toast';
 import { CartDrawer } from '@/components/features/cart/CartDrawer';
-import { IntroLoader } from '@/components/features/home/IntroLoader';
+import { INTRO_SCRIPT, IntroLoader } from '@/components/features/home/IntroLoader';
 import { QuickView } from '@/components/features/shop/QuickView';
 import { ShopProvider } from '@/components/features/shop/ShopProvider';
 import { routing } from '@/i18n/routing';
@@ -67,6 +67,8 @@ export default async function LocaleLayout({ children, params }: Props) {
               {t('skip')}
             </a>
             <IntroLoader />
+            {/* Before the page paints, so a first visit never flashes the site ahead of the curtain. */}
+            <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
             <AnnouncementBar />
             <Header />
             <main id="main">{children}</main>

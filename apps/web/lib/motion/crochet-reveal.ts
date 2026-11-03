@@ -19,6 +19,10 @@ export function crochetOrder(els: HTMLElement[]) {
 }
 
 export function crochetReveal(container: Element, selector: string) {
+  // Hidden up front, so nothing paints at full strength and then snaps away just before it rises in.
+  // The matchMedia context that calls this reverts it, so reduced motion never sees these styles.
+  const from = { y: 40, opacity: 0, rotate: -1.5 };
+  gsap.set(Array.from(container.querySelectorAll<HTMLElement>(selector)).filter((el) => !el.hidden), from);
   return ScrollTrigger.create({
     trigger: container,
     start: 'top 82%',
@@ -27,7 +31,7 @@ export function crochetReveal(container: Element, selector: string) {
       const items = Array.from(container.querySelectorAll<HTMLElement>(selector)).filter((el) => !el.hidden);
       gsap.fromTo(
         crochetOrder(items),
-        { y: 40, opacity: 0, rotate: -1.5 },
+        from,
         { y: 0, opacity: 1, rotate: 0, duration: 0.9, ease: 'expo.out', stagger: 0.07, clearProps: 'transform,opacity' },
       );
     },

@@ -102,7 +102,7 @@ export function ProductGrid({ title, as: Heading = 'h2', initialCategory = ALL }
                 aria-pressed={category === option.id}
                 onClick={() => chooseCategory(option.id)}
                 className={cn(
-                  'inline-flex gap-1.5 rounded-full border-[1.5px] border-dashed border-coal/35 bg-transparent px-3.5 py-2 text-[.9rem] font-medium',
+                  'inline-flex gap-1.5 rounded-full border-[1.5px] border-dashed border-coal/35 bg-transparent px-3.5 py-2.5 text-[.9rem] font-medium',
                   'aria-pressed:border-solid aria-pressed:border-coal aria-pressed:bg-coal aria-pressed:text-snow',
                 )}
               >

@@ -90,7 +90,7 @@ export function ShopMenu({ itemClass }: { itemClass: string }) {
             className="grid content-between gap-4 rounded-[14px] bg-coal p-5 text-snow no-underline"
           >
             <Knot className="size-11 text-rose-2" />
-            <b className="font-heading text-[1.4rem] leading-[1.1] tracking-[var(--nx-heading-track)]">{t('studio.title')}</b>
+            <b className="font-heading text-[1.4rem] leading-[1.1] rtl:leading-[1.4] tracking-[var(--nx-heading-track)]">{t('studio.title')}</b>
             <span className="label-mono">{t('studio.cta')}</span>
           </Link>
         </div>

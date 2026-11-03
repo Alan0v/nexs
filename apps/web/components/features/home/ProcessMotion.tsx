@@ -39,7 +39,7 @@ export function ProcessMotion({ children }: { children: ReactNode }) {
         viewBox="0 0 1200 200"
         preserveAspectRatio="none"
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 -top-10 h-[200px] w-full overflow-visible max-[900px]:hidden"
+        className="pointer-events-none absolute inset-x-0 -top-10 h-[200px] w-full overflow-visible max-[900px]:hidden rtl:-scale-x-100"
       >
         <path
           ref={thread}

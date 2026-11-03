@@ -15,7 +15,7 @@ export function Drawer({ open, onClose, className, ...rest }: Props) {
       className={cn(
         'm-0 ms-auto me-0 h-dvh max-h-none max-w-none bg-bg p-0 text-fg',
         'translate-x-full transition-transform duration-500 ease-expo rtl:-translate-x-full data-[open]:translate-x-0',
-        'backdrop:bg-coal/45',
+        'backdrop:bg-coal/0 backdrop:transition-colors backdrop:duration-500 data-[open]:backdrop:bg-coal/45',
         className,
       )}
       {...rest}
