@@ -24,7 +24,7 @@
   },
   "apphosting": {
     "backendId": "nexs-web",
-    "rootDir": "apps/web",
+    "rootDir": "/",
     "ignore": [
       "node_modules",
       "**/node_modules",

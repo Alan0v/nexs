@@ -1,8 +1,13 @@
-# Firebase App Hosting config for the Next.js app (apps/web).
+# Firebase App Hosting config for the Next.js app in apps/web. It sits at the repo root because the
+# pnpm workspace has one lockfile here; the build and run commands target the web app.
 # Docs: https://firebase.google.com/docs/app-hosting/configure
 # Sized for near-zero cost on Blaze: scale to zero when idle (no traffic, no charge) and at most
 # two instances, a ceiling on the bill if traffic or abuse spikes. Rate limits are shared through
 # Firestore, so they hold across both.
+scripts:
+  buildCommand: pnpm --filter @nexs/web build
+  runCommand: pnpm --filter @nexs/web start
+
 runConfig:
   minInstances: 0
   maxInstances: 2
