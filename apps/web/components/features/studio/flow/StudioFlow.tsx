@@ -10,6 +10,7 @@ import { useShop } from '@/components/features/shop/ShopProvider';
 import { Button } from '@/components/ui/Button';
 import { useShopText } from '@/lib/shop/use-shop-text';
 import { useStudioStore } from '@/lib/stores/studio-store';
+import type { PatternMode } from '@/lib/studio/pattern-mode';
 import { isStepId } from '@/lib/studio/steps';
 import { baseYarnOf, templateForProduct } from '@/lib/studio/templates';
 import { ConfirmDialog } from './ConfirmDialog';
@@ -22,12 +23,12 @@ type Props = {
   from?: string;
   /** Step to open on (`?step=`); steps that are not reachable yet fall back to the furthest one. */
   step?: string;
-  /** The AI pattern designer is on for this server (decided there, not in the browser). */
-  aiPatterns: boolean;
+  /** How the AI pattern designer is offered (decided on the server, not in the browser). */
+  patternMode: PatternMode;
 };
 
 /** The studio: reads the saved draft (or the link's starting piece), then shows the current step. */
-export function StudioFlow({ from, step: requestedStep, aiPatterns }: Props) {
+export function StudioFlow({ from, step: requestedStep, patternMode }: Props) {
   const t = useTranslations('studioFlow');
   const shop = useShop();
   const { text } = useShopText();
@@ -97,7 +98,7 @@ export function StudioFlow({ from, step: requestedStep, aiPatterns }: Props) {
           <StepHeader />
           {step === 'start' && <StartStep />}
           {step === 'measurements' && <MeasurementsStep />}
-          {step === 'design' && <DesignStep aiPatterns={aiPatterns} />}
+          {step === 'design' && <DesignStep patternMode={patternMode} />}
           {step === 'photos' && <PhotosStep />}
           {step === 'send' && <SendStep />}
         </>

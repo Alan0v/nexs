@@ -4,7 +4,7 @@ import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { StudioFlow } from '@/components/features/studio/flow/StudioFlow';
 import { routing } from '@/i18n/routing';
-import { patterns } from '@/lib/server/shop';
+import { patternMode } from '@/lib/server/shop';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -27,5 +27,5 @@ export default async function StudioPage({ params, searchParams }: Props) {
 
   // The design lives in the browser, so the server only passes along where the shopper wants to start.
   const { from, step } = await searchParams;
-  return <StudioFlow from={first(from)} step={first(step)} aiPatterns={patterns.isEnabled} />;
+  return <StudioFlow from={first(from)} step={first(step)} patternMode={patternMode} />;
 }

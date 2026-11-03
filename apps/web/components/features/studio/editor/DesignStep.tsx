@@ -9,10 +9,13 @@ import { useShop } from '@/components/features/shop/ShopProvider';
 import { StepNav } from '@/components/features/studio/flow/StepNav';
 import { formatCount } from '@/lib/format';
 import { useStudioStore } from '@/lib/stores/studio-store';
-import { aiIdOf } from '@/lib/studio/ai-motifs';
+import { aiIdOf, type StampChoice } from '@/lib/studio/ai-motifs';
+import type { TileMode } from '@/lib/studio/motifs';
+import type { PatternMode } from '@/lib/studio/pattern-mode';
 import { needsMeasurements } from '@/lib/studio/steps';
 import type { Cell } from '@/lib/studio/view';
 import { AiPatternPanel } from './ai/AiPatternPanel';
+import { ExternalPatternPanel } from './ai/external/ExternalPatternPanel';
 import { AnalysisPanel } from './AnalysisPanel';
 import { EditorCanvas, type CanvasHandle } from './EditorCanvas';
 import { PanelTabs } from './PanelTabs';
@@ -48,13 +51,13 @@ function useUndoShortcuts(undo: () => void, redo: () => void) {
   }, [undo, redo]);
 }
 
-export function DesignStep({ aiPatterns }: { aiPatterns: boolean }) {
+export function DesignStep({ patternMode }: { patternMode: PatternMode }) {
   const design = useStudioStore((s) => s.design);
-  return design ? <DesignEditor design={design} aiPatterns={aiPatterns} /> : null;
+  return design ? <DesignEditor design={design} patternMode={patternMode} /> : null;
 }
 
 /** The design step: panel tabs and canvas on one side, tools, yarn and analysis on the other. */
-function DesignEditor({ design, aiPatterns }: { design: StitchDesign; aiPatterns: boolean }) {
+function DesignEditor({ design, patternMode }: { design: StitchDesign; patternMode: PatternMode }) {
   const t = useTranslations('editor');
   const stitches = useTranslations('stitches');
   const panelNames = useTranslations('panels');
@@ -73,6 +76,12 @@ function DesignEditor({ design, aiPatterns }: { design: StitchDesign; aiPatterns
   const hexOf = useCallback((id: string) => yarnById.get(id)?.hex ?? FALLBACK_HEX, [yarnById]);
   const base = design.palette[0]!;
   const tools = useEditorTools(design, yarns.find((y) => y.id !== base)?.id ?? base);
+  // Both AI panels end the same way: the new motif becomes the stamp, with the repeat it was designed for.
+  const stampGenerated = (choice: StampChoice, tile: TileMode) => {
+    tools.setMotifId(choice);
+    tools.setTile(tile);
+    tools.setTool('stamp');
+  };
   const canvas = useRef<CanvasHandle>(null);
   const [cursorText, setCursorText] = useState('');
   useUndoShortcuts(undo, redo);
@@ -99,7 +108,8 @@ function DesignEditor({ design, aiPatterns }: { design: StitchDesign; aiPatterns
   return (
     <div className="grid gap-6">
       <div className="grid grid-cols-[minmax(0,1fr)_minmax(280px,340px)] items-start gap-6 max-[1000px]:grid-cols-1">
-        <div className="grid min-w-0 gap-3">
+        {/* The tools column is long; keep the canvas in view while scrolling it, so a stamp can be placed right away. */}
+        <div className="grid min-w-0 gap-3 min-[1001px]:sticky min-[1001px]:top-[84px] min-[1001px]:self-start">
           <PanelTabs design={design} value={panelId} onChange={setPanelId} hexOf={hexOf} />
           <Toolbar
             tool={tools.tool}
@@ -175,15 +185,8 @@ function DesignEditor({ design, aiPatterns }: { design: StitchDesign; aiPatterns
               onTile={tools.setTile}
             />
           )}
-          {aiPatterns && (
-            <AiPatternPanel
-              onStamp={(choice, tile) => {
-                tools.setMotifId(choice);
-                tools.setTile(tile);
-                tools.setTool('stamp');
-              }}
-            />
-          )}
+          {patternMode === 'api' && <AiPatternPanel onStamp={stampGenerated} />}
+          {patternMode === 'external' && <ExternalPatternPanel onStamp={stampGenerated} />}
           <ReplaceColour design={design} panelId={panelId} onCommit={commit} />
           <AnalysisPanel
             design={design}

@@ -611,6 +611,42 @@
       "failed": "Bu deseni tasarlayamadık. Lütfen tekrar deneyin.",
       "rateLimited": "Bu bağlantıdan çok fazla desen isteği geldi. Lütfen birkaç dakika bekleyip tekrar deneyin.",
       "dailyCap": "Desen tasarımcısı bugünkü sınırına ulaştı. Lütfen yarın tekrar deneyin."
+    },
+    "external": {
+      "intro": "Bir desen anlatın, hazırladığımız istemi kullandığınız herhangi bir yapay zekâ sohbetine yapıştırın, gelen yanıtı buraya geri yapıştırın. Biz de onu parçanıza damgalayabileceğiniz ilmeklere çeviririz.",
+      "steps": {
+        "describe": "Anlatın",
+        "copy": "İstemi kopyalayın",
+        "paste": "Yanıtı yapıştırın"
+      },
+      "createPrompt": "İstemi oluştur",
+      "copyHelp": "Claude, ChatGPT veya Gemini gibi kullandığınız herhangi bir yapay zekâ sohbetine yapıştırın.",
+      "promptBoxLabel": "Yapay zekâ için istem",
+      "copyPrompt": "İstemi kopyala",
+      "copied": "İstem kopyalandı.",
+      "copyManual": "Otomatik olarak kopyalayamadık. Metin seçili: kopyalamak için Ctrl+C tuşlarına basın.",
+      "replyLabel": "Yapay zekânın yanıtı",
+      "replyHint": "Yanıtın tamamını yapıştırın. Desenin çevresindeki sohbet metni sorun değil.",
+      "readReply": "Yanıtı oku",
+      "startAgain": "Baştan başla",
+      "replyEmpty": "Önce yapay zekânın yanıtını yapıştırın.",
+      "replyRead": "Yanıt okundu: {name}.",
+      "problemTitle": "Bu yanıtı kullanamadık.",
+      "problemNext": "Düzeltmeyi kopyalayın, aynı yapay zekâ sohbetine yapıştırın, sonra gelen yeni yanıtı buraya yapıştırın.",
+      "copyFix": "Yapay zekâ için düzeltmeyi kopyala",
+      "fixLabel": "Yapay zekâ için düzeltme",
+      "fixCopied": "Düzeltme kopyalandı.",
+      "problems": {
+        "no_json": "Bu yanıtta bir desen bulamadık. Yapay zekâdan yalnızca JSON nesnesiyle yanıt vermesini isteyin.",
+        "bad_format": "Yanıt ihtiyacımız olan biçimde değil. Yapay zekâdan istemdeki biçimi aynen izlemesini isteyin.",
+        "too_big": "Desen çok büyük. Yapay zekâdan daha küçük bir tane isteyin: en fazla {max} sıra ve {max} ilmek genişliğinde.",
+        "ragged_rows": "Sıraların uzunluğu aynı değil, bu yüzden desen hizalanmıyor.",
+        "duplicate_symbol": "Anahtarda aynı harf iki farklı ilmek için kullanılmış.",
+        "unknown_symbol": "Desendeki bir harf anahtarda açıklanmamış.",
+        "unknown_yarn": "Desen elimizde olmayan bir ip kullanıyor. Yapay zekâdan yalnızca istemdeki ipleri kullanmasını isteyin.",
+        "empty": "Desende hiç ilmek yok, yalnızca boşluk var."
+      },
+      "disclosure": "Seçtiğiniz yapay zekâ tarafından, anlatımınızdan tasarlandı. Mağaza her tasarımı örmeden önce kontrol eder."
     }
   }
 }

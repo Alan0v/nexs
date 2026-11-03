@@ -611,6 +611,42 @@
       "failed": "Me nikaribû vê nexşê sêwirîne. Ji kerema xwe dîsa biceribînin.",
       "rateLimited": "Ji vê girêdanê gelek daxwazên nexşê hatin. Ji kerema xwe çend hûrdeman bisekinin û dîsa biceribînin.",
       "dailyCap": "Sêwiranêrê nexşan îro gihîşt sînorê xwe. Ji kerema xwe sibê dîsa biceribînin."
+    },
+    "external": {
+      "intro": "Nexşekê rave bikin, fermana ku em amade dikin di her sohbeta zîrekiya çêkirî ya ku bi kar tînin de kopî bikin, paşê bersiva wê li vir pêve bikin. Em wê dikin gir da ku hûn wê wekî mohrê li ser perçeya xwe deynin.",
+      "steps": {
+        "describe": "Ravekirin",
+        "copy": "Fermanê kopî bikin",
+        "paste": "Bersivê pêve bikin"
+      },
+      "createPrompt": "Fermanê çêbike",
+      "copyHelp": "Wê di her sohbeta zîrekiya çêkirî ya ku bi kar tînin de pêve bikin, wekî Claude, ChatGPT an Gemini.",
+      "promptBoxLabel": "Ferman ji bo zîrekiya çêkirî",
+      "copyPrompt": "Fermanê kopî bike",
+      "copied": "Ferman hat kopîkirin.",
+      "copyManual": "Me nikaribû bixwe kopî bikira. Nivîs hatiye hilbijartin: ji bo kopîkirinê Ctrl+C bikirtînin.",
+      "replyLabel": "Bersiva zîrekiya çêkirî",
+      "replyHint": "Tevahiya bersivê pêve bikin. Nivîsa sohbetê li dora nexşê pirsgirêk nîne.",
+      "readReply": "Bersivê bixwîne",
+      "startAgain": "Ji nû ve dest pê bike",
+      "replyEmpty": "Pêşî bersiva zîrekiya çêkirî pêve bikin.",
+      "replyRead": "Bersiv hat xwendin: {name}.",
+      "problemTitle": "Me nikaribû vê bersivê bi kar bîne.",
+      "problemNext": "Rastkirinê kopî bikin, di heman sohbetê de pêve bikin, paşê bersiva nû li vir pêve bikin.",
+      "copyFix": "Rastkirinê ji bo zîrekiya çêkirî kopî bike",
+      "fixLabel": "Rastkirin ji bo zîrekiya çêkirî",
+      "fixCopied": "Rastkirin hat kopîkirin.",
+      "problems": {
+        "no_json": "Me di vê bersivê de nexşek nedît. Ji zîrekiya çêkirî bixwazin ku tenê bi JSON bersiv bide.",
+        "bad_format": "Bersiv ne di formata ku em hewce dikin de ye. Ji wê bixwazin ku formata di fermanê de tam bişopîne.",
+        "too_big": "Nexş pir mezin e. Nexşeke piçûktir bixwazin, herî zêde {max} rêz û {max} gir fireh.",
+        "ragged_rows": "Hemû rêz ne yek dirêjî ne, ji ber vê nexş rast nayê hev.",
+        "duplicate_symbol": "Heman tîp di kilîtê de ji bo du girên cuda hatiye bikaranîn.",
+        "unknown_symbol": "Tîpek di nexşê de heye ku di kilîtê de nehatiye ravekirin.",
+        "unknown_yarn": "Nexş rîsekî bi kar tîne ku ya me tune. Ji wê bixwazin ku tenê rîsên di fermanê de bi kar bîne.",
+        "empty": "Di nexşê de tu gir tune, tenê valahî heye."
+      },
+      "disclosure": "Ji aliyê zîrekiya çêkirî ya ku we hilbijartiye ve, ji ravekirina we hatiye sêwirandin. Dikan her sêwiranê berî çêkirinê kontrol dike."
     }
   }
 }

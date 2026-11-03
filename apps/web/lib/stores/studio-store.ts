@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { History, StitchDesign, type Edit, type Measurements, type TemplateId } from '@nexs/stitch';
+import { EMPTY_EXTERNAL_FLOW, type ExternalFlow } from '@/lib/studio/ai-external';
 import { MAX_AI_MOTIFS, type AiMotif } from '@/lib/studio/ai-motifs';
 import { EMPTY_CONTACT, type Contact, type ContactField } from '@/lib/studio/contact';
 import { clearDraft, MAX_NOTES, readDraft, type StoredReference, type StudioDraft } from '@/lib/studio/draft';
@@ -29,6 +30,8 @@ type StudioState = {
   contact: Contact;
   /** Motifs from the AI designer, newest first (at most MAX_AI_MOTIFS). */
   aiMotifs: AiMotif[];
+  /** Where the shopper is in the external-AI flow (describe, copy the prompt, paste the reply). */
+  aiExternal: ExternalFlow;
 
   hydrate: (options: { start: Start | null; step: StepId | null }) => void;
   setStep: (step: StepId) => void;
@@ -46,6 +49,7 @@ type StudioState = {
   addAiMotif: (motif: AiMotif) => void;
   removeAiMotif: (id: string) => void;
   markAiStamped: (id: string) => void;
+  setAiExternal: (patch: Partial<ExternalFlow>) => void;
   markSent: () => void;
   reset: () => void;
 };
@@ -65,6 +69,7 @@ const blank = {
   references: [] as StoredReference[],
   contact: EMPTY_CONTACT,
   aiMotifs: [] as AiMotif[],
+  aiExternal: EMPTY_EXTERNAL_FLOW,
 };
 
 /** A piece with nothing to measure goes straight to a design; others wait for measurements. */
@@ -94,6 +99,7 @@ function fromDraft(draft: StudioDraft) {
     references: draft.references,
     contact: draft.contact,
     aiMotifs: draft.aiMotifs,
+    aiExternal: draft.aiExternal,
   };
 }
 
@@ -169,6 +175,7 @@ export const useStudioStore = create<StudioState>()((set, get) => ({
   addAiMotif: (motif) => set((s) => ({ aiMotifs: [motif, ...s.aiMotifs].slice(0, MAX_AI_MOTIFS) })),
   removeAiMotif: (id) => set((s) => ({ aiMotifs: s.aiMotifs.filter((m) => m.id !== id) })),
   markAiStamped: (id) => set((s) => ({ aiMotifs: s.aiMotifs.map((m) => (m.id === id ? { ...m, stamped: true } : m)) })),
+  setAiExternal: (patch) => set((s) => ({ aiExternal: { ...s.aiExternal, ...patch } })),
 
   markSent: () => {
     clearDraft();

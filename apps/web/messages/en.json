@@ -608,6 +608,42 @@
       "failed": "We couldn't design that pattern. Please try again.",
       "rateLimited": "Too many pattern requests from this connection. Please wait a few minutes and try again.",
       "dailyCap": "The pattern designer has reached its limit for today. Please try again tomorrow."
+    },
+    "external": {
+      "intro": "Describe a pattern, copy the prompt we make into any AI chat you use, then paste its reply back. We turn it into stitches you can stamp onto your piece.",
+      "steps": {
+        "describe": "Describe",
+        "copy": "Copy the prompt",
+        "paste": "Paste the reply"
+      },
+      "createPrompt": "Create prompt",
+      "copyHelp": "Paste it into any AI chat you use, such as Claude, ChatGPT or Gemini.",
+      "promptBoxLabel": "Prompt for the AI",
+      "copyPrompt": "Copy prompt",
+      "copied": "Prompt copied.",
+      "copyManual": "We couldn't copy it automatically. The text is selected: press Ctrl+C to copy it.",
+      "replyLabel": "The AI's reply",
+      "replyHint": "Paste the whole reply. Chat text around the pattern is fine.",
+      "readReply": "Read reply",
+      "startAgain": "Start again",
+      "replyEmpty": "Paste the AI's reply first.",
+      "replyRead": "Reply read: {name}.",
+      "problemTitle": "We couldn't use that reply.",
+      "problemNext": "Copy the correction, paste it into the same AI chat, then paste its new reply here.",
+      "copyFix": "Copy correction for the AI",
+      "fixLabel": "Correction for the AI",
+      "fixCopied": "Correction copied.",
+      "problems": {
+        "no_json": "We couldn't find a pattern in that reply. Ask the AI to answer with only the JSON object.",
+        "bad_format": "The reply isn't in the format we need. Ask the AI to follow the format in the prompt exactly.",
+        "too_big": "The pattern is too large. Ask the AI for a smaller one, at most {max} rows and {max} stitches wide.",
+        "ragged_rows": "The rows are not all the same length, so the pattern doesn't line up.",
+        "duplicate_symbol": "The same letter is used for two different stitches in the key.",
+        "unknown_symbol": "A letter in the pattern isn't explained in the key.",
+        "unknown_yarn": "The pattern uses a yarn we don't have. Ask the AI to use only the yarns in the prompt.",
+        "empty": "The pattern has no stitches in it, only empty space."
+      },
+      "disclosure": "Designed by the AI you chose, from your description. The shop checks every design before making it."
     }
   }
 }

@@ -14,7 +14,8 @@ type Props = {
   motif: Motif;
   heading: Ref<HTMLHeadingElement>;
   onUseAsStamp: () => void;
-  onTryAgain: () => void;
+  /** Left out when there is nothing to re-run (the external flow has its own way to start again). */
+  onTryAgain?: () => void;
   onDiscard: () => void;
 };
 
@@ -43,9 +44,11 @@ export function PatternResult({ entry, motif, heading, onUseAsStamp, onTryAgain,
         <Button onClick={onUseAsStamp} data-testid="ai-use-stamp" className="px-5 py-2.5">
           {t('useAsStamp')}
         </Button>
-        <Button variant="stitch" onClick={onTryAgain} data-testid="ai-try-again" className="px-5 py-2.5">
-          {t('tryAgain')}
-        </Button>
+        {onTryAgain && (
+          <Button variant="stitch" onClick={onTryAgain} data-testid="ai-try-again" className="px-5 py-2.5">
+            {t('tryAgain')}
+          </Button>
+        )}
         <Button variant="stitch" onClick={onDiscard} data-testid="ai-discard" className="px-5 py-2.5">
           {t('discard')}
         </Button>

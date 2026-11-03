@@ -16,6 +16,7 @@ import {
   WhatsAppProvider,
 } from '@nexs/core/adapters';
 import { seedCategories, seedProducts, seedYarns } from '@nexs/core/seed';
+import type { PatternMode } from '@/lib/studio/pattern-mode';
 import { FakePatternGenerator } from './fake-pattern-generator';
 
 // Composition root: the only place that chooses adapters. Swap the in-memory repositories for
@@ -60,6 +61,8 @@ function compose() {
 function patternGenerator() {
   const mode = process.env.NEXS_AI_PATTERNS;
   if (mode === 'fake') return new FakePatternGenerator();
+  // External mode never calls the API, so the server action stays closed even if the flag is on.
+  if (mode === 'external') return null;
   return featureFlags.aiPatternDesigner || mode === 'on' ? new ClaudePatternGenerator() : null;
 }
 
@@ -70,6 +73,13 @@ const shared = globalThis as typeof globalThis & { __nexsServices?: ReturnType<t
 const services = (shared.__nexsServices ??= compose());
 
 export const { catalog, payments, checkout, tracking, customRequests, patterns } = services;
+
+/**
+ * `external` needs no server work at all (the shopper copies a prompt into an AI chat of their own
+ * and pastes the reply back), so it is chosen only by NEXS_AI_PATTERNS=external. `api` is the
+ * Claude-backed designer, or the test fake.
+ */
+export const patternMode: PatternMode = process.env.NEXS_AI_PATTERNS === 'external' ? 'external' : patterns.isEnabled ? 'api' : 'off';
 
 export const REGION_COOKIE = 'nexs-region';
 const DEFAULT_REGION: RegionId = 'iraq-krg';
