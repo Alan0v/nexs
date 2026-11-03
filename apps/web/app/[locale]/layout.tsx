@@ -33,7 +33,12 @@ export async function generateMetadata({ params }: Pick<Props, 'params'>): Promi
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: 'site' });
-  return { title: t('title'), description: t('description') };
+  return {
+    title: t('title'),
+    description: t('description'),
+    // Sample products and draft text: kept out of search engines until launch sets NEXS_INDEXING=on.
+    ...(process.env.NEXS_INDEXING === 'on' ? {} : { robots: { index: false, follow: false } }),
+  };
 }
 
 export default async function LocaleLayout({ children, params }: Props) {

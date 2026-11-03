@@ -107,7 +107,10 @@
     "payWhatsapp": "WhatsApp",
     "concept": "Concept only: nothing was sent.",
     "legal": "© 2026 Nexş · Concept, sample products and prices",
-    "draft": "Translations are drafts for native review"
+    "draft": "Translations are drafts for native review",
+    "privacy": "Privacy",
+    "terms": "Terms of sale",
+    "legalNav": "Legal"
   },
   "cart": {
     "title": "Your bag",
@@ -645,5 +648,34 @@
       },
       "disclosure": "Designed by the AI you chose, from your description. The shop checks every design before making it."
     }
+  },
+  "info": {
+    "draft": "Draft: the Nexş team still has to confirm these details.",
+    "more": "More help",
+    "sizes": {
+      "caption": "Body measurements for each size, in centimetres",
+      "size": "Size"
+    },
+    "rates": {
+      "caption": "Delivery price and ways to pay, by region",
+      "region": "Region",
+      "price": "Delivery",
+      "pay": "Ways to pay"
+    },
+    "contact": {
+      "heading": "Write to us",
+      "whatsapp": "WhatsApp",
+      "email": "Email",
+      "instagram": "Instagram",
+      "placeholder": "These contact details are placeholders until the shop's real ones are added."
+    }
+  },
+  "notFound": {
+    "eyebrow": "Error 404",
+    "title": "This page dropped a stitch.",
+    "body": "The page you were looking for is not here. It may have moved, or the link may be wrong.",
+    "home": "Back to the home page",
+    "shop": "Browse the shop",
+    "studio": "Open the custom studio"
   }
 }

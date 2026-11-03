@@ -1,0 +1,260 @@
+{
+  "about": {
+    "title": "Hikayemiz",
+    "description": "Nexş, tığ işi giysileri elle, ilmek ilmek üretir.",
+    "lead": "Nexş, desen demek. Yaptığımız her parça bir ilmek şemasıyla başlar ve yıllarca giyebileceğiniz bir şeye dönüşür.",
+    "draft": true,
+    "sections": [
+      {
+        "heading": "El yapımı",
+        "paragraphs": [
+          "Her parça baştan sona elle örülür. Tığ işi ilmeği hiçbir makine yapamaz; bu yüzden her kazak, bluz ve çanta, onu yapan kişinin saatlerini taşır.",
+          "Aynı modelin iki parçası arasındaki küçük farkların normal olmasının nedeni de bu. Bunlar elin izidir, kusur değil."
+        ]
+      },
+      {
+        "heading": "Bilerek yavaş",
+        "paragraphs": [
+          "Büyük sezonlar yerine küçük koleksiyonlar üretiyoruz. Birçok parça siparişe özel yapılır; böylece kimsenin istemediği bir şey üretilmez.",
+          "İyi yıkanan, giydikçe yumuşayan iplikler seçiyoruz ve uzun ömürlü olsunlar diye nasıl bakacağınızı anlatıyoruz."
+        ]
+      },
+      {
+        "heading": "Sizin, ilmek ilmek",
+        "paragraphs": [
+          "Özel stüdyoda bir parçanın her ilmeğini değiştirebilirsiniz: renklerini, dokusunu, bedenini. Her tasarımı inceler, size bir fiyat gönderir ve ancak siz kabul edince başlarız."
+        ]
+      }
+    ]
+  },
+  "size-guide": {
+    "title": "Beden rehberi",
+    "description": "Her Nexş bedeni için vücut ölçüleri, santimetre cinsinden.",
+    "lead": "Bedenlerimiz giysi ölçülerine değil, vücut ölçülerine göre belirlenir. Önce kendinizi ölçün, sonra göğüs ölçünüze en yakın bedeni seçin.",
+    "sections": [
+      {
+        "heading": "Nasıl ölçülür",
+        "items": [
+          "Göğüs: koltuk altlarının altından, göğsünüzün en dolgun yerinden geçecek şekilde; mezura düz dursun.",
+          "Boy: boynun yanındaki omuz noktasının en üstünden, etek ucunun olmasını istediğiniz yere kadar.",
+          "Kol: omuz ucundan bileğe kadar, kolunuz serbestken.",
+          "Baş: başınızın çevresinden, kulaklarınızın ve kaşlarınızın hemen üstünden."
+        ]
+      },
+      {
+        "heading": "İki beden arasında mısınız?",
+        "paragraphs": [
+          "Tığ işi, örme giysilere göre daha az esner. Rahat bir kalıp için büyük bedeni, daha vücuda oturan bir kalıp için küçük bedeni seçin. Ya da parçanın sizin ölçülerinize göre yapıldığı özel stüdyoyu kullanın."
+        ]
+      }
+    ]
+  },
+  "care": {
+    "title": "Tığ işi bakımı",
+    "description": "El yapımı tığ işini uzun ömürlü kılmak için nasıl yıkanır, kurutulur ve saklanır.",
+    "lead": "El yapımı tığ işi, nazik davranılırsa yıllarca dayanır. Önce parçanızın bakım etiketine bakın; aşağıdakiler genel kurallardır.",
+    "sections": [
+      {
+        "heading": "Yıkama",
+        "items": [
+          "Soğuk suda (en fazla 30 °C) ve yün ya da hassas çamaşırlar için hafif bir deterjanla elde yıkayın.",
+          "Suyu parçanın içinden usulca geçirin. Asla ovmayın, bükmeyin, sıkmayın.",
+          "Koyu ve canlı renkleri ilk birkaç yıkamada ayrı yıkayın."
+        ]
+      },
+      {
+        "heading": "Kurutma",
+        "items": [
+          "Suyunun çoğunu almak için parçayı bir havlunun içinde sarın.",
+          "Kuru bir havlunun üzerine düz serip şeklini hafifçe düzeltin.",
+          "Doğrudan güneşten ve radyatörden uzak tutun, kurutma makinesini asla kullanmayın."
+        ]
+      },
+      {
+        "heading": "Saklama",
+        "items": [
+          "Tığ işini katlayın, asmayın. Asmak, ilmekleri zamanla uzatır.",
+          "Temiz ve kuru saklayın; güveleri uzak tutmak için sedir ya da lavanta koyun.",
+          "Giydikçe oluşan küçük lif topakları (boncuklanma) normaldir ve kumaş tarağıyla temizlenebilir."
+        ]
+      },
+      {
+        "heading": "Çekilmiş ilmek",
+        "paragraphs": [
+          "Gevşemiş bir ilmeği kesmeyin. İçeriden usulca yerine yerleştirin ya da bize ulaşın, yardım edelim."
+        ]
+      }
+    ]
+  },
+  "delivery": {
+    "title": "Teslimat ve iade",
+    "description": "Nereye teslim ettiğimiz, ne kadar tuttuğu, ne kadar sürdüğü ve iadelerin nasıl işlediği.",
+    "lead": "Irak'ın Kürdistan Bölgesi'ne, Türkiye'ye ve yurt dışına teslimat yapıyoruz. Teslimat ücreti her bölge için tek ve sabittir.",
+    "draft": true,
+    "sections": [
+      {
+        "heading": "Ne kadar sürer",
+        "items": [
+          "Hazır parçalar 2 ila 4 iş günü içinde stüdyomuzdan çıkar.",
+          "Siparişe özel parçaların gönderilmeden önce yapılması 1 ila 3 hafta sürer.",
+          "Özel stüdyo parçaları daha uzun sürer; süreyi fiyatla birlikte size bildiririz."
+        ]
+      },
+      {
+        "heading": "İadeler",
+        "paragraphs": [
+          "Hazır parçalar, giyilmemiş, yıkanmamış ve orijinal ambalajındaysa teslimattan sonra 14 gün içinde iade edilebilir. Önce bize ulaşın, nasıl geri göndereceğinizi anlatalım.",
+          "Siparişe özel ve özel tasarım parçalar size özel yapıldığı için, hasarlı gelmedilerse ya da siparişinizden farklı değillerse iade edilemez."
+        ]
+      },
+      {
+        "heading": "Hasarlı ya da yanlış parça",
+        "paragraphs": [
+          "Bir şey hasarlı gelirse ya da sipariş ettiğiniz şey değilse, teslimattan sonraki 7 gün içinde sipariş numaranız ve bir fotoğrafla bize ulaşın. Onarır, yeniden yapar ya da ücretini iade ederiz."
+        ]
+      }
+    ]
+  },
+  "faq": {
+    "title": "Sorular",
+    "description": "Nexş siparişleri, özel parçalar ve teslimat hakkında sık sorulan soruların yanıtları.",
+    "lead": "Sorunuz burada yoksa bize yazın. Her mesajı bir insan okur.",
+    "draft": true,
+    "sections": [
+      {
+        "heading": "Her parça gerçekten el yapımı mı?",
+        "paragraphs": [
+          "Evet. Tığ işi makineyle yapılamaz; bu yüzden her parçanın her ilmeği elle örülür."
+        ]
+      },
+      {
+        "heading": "Nasıl ödeme yaparım?",
+        "paragraphs": [
+          "Kürdistan Bölgesi'nde ve Türkiye'de siparişiniz geldiğinde nakit ödeyebilirsiniz (kapıda ödeme). Ödemeyi bizimle WhatsApp üzerinden de ayarlayabilirsiniz. Kartla ödeme yakında geliyor."
+        ]
+      },
+      {
+        "heading": "Hesap açmam gerekiyor mu?",
+        "paragraphs": [
+          "Hayır. Misafir olarak sipariş verebilirsiniz. Sipariş verdikten sonra, siparişi takip edebileceğiniz özel bir bağlantı alırsınız."
+        ]
+      },
+      {
+        "heading": "Özel bir parça nasıl yapılır?",
+        "paragraphs": [
+          "Özel stüdyoyu açın, bir parça ve bedeninizi seçin, istediğiniz ilmeği değiştirin. Fotoğraf ve not ekleyip gönderin. Tasarımı inceler, size bir fiyat ve süre bildiririz; siz kabul edince başlarız."
+        ]
+      },
+      {
+        "heading": "Yapay zekâ desen tasarımcısı nedir?",
+        "paragraphs": [
+          "Stüdyoda bir deseni kelimelerle anlatıp bir yapay zekânın onu bizim ipliklerimizle çizmesini sağlayabilirsiniz. Stüdyo deseni siz vermeden önce kontrol eder, biz de örmeden önce yeniden kontrol ederiz."
+        ]
+      },
+      {
+        "heading": "Siparişimi değiştirebilir veya iptal edebilir miyim?",
+        "paragraphs": [
+          "Sipariş numaranızla mümkün olan en kısa sürede bize ulaşın. Parçanızı örmeye ya da göndermeye başlamadığımız sürece genellikle değiştirebilir veya iptal edebiliriz."
+        ]
+      },
+      {
+        "heading": "Aynı modelin iki parçası neden biraz farklı görünüyor?",
+        "paragraphs": [
+          "Çünkü elle örülüyorlar. Gerginlikteki ve renkteki küçük farklar her el yapımı parçanın bir parçasıdır."
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "title": "İletişim",
+    "description": "Nexş'e nasıl ulaşılır.",
+    "lead": "Bir parça, bir sipariş ya da özel bir fikir hakkındaki sorularınız için yardımcı olmaktan mutluluk duyarız. Varsa lütfen sipariş veya istek numaranızı ekleyin.",
+    "draft": true,
+    "sections": [
+      {
+        "heading": "Ne zaman yanıt veririz",
+        "paragraphs": [
+          "Genellikle bir iş günü içinde İngilizce, Kürtçe, Arapça veya Türkçe yanıt veririz."
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Gizlilik",
+    "description": "Nexş'in hangi kişisel bilgileri topladığı ve nasıl kullandığı.",
+    "lead": "Yalnızca siparişinizi üretmek ve teslim etmek için gerekenleri topluyoruz. Bilgilerinizi satmıyoruz, size reklam göstermiyoruz ve takip çerezleri kullanmıyoruz.",
+    "draft": true,
+    "sections": [
+      {
+        "heading": "Ne topluyoruz",
+        "items": [
+          "Sipariş verdiğinizde: adınız, telefon numaranız, e-postanız (verirseniz), teslimat adresiniz ve ne sipariş ettiğiniz.",
+          "Özel istek gönderdiğinizde: aynı iletişim bilgileri, tasarımınız, notlarınız ve yüklediğiniz fotoğraflar.",
+          "Kısa bir süre için, internet adresinizin karıştırılmış (hash'lenmiş) hali; yalnızca tekrarlanan istenmeyen siparişler gibi kötüye kullanımı önlemek için kullanılır."
+        ]
+      },
+      {
+        "heading": "Cihazınızda ne kalır",
+        "paragraphs": [
+          "Sepetiniz, stüdyo taslağınız ve seçtiğiniz teslimat bölgesi, geri döndüğünüzde hâlâ orada olsun diye kendi tarayıcınızda saklanır. Sipariş verene ya da istek gönderene kadar bize iletilmez."
+        ]
+      },
+      {
+        "heading": "Bilgileri kim işler",
+        "paragraphs": [
+          "Site ve verileri Google Firebase üzerinde barındırılır. Teslimat ortakları, siparişinizi teslim etmek için ihtiyaç duydukları ad, telefon numarası ve adresi alır. Yapay zekâ desen tasarımcısını kendi yapay zekâ sohbetinizle kullanırsanız, orada yazdıklarınız o hizmetle kendi koşulları çerçevesinde paylaşılır."
+        ]
+      },
+      {
+        "heading": "Ne kadar saklıyoruz",
+        "paragraphs": [
+          "Sipariş ve istek kayıtlarını, satış kayıtları için yasanın gerektirdiği süre boyunca saklıyoruz; fotoğrafları ise yalnızca parçanızı yapmak için gerekli olduğu sürece. Hash'lenmiş internet adresleri bir gün içinde otomatik olarak silinir."
+        ]
+      },
+      {
+        "heading": "Haklarınız",
+        "paragraphs": [
+          "Hakkınızda neler tuttuğumuzu sorabilir, düzeltmemizi isteyebilir ya da yasanın izin verdiği durumlarda silmemizi isteyebilirsiniz. İletişim sayfasındaki bilgilerle bize ulaşın."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "title": "Satış koşulları",
+    "description": "Nexş'ten sipariş verdiğinizde geçerli olan koşullar.",
+    "lead": "Bu koşullar, bu sitede verilen her sipariş ve özel istek için geçerlidir.",
+    "draft": true,
+    "sections": [
+      {
+        "heading": "Siparişler",
+        "paragraphs": [
+          "Siparişiniz, siz verdiğinizde değil, biz kabul ettiğimizde onaylanır. Bir parçayı yapamaz ya da teslim edemezsek size söyleriz ve o parça için sizden ücret alınmaz."
+        ]
+      },
+      {
+        "heading": "Fiyatlar",
+        "paragraphs": [
+          "Fiyatlar teslimat bölgenizin para biriminde gösterilir ve parçanın fiyatını içerir. Teslimat, her bölge için tek ve sabit bir ücret olarak ödeme adımında eklenir."
+        ]
+      },
+      {
+        "heading": "Özel parçalar",
+        "paragraphs": [
+          "Özel bir istek, fiyatımızı kabul edene kadar sipariş sayılmaz. Özel bir parça sizin tasarımınıza göre yapıldığı için, kusurlu olmadıkça ya da kabul ettiğiniz tasarımdan farklı olmadıkça iade edilemez. Başkasının logosunu, markasını veya eserini kopyalayan tasarımlar reddedilebilir."
+        ]
+      },
+      {
+        "heading": "El yapımı farklılıklar",
+        "paragraphs": [
+          "Her parça elle yapılır. Boyutta, gerginlikte ve renkte fotoğraflara göre görülen küçük farklar normaldir ve kusur sayılmaz."
+        ]
+      },
+      {
+        "heading": "İadeler ve kusurlar",
+        "paragraphs": [
+          "İadeler, hasarlı parçalar ve yanlış parçalar, teslimat ve iade sayfasında anlatıldığı şekilde ele alınır."
+        ]
+      }
+    ]
+  }
+}

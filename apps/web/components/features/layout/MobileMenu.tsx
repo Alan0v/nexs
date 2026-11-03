@@ -93,7 +93,7 @@ export function MobileMenu() {
           <Link href="/studio" onClick={close} className={item}>
             {t('nav.studio')}
           </Link>
-          <Link href="/#process" onClick={close} className={item}>
+          <Link href="/about" onClick={close} className={item}>
             {t('nav.story')}
           </Link>
         </nav>

@@ -1,0 +1,250 @@
+{
+  "about": {
+    "title": "Our story",
+    "description": "Nexş makes crochet clothing by hand, one stitch at a time.",
+    "lead": "Nexş means pattern. Every piece we make starts as a grid of stitches and ends as something you can wear for years.",
+    "draft": true,
+    "sections": [
+      {
+        "heading": "Made by hand",
+        "paragraphs": [
+          "Each piece is crocheted by hand from start to finish. No machine can make a crochet stitch, so every sweater, top and bag carries the hours of the person who made it.",
+          "That is also why small differences between two pieces of the same design are normal. They are the mark of the hand, not a flaw."
+        ]
+      },
+      {
+        "heading": "Slow on purpose",
+        "paragraphs": [
+          "We make in small drops instead of big seasons. Many pieces are made to order, so nothing is produced that nobody wants.",
+          "We choose yarns that wash well and wear in gently, and we tell you how to care for them so they last."
+        ]
+      },
+      {
+        "heading": "Yours, stitch by stitch",
+        "paragraphs": [
+          "In the custom studio you can change every stitch of a piece: its colours, its texture, its size. We review every design, send you a price, and only start once you agree."
+        ]
+      }
+    ]
+  },
+  "size-guide": {
+    "title": "Size guide",
+    "description": "Body measurements for each Nexş size, in centimetres.",
+    "lead": "Our sizes are based on body measurements, not garment measurements. Measure yourself, then choose the size closest to your chest.",
+    "sections": [
+      {
+        "heading": "How to measure",
+        "items": [
+          "Chest: around the fullest part of your chest, under the arms, keeping the tape level.",
+          "Length: from the highest point of the shoulder, next to the neck, down to where you want the hem.",
+          "Sleeve: from the shoulder point down to the wrist, with the arm relaxed.",
+          "Head: around the head, just above the ears and eyebrows."
+        ]
+      },
+      {
+        "heading": "Between two sizes?",
+        "paragraphs": [
+          "Crochet has less stretch than knitwear. For a relaxed fit choose the larger size; for a closer fit choose the smaller one. Or use the custom studio, where the piece is made to your own measurements."
+        ]
+      }
+    ]
+  },
+  "care": {
+    "title": "Caring for crochet",
+    "description": "How to wash, dry and store handmade crochet so it lasts.",
+    "lead": "Handmade crochet lasts for years if it is treated gently. Always check the care label on your piece first; these are the general rules.",
+    "sections": [
+      {
+        "heading": "Washing",
+        "items": [
+          "Hand wash in cool water (30 °C at most) with a mild wool or delicates detergent.",
+          "Press the water through gently. Never rub, twist or wring the piece.",
+          "Wash dark and bright colours on their own the first few times."
+        ]
+      },
+      {
+        "heading": "Drying",
+        "items": [
+          "Roll the piece in a towel to take out most of the water.",
+          "Lay it flat on a dry towel and ease it back into shape.",
+          "Keep it away from direct sun and radiators, and never use a tumble dryer."
+        ]
+      },
+      {
+        "heading": "Storing",
+        "items": [
+          "Fold crochet; do not hang it. Hanging stretches the stitches over time.",
+          "Store it clean and dry, with cedar or lavender to keep moths away.",
+          "Small bobbles of fibre (pilling) are normal with wear and can be removed with a fabric comb."
+        ]
+      },
+      {
+        "heading": "A pulled stitch",
+        "paragraphs": [
+          "Do not cut a loose loop. Ease it back into place from the inside, or contact us and we will help."
+        ]
+      }
+    ]
+  },
+  "delivery": {
+    "title": "Delivery and returns",
+    "description": "Where we deliver, what it costs, how long it takes and how returns work.",
+    "lead": "We deliver to the Kurdistan Region of Iraq, Türkiye and internationally. Delivery has one flat price per region.",
+    "draft": true,
+    "sections": [
+      {
+        "heading": "How long it takes",
+        "items": [
+          "Ready pieces leave our studio within 2 to 4 working days.",
+          "Made-to-order pieces take 1 to 3 weeks to make before they are sent.",
+          "Custom studio pieces take longer; we tell you the time with your price."
+        ]
+      },
+      {
+        "heading": "Returns",
+        "paragraphs": [
+          "Ready pieces can be returned within 14 days of delivery if they are unworn, unwashed and in their original packaging. Contact us first and we will explain how to send it back.",
+          "Made-to-order and custom pieces are made for you, so they cannot be returned unless they arrive damaged or different from what you ordered."
+        ]
+      },
+      {
+        "heading": "Damaged or wrong piece",
+        "paragraphs": [
+          "If something arrives damaged or is not what you ordered, contact us within 7 days of delivery with your order number and a photo. We will repair, remake or refund it."
+        ]
+      }
+    ]
+  },
+  "faq": {
+    "title": "Questions",
+    "description": "Answers to common questions about Nexş orders, custom pieces and delivery.",
+    "lead": "If your question is not here, write to us. A person reads every message.",
+    "draft": true,
+    "sections": [
+      {
+        "heading": "Is every piece really handmade?",
+        "paragraphs": ["Yes. Crochet cannot be made by machine, so every stitch of every piece is made by hand."]
+      },
+      {
+        "heading": "How do I pay?",
+        "paragraphs": [
+          "In the Kurdistan Region and Türkiye you can pay in cash when your order arrives. You can also arrange payment with us on WhatsApp. Card payment is coming soon."
+        ]
+      },
+      {
+        "heading": "Do I need an account?",
+        "paragraphs": ["No. You can order as a guest. After you order you get a private link where you can follow it."]
+      },
+      {
+        "heading": "How does a custom piece work?",
+        "paragraphs": [
+          "Open the custom studio, choose a piece and your size, and change any stitch you like. Add photos and notes, and send it. We review the design, reply with a price and a time, and start only after you accept."
+        ]
+      },
+      {
+        "heading": "What is the AI pattern designer?",
+        "paragraphs": [
+          "In the studio you can describe a pattern in words and have an AI draw it in our yarns. The studio checks the pattern before you place it, and we check it again before we make it."
+        ]
+      },
+      {
+        "heading": "Can I change or cancel my order?",
+        "paragraphs": [
+          "Contact us as soon as possible with your order number. Until we start making or sending your piece, we can usually change or cancel it."
+        ]
+      },
+      {
+        "heading": "Why do two pieces of the same design look slightly different?",
+        "paragraphs": ["Because they are made by hand. Small differences in tension and colour are part of every handmade piece."]
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contact",
+    "description": "How to reach Nexş.",
+    "lead": "Questions about a piece, an order or a custom idea: we are happy to help. Please include your order or request number if you have one.",
+    "draft": true,
+    "sections": [
+      {
+        "heading": "When we reply",
+        "paragraphs": ["We usually reply within one working day, in English, Kurdish, Arabic or Turkish."]
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Privacy",
+    "description": "What personal information Nexş collects and how it is used.",
+    "lead": "We only collect what we need to make and deliver your order. We do not sell your information, show you ads or use tracking cookies.",
+    "draft": true,
+    "sections": [
+      {
+        "heading": "What we collect",
+        "items": [
+          "When you order: your name, phone number, email (if you give one), delivery address, and what you ordered.",
+          "When you send a custom request: the same contact details, your design, your notes and any photos you upload.",
+          "For a short time, a scrambled (hashed) form of your internet address, used only to stop abuse such as repeated spam orders."
+        ]
+      },
+      {
+        "heading": "What stays on your device",
+        "paragraphs": [
+          "Your bag, your studio draft and your chosen delivery region are saved in your own browser so they are still there when you come back. They are not sent to us until you order or send a request."
+        ]
+      },
+      {
+        "heading": "Who handles it",
+        "paragraphs": [
+          "The site and its data are hosted by Google Firebase. Delivery partners receive the name, phone number and address they need to deliver your order. If you use the AI pattern designer with your own AI chat, what you type there is shared with that service under its own terms."
+        ]
+      },
+      {
+        "heading": "How long we keep it",
+        "paragraphs": [
+          "We keep order and request records for as long as the law requires for sales records, and photos only as long as they are needed to make your piece. Hashed internet addresses are deleted automatically within a day."
+        ]
+      },
+      {
+        "heading": "Your rights",
+        "paragraphs": [
+          "You can ask us what we hold about you, ask us to correct it, or ask us to delete it where the law allows. Contact us using the details on the contact page."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "title": "Terms of sale",
+    "description": "The terms that apply when you order from Nexş.",
+    "lead": "These terms apply to every order and custom request placed on this site.",
+    "draft": true,
+    "sections": [
+      {
+        "heading": "Orders",
+        "paragraphs": [
+          "Your order is confirmed when we accept it, not when you place it. If we cannot make or deliver a piece, we will tell you and you will not be charged for it."
+        ]
+      },
+      {
+        "heading": "Prices",
+        "paragraphs": [
+          "Prices are shown in the currency of your delivery region and include the price of the piece. Delivery is added at checkout as one flat price per region."
+        ]
+      },
+      {
+        "heading": "Custom pieces",
+        "paragraphs": [
+          "A custom request is not an order until you accept our price. Because a custom piece is made to your design, it cannot be returned unless it is faulty or differs from the design you accepted. Designs that copy someone else's logo, brand or artwork may be declined."
+        ]
+      },
+      {
+        "heading": "Handmade differences",
+        "paragraphs": [
+          "Every piece is made by hand. Small differences in size, tension and colour from the photos are normal and are not a fault."
+        ]
+      },
+      {
+        "heading": "Returns and faults",
+        "paragraphs": ["Returns, damaged pieces and wrong pieces are handled as described on the delivery and returns page."]
+      }
+    ]
+  }
+}

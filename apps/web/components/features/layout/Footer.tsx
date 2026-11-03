@@ -7,6 +7,14 @@ import { NewsletterForm } from './NewsletterForm';
 
 const columnTitle = 'mb-1 text-[.85rem] font-medium text-snow/55';
 const columnLink = 'no-underline hover:text-gold-2';
+const HELP = [
+  ['/about', 'about'],
+  ['/size-guide', 'sizing'],
+  ['/care', 'care'],
+  ['/delivery', 'shipping'],
+  ['/faq', 'faq'],
+  ['/contact', 'contact'],
+] as const;
 
 export async function Footer() {
   const locale = await getLocale();
@@ -38,8 +46,8 @@ export async function Footer() {
         </nav>
         <nav aria-label={t('help')} className="grid content-start gap-2.5">
           <b className={columnTitle}>{t('help')}</b>
-          {(['sizing', 'care', 'shipping', 'faq', 'contact'] as const).map((key) => (
-            <Link key={key} href="/" className={columnLink}>
+          {HELP.map(([href, key]) => (
+            <Link key={key} href={href} className={columnLink}>
               {t(key)}
             </Link>
           ))}
@@ -57,6 +65,14 @@ export async function Footer() {
       </div>
       <div className="wrap flex flex-wrap justify-between gap-2.5 border-t border-dashed border-snow/18 py-[18px] text-[.85rem] text-snow/55">
         <span>{t('legal')}</span>
+        <nav aria-label={t('legalNav')} className="flex gap-4">
+          <Link href="/privacy" className={columnLink}>
+            {t('privacy')}
+          </Link>
+          <Link href="/terms" className={columnLink}>
+            {t('terms')}
+          </Link>
+        </nav>
         <span>{t('draft')}</span>
       </div>
       <FooterWordmark>{site('title')}</FooterWordmark>

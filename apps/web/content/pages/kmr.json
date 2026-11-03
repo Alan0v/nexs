@@ -1,0 +1,250 @@
+{
+  "about": {
+    "title": "Çîroka me",
+    "description": "Nexş cilên krochet bi dest çêdike, gir bi gir.",
+    "lead": "Nexş tê wateya sêwiran û şêwe. Her perçeya ku em çêdikin wekî tora girekan dest pê dike û dibe tiştekî ku hûn bi salan li xwe bikin.",
+    "draft": true,
+    "sections": [
+      {
+        "heading": "Bi dest çêkirî",
+        "paragraphs": [
+          "Her perçe ji destpêkê heta dawiyê bi dest tê çinîn. Makîne nikare girekî krochet çêbike, ji ber vê her pûlover, bluz û çanta saetên kesê ku çêkiriye li xwe digire.",
+          "Ji ber vê yekê jî cudahiyên piçûk di navbera du perçeyên heman sêwiranê de normal in. Ew nîşana destê ne, ne kêmasî ne."
+        ]
+      },
+      {
+        "heading": "Bi niyet hêdî",
+        "paragraphs": [
+          "Em di kolleksiyonên piçûk de çêdikin, ne di demsalên mezin de. Gelek perçe li gorî fermanê tên çêkirin, ji ber vê tiştek ku kes nexwaze nayê çêkirin.",
+          "Em rîsên ku baş tên şûştin û bi nermî li xwe tên hildibijêrin, û em ji we re dibêjin çawa lê binêrin da ku dirêj bimînin."
+        ]
+      },
+      {
+        "heading": "Ya we, gir bi gir",
+        "paragraphs": [
+          "Di stûdyoya taybet de hûn dikarin her girê perçeyekê biguherînin: rengên wê, rûbera wê, mezinahiya wê. Em her sêwiranê dinirxînin, nirxekî ji we re dişînin û tenê piştî ku hûn razî bibin dest pê dikin."
+        ]
+      }
+    ]
+  },
+  "size-guide": {
+    "title": "Rêbera mezinahiyê",
+    "description": "Pîvanên laş ji bo her mezinahiya Nexş, bi santîmetre.",
+    "lead": "Mezinahiyên me li ser pîvanên laş in, ne pîvanên cil. Xwe bipîvin, paşê mezinahiya herî nêzîkî sînga xwe hilbijêrin.",
+    "sections": [
+      {
+        "heading": "Çawa bipîvin",
+        "items": [
+          "Sîng: li dora cihê herî fireh yê sînga xwe, li binê bin milan, metre rast bihêlin.",
+          "Dirêjî: ji bilindtirîn cihê milê li kêleka stûyê heta cihê ku hûn dixwazin kêlek lê bi dawî bibe.",
+          "Mil: ji serê milê heta zendê, dema ku mil rehet e.",
+          "Ser: li dora serê xwe, rast li jorî guhan û birûyan."
+        ]
+      },
+      {
+        "heading": "Di navbera du mezinahiyan de ne?",
+        "paragraphs": [
+          "Krochet ji cilên çinînê kêmtir dikişe. Ji bo cileke berfireh mezinahiya mezintir hilbijêrin, ji bo cileke nêzîktir ya piçûktir. An jî stûdyoya taybet bi kar bînin, ku perçe li gorî pîvanên we yên xwe tê çêkirin."
+        ]
+      }
+    ]
+  },
+  "care": {
+    "title": "Lênêrîna krochetê",
+    "description": "Krochetê destçêkirî çawa bişon, ziwa bikin û hilînin da ku bimîne.",
+    "lead": "Krochetê destçêkirî heke bi nermî were bikaranîn bi salan dimîne. Pêşî her gav etîketa lênêrînê ya li ser perçeya xwe kontrol bikin; ev rêzikên giştî ne.",
+    "sections": [
+      {
+        "heading": "Şûştin",
+        "items": [
+          "Bi dest di ava sar de bişon (herî zêde 30 °C) bi şûştokeke nerm a ji bo hirî an cilên nazik.",
+          "Av bi nermî di perçeyê re derbas bikin. Tu carî perçeyê nesûn, nepêçin û nepitikînin.",
+          "Çend caran pêşî rengên tarî û zindî bi tenê bişon."
+        ]
+      },
+      {
+        "heading": "Ziwakirin",
+        "items": [
+          "Perçeyê di destmalekê de bipêçin da ku piraniya avê derkeve.",
+          "Wê li ser destmalekeke zuha ya dûz deynin û dîsa bidin ser şeklê wê.",
+          "Wê ji tavê rasterast û ji radyatoran dûr bihêlin û tu carî makîneya ziwakirinê bi kar neynin."
+        ]
+      },
+      {
+        "heading": "Hilanîn",
+        "items": [
+          "Krochetê bitewînin; nehelînin. Helandin bi demê re girekan dirêj dike.",
+          "Wê paqij û zuha hilînin, bi darê sedirê an lawendê da ku kêzikên cilan nêzîk nebin.",
+          "Topikên piçûk ên tevn (pilling) bi bikaranînê re normal in û bi şeneya qumaşî dikarin werin rakirin."
+        ]
+      },
+      {
+        "heading": "Girekî kişandî",
+        "paragraphs": [
+          "Rîsa şil nebirin. Wê ji hundir bi nermî dîsa bi cih bikin, an jî bi me re têkilî daynin û em ê alîkariyê bikin."
+        ]
+      }
+    ]
+  },
+  "delivery": {
+    "title": "Şandin û vegerandin",
+    "description": "Em ji bo kû dişînin, çiqas dike, çiqas dem digire û vegerandin çawa dixebite.",
+    "lead": "Em li Herêma Kurdistanê ya Îraqê, Tirkiyê û derveyî welat dişînin. Şandin ji bo her herêmê yek bihayê rast e.",
+    "draft": true,
+    "sections": [
+      {
+        "heading": "Çiqas dem digire",
+        "items": [
+          "Perçeyên amade di nav 2 heta 4 rojên kar de ji stûdyoya me derdikevin.",
+          "Perçeyên li gorî fermanê berî şandinê 1 heta 3 hefteyan wext digirin.",
+          "Perçeyên stûdyoya taybet bêtir wext digirin; em dem bi nirxê re ji we re dibêjin."
+        ]
+      },
+      {
+        "heading": "Vegerandin",
+        "paragraphs": [
+          "Perçeyên amade heta 14 rojan piştî teslîmkirinê dikarin werin vegerandin, heke nehatibin li xwekirin, nehatibin şûştin û di pakêta orîjînal de bin. Pêşî bi me re têkilî daynin û em ê rave bikin ka çawa bişînin.",
+          "Perçeyên li gorî fermanê û yên taybet ji bo we hatine çêkirin, ji ber vê nayên vegerandin, ji bilî ku zirar dîtibin an ji tiştê ku we ferman kiribû cuda bin."
+        ]
+      },
+      {
+        "heading": "Perçeya zirardîtî an şaş",
+        "paragraphs": [
+          "Heke tiştek zirardîtî digihîje an ne ya ku we ferman kiriye ye, di nav 7 rojan de piştî teslîmkirinê bi hejmara fermanê û wêneyekî bi me re têkilî daynin. Em ê serrast bikin, ji nû ve çêbikin an pereyê we vegerînin."
+        ]
+      }
+    ]
+  },
+  "faq": {
+    "title": "Pirs",
+    "description": "Bersivên pirsên gelemperî li ser fermanên Nexş, perçeyên taybet û şandinê.",
+    "lead": "Heke pirsa we li vir tune be, ji me re binivîsin. Mirovek her peyamê dixwîne.",
+    "draft": true,
+    "sections": [
+      {
+        "heading": "Gelo her perçe bi rastî bi dest hatiye çêkirin?",
+        "paragraphs": ["Erê. Krochet bi makîneyê nayê çêkirin, ji ber vê her girê her perçeyê bi dest tê çêkirin."]
+      },
+      {
+        "heading": "Ez çawa bidim?",
+        "paragraphs": [
+          "Li Herêma Kurdistanê û Tirkiyê hûn dikarin dema fermana we digihîje bi nexdî bidin. Hûn dikarin dayînê bi me re li ser WhatsApp jî saz bikin. Dayîna bi kartê zû tê."
+        ]
+      },
+      {
+        "heading": "Gelo hesab hewce ye?",
+        "paragraphs": ["Na. Hûn dikarin wekî mêvan ferman bidin. Piştî fermanê hûn girêdanek taybet distînin ku hûn fermana xwe pê bişopînin."]
+      },
+      {
+        "heading": "Perçeyek taybet çawa dixebite?",
+        "paragraphs": [
+          "Stûdyoya taybet vekin, perçeyek û mezinahiya xwe hilbijêrin û her girê ku dixwazin biguherînin. Wêne û têbînî lê zêde bikin û bişînin. Em sêwiranê dinirxînin, bi nirx û demekê bersiv didin û tenê piştî ku hûn qebûl bikin dest pê dikin."
+        ]
+      },
+      {
+        "heading": "Sêwiranêrê nexşan ê bi zîrekiya çêkirî çi ye?",
+        "paragraphs": [
+          "Di stûdyoyê de hûn dikarin nexşekê bi peyvan rave bikin û bila zîrekiya çêkirî wê bi rîsên me bikişîne. Stûdyo nexşê berî ku hûn bidin kontrol dike û em jî berî çêkirinê dîsa kontrol dikin."
+        ]
+      },
+      {
+        "heading": "Ez dikarim fermana xwe biguherînim an betal bikim?",
+        "paragraphs": [
+          "Zûtirîn dem bi hejmara fermanê bi me re têkilî daynin. Heta em dest bi çêkirin an şandina perçeya we nekin, em bi gelemperî dikarin wê biguherînin an betal bikin."
+        ]
+      },
+      {
+        "heading": "Çima du perçeyên heman sêwiranê hinekî cuda xuya dikin?",
+        "paragraphs": ["Ji ber ku bi dest têne çêkirin. Cudahiyên piçûk di tengî û rengan de beşek ji her perçeyeke destçêkirî ne."]
+      }
+    ]
+  },
+  "contact": {
+    "title": "Têkilî",
+    "description": "Çawa bigihînin Nexş.",
+    "lead": "Pirs li ser perçeyekê, fermanekê an ramanekî taybet: em kêfxweş dibin alîkariyê bikin. Heke hejmara fermana an daxwaza we hebe, ji kerema xwe wê binivîsin.",
+    "draft": true,
+    "sections": [
+      {
+        "heading": "Kengî bersiv didin",
+        "paragraphs": ["Em bi gelemperî di nav yek rojê kar de bersiv didin, bi îngilîzî, kurdî, erebî an tirkî."]
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Nepenî",
+    "description": "Nexş çi agahiyên kesane berhev dike û çawa wan bi kar tîne.",
+    "lead": "Em tenê ya ku ji bo çêkirin û şandina fermana we hewce ye berhev dikin. Em agahiyên we nafroşin, reklamê nîşanî we nadin û çerezên şopandinê bi kar neynin.",
+    "draft": true,
+    "sections": [
+      {
+        "heading": "Em çi berhev dikin",
+        "items": [
+          "Dema hûn ferman didin: navê we, hejmara telefonê, e-name (heke bidin), navnîşana şandinê û ya ku we ferman kiriye.",
+          "Dema hûn daxwazeke taybet dişînin: heman agahiyên têkiliyê, sêwirana we, têbiniyên we û her wêneyê ku hûn bar dikin.",
+          "Ji bo demeke kurt, formeke tevlihev (hash) a navnîşana înternetê ya we, tenê ji bo rawestandina xerabkariyê wekî fermanên spamê yên dubare."
+        ]
+      },
+      {
+        "heading": "Çi li ser cihaza we dimîne",
+        "paragraphs": [
+          "Sela we, pêşnûmeya stûdyoya we û herêma şandinê ya hilbijartî di geroka we ya xwe de tên tomarkirin da ku dema hûn vegerin li wir bin. Heta hûn ferman nedin an daxwazê nebişînin ew ji me re nayên şandin."
+        ]
+      },
+      {
+        "heading": "Kî bi wan re mijûl dibe",
+        "paragraphs": [
+          "Malper û daneyên wê li ser Google Firebase têne cîh kirin. Hevkarên şandinê navê, hejmara telefonê û navnîşana ku ji bo teslîmkirina fermana we hewce ne distînin. Heke hûn sêwiranêrê nexşan ê bi zîrekiya çêkirî bi sohbeta xwe ya zîrekiya çêkirî bi kar bînin, ya ku hûn li wir dinivîsin li gorî şertên wê xizmetê tê parvekirin."
+        ]
+      },
+      {
+        "heading": "Em çiqas dem digirin",
+        "paragraphs": [
+          "Em tomarên ferman û daxwazan heta ku qanûn ji bo tomarên firotanê dixwaze digirin, û wêneyan tenê heta ku ji bo çêkirina perçeya we hewce ne. Navnîşanên înternetê yên hashkirî di nav rojekê de bixweber têne jêbirin."
+        ]
+      },
+      {
+        "heading": "Mafên we",
+        "paragraphs": [
+          "Hûn dikarin ji me bipirsin ku em çi li ser we digirin, bixwazin ku em wê rast bikin, an jî li cihê ku qanûn destûrê dide bixwazin ku em wê jê bibin. Bi agahiyên di rûpela têkiliyê de bi me re têkilî daynin."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "title": "Şertên firotanê",
+    "description": "Şertên ku dema hûn ji Nexş ferman didin derbas dibin.",
+    "lead": "Ev şert li ser her ferman û daxwazeke taybet a ku li vê malperê hatiye dayîn derbas dibin.",
+    "draft": true,
+    "sections": [
+      {
+        "heading": "Ferman",
+        "paragraphs": [
+          "Fermana we dema em wê qebûl dikin tê piştrastkirin, ne dema hûn wê didin. Heke em nikaribin perçeyekê çêbikin an bişînin, em ê ji we re bibêjin û ji bo wê tu pere nayê standin."
+        ]
+      },
+      {
+        "heading": "Biha",
+        "paragraphs": [
+          "Biha bi diravê herêma şandinê ya we têne nîşandan û bihayê perçeyê tê de ye. Şandin dema temamkirina fermanê wekî yek bihayê rast ji bo her herêmê tê zêdekirin."
+        ]
+      },
+      {
+        "heading": "Perçeyên taybet",
+        "paragraphs": [
+          "Daxwazeke taybet ferman nîne heta ku hûn nirxê me qebûl bikin. Ji ber ku perçeyeke taybet li gorî sêwirana we tê çêkirin, nayê vegerandin, ji bilî ku kêmasî hebe an ji sêwirana ku we qebûl kiriye cuda be. Sêwiranên ku logo, marqe an hunera kesekî din kopî dikin dibe ku werin redkirin."
+        ]
+      },
+      {
+        "heading": "Cudahiyên destçêkirî",
+        "paragraphs": [
+          "Her perçe bi dest tê çêkirin. Cudahiyên piçûk di mezinahî, tengî û rengan de li gorî wêneyan normal in û ne kêmasî ne."
+        ]
+      },
+      {
+        "heading": "Vegerandin û kêmasî",
+        "paragraphs": ["Vegerandin, perçeyên zirardîtî û perçeyên şaş wekî di rûpela şandin û vegerandinê de hatiye ravekirin têne birêvebirin."]
+      }
+    ]
+  }
+}

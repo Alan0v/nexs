@@ -48,7 +48,7 @@ export function Header() {
           <Link href="/studio" className={navItem}>
             {t('nav.studio')}
           </Link>
-          <Link href="/#process" className={navItem}>
+          <Link href="/about" className={navItem}>
             {t('nav.story')}
           </Link>
         </nav>

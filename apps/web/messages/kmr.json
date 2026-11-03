@@ -110,7 +110,10 @@
     "payWhatsapp": "WhatsApp",
     "concept": "Tenê konsept: tiştek nehat şandin.",
     "legal": "© 2026 Nexş · Konsept, berhem û bihayên nimûne",
-    "draft": "Wergêr pêşnûme ne, ji bo kontrolkirina axaftvanên xwemalî"
+    "draft": "Wergêr pêşnûme ne, ji bo kontrolkirina axaftvanên xwemalî",
+    "privacy": "Nepenî",
+    "terms": "Şertên firotanê",
+    "legalNav": "Yasayî"
   },
   "cart": {
     "title": "Selê we",
@@ -648,5 +651,34 @@
       },
       "disclosure": "Ji aliyê zîrekiya çêkirî ya ku we hilbijartiye ve, ji ravekirina we hatiye sêwirandin. Dikan her sêwiranê berî çêkirinê kontrol dike."
     }
+  },
+  "info": {
+    "draft": "Pêşnûme: tîma Nexş hîn divê van agahiyan piştrast bike.",
+    "more": "Alîkariya zêdetir",
+    "sizes": {
+      "caption": "Pîvanên laş ji bo her mezinahiyê, bi santîmetre",
+      "size": "Mezinahî"
+    },
+    "rates": {
+      "caption": "Bihayê şandinê û awayên dayînê, li gorî herêmê",
+      "region": "Herêm",
+      "price": "Şandin",
+      "pay": "Awayên dayînê"
+    },
+    "contact": {
+      "heading": "Ji me re binivîsin",
+      "whatsapp": "WhatsApp",
+      "email": "E-name",
+      "instagram": "Instagram",
+      "placeholder": "Ev agahiyên têkiliyê nimûne ne heta ku yên rast ên dikanê werin zêdekirin."
+    }
+  },
+  "notFound": {
+    "eyebrow": "Çewtiya 404",
+    "title": "Girek ji vê rûpelê ket.",
+    "body": "Rûpela ku hûn lê digeriyan li vir tune. Dibe ku hatibe guhertin, an jî girêdan şaş be.",
+    "home": "Vegere rûpela sereke",
+    "shop": "Li dikanê bigerin",
+    "studio": "Stûdyoya taybet vekin"
   }
 }
