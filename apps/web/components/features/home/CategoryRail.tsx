@@ -70,7 +70,7 @@ export function CategoryRail() {
               </button>
             );
           })}
-          <Link href="/#studio" data-reveal className={tile}>
+          <Link href="/studio" data-reveal className={tile}>
             <span className={`${frame} bg-bg text-coal shadow-[inset_0_0_0_1px_var(--color-line)]`}>
               <Knot className="w-[46%] text-accent" />
             </span>

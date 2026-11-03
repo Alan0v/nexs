@@ -1,10 +1,10 @@
 'use server';
 
-import { headers } from 'next/headers';
 import { getTranslations } from 'next-intl/server';
 import { DEFAULT_LOCALE, localeCodeSchema, paymentMethodIdSchema, regionIdSchema } from '@nexs/config';
 import { DomainError, type CheckoutQuote } from '@nexs/core';
 import { FIELD_NAMES, fieldOfIssue, toCustomer, type FieldName, type FormValues } from '@/lib/checkout/customer-form';
+import { clientAddress, issuesOf } from './action-support';
 import { allowRequest } from './rate-limit';
 import { checkout } from './shop';
 
@@ -26,17 +26,6 @@ export type PlaceOrderResult =
   | { ok: true; number: string; token: string }
   | { ok: false; message: string; fields?: Partial<Record<FieldName, string>> };
 
-/**
- * Zod is not a dependency of the web app, so recognise its error by shape. `placeOrder` throws one
- * when a customer field is invalid; its issues say which input to blame.
- */
-function issuesOf(error: unknown): { path: PropertyKey[] }[] | null {
-  if (error instanceof Error && 'issues' in error && Array.isArray(error.issues)) {
-    return error.issues as { path: PropertyKey[] }[];
-  }
-  return null;
-}
-
 /** Domain error codes that have a message of their own; anything else gets the generic one. */
 const DOMAIN_CODES = [
   'cart_empty',
@@ -48,13 +37,6 @@ const DOMAIN_CODES = [
   'price_missing',
 ] as const;
 const domainCode = (code: string) => DOMAIN_CODES.find((known) => known === code);
-
-async function clientAddress(): Promise<string> {
-  // The first entry is the client as far as the first proxy could tell. A client can prepend its own
-  // entries, so on a host that appends the real address, read that one instead.
-  const forwarded = (await headers()).get('x-forwarded-for');
-  return forwarded?.split(',')[0]?.trim() || 'unknown';
-}
 
 /** Prices the bag for a region. Returns null when the request is malformed. */
 export async function quoteAction(cart: unknown, regionId: unknown): Promise<CheckoutQuote | null> {

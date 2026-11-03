@@ -36,7 +36,7 @@ export async function Hero() {
                 <ArrowIcon className="size-[18px]" />
               </ButtonLink>
             </Magnetic>
-            <ButtonLink variant="stitch" href="/#studio">
+            <ButtonLink variant="stitch" href="/studio">
               {t('ctaDesign')}
             </ButtonLink>
           </div>

@@ -46,7 +46,7 @@ export function ProductDetail({ productId }: { productId: string }) {
           <Button variant="primary" wide onClick={(e) => addToBag(product, selection, e.currentTarget)}>
             {t('addToBag')}
           </Button>
-          <ButtonLink variant="stitch" wide href="/#studio">
+          <ButtonLink variant="stitch" wide href={{ pathname: '/studio', query: { from: product.slug } }}>
             {t('customise')}
           </ButtonLink>
         </div>

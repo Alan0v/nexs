@@ -71,8 +71,7 @@
     "hint": "Drag across the sweater to recolour stitches.",
     "reset": "Reset",
     "canvas": "Stitch editor",
-    "count": "{done} / {total} sts",
-    "soon": "The full studio opens in a later release."
+    "count": "{done} / {total} sts"
   },
   "process": {
     "title": "How a custom piece is made",
@@ -253,5 +252,326 @@
       "address": "Enter your street address.",
       "notes": "Delivery notes can be up to 300 characters."
     }
+  },
+  "studioFlow": {
+    "eyebrow": "Custom studio",
+    "progress": "Studio steps",
+    "steps": {
+      "start": "Start",
+      "measurements": "Measurements",
+      "design": "Design",
+      "photos": "Photos & notes",
+      "send": "Send"
+    },
+    "titles": {
+      "start": "Where do you want to start?",
+      "measurements": "Your measurements",
+      "design": "Design every stitch",
+      "photos": "Photos and notes",
+      "send": "Review and send"
+    },
+    "intros": {
+      "start": "Pick a blank garment or a piece from the shop. You can change everything afterwards.",
+      "measurements": "We crochet to your numbers. Choose a size to fill them in, then adjust.",
+      "design": "Paint colours, change stitches and add patterns. The chart is what we crochet from.",
+      "photos": "Show us what you have in mind and tell us anything we should know.",
+      "send": "Check your design, then send it. Nothing is made and nothing is charged yet."
+    },
+    "back": "Back",
+    "next": "Continue",
+    "startOver": "Start over",
+    "startOverTitle": "Start over?",
+    "startOverBody": "This clears your design, photos and details from this device.",
+    "startOverConfirm": "Yes, start over",
+    "keepWorking": "Keep working",
+    "loading": "Opening your studio…",
+    "basedOn": "Based on {name}",
+    "start": {
+      "blankTitle": "Start from a blank garment",
+      "blankBody": "Pick a shape. You choose the size, the colours and every stitch.",
+      "pieceTitle": "Or start from a piece in the shop",
+      "pieceBody": "We copy its shape and yarn. Change whatever you like.",
+      "replaceTitle": "Start a different design?",
+      "replaceBody": "This replaces the design you are working on.",
+      "replaceConfirm": "Replace my design"
+    }
+  },
+  "templates": {
+    "sweater": {
+      "name": "Sweater",
+      "blurb": "Round neck and long sleeves."
+    },
+    "cardigan": {
+      "name": "Cardigan",
+      "blurb": "Open front with button bands."
+    },
+    "top": {
+      "name": "Top",
+      "blurb": "Cropped and sleeveless."
+    },
+    "vest": {
+      "name": "Vest",
+      "blurb": "V-neck, no sleeves."
+    },
+    "tote": {
+      "name": "Tote bag",
+      "blurb": "A flat bag with two panels."
+    },
+    "beanie": {
+      "name": "Beanie",
+      "blurb": "A snug hat, worked flat and seamed."
+    }
+  },
+  "panels": {
+    "front": "Front",
+    "back": "Back",
+    "front-left": "Front left",
+    "front-right": "Front right",
+    "sleeve-left": "Left sleeve",
+    "sleeve-right": "Right sleeve",
+    "body": "Body"
+  },
+  "stitches": {
+    "sc": "Single crochet",
+    "hdc": "Half double",
+    "dc": "Double",
+    "tr": "Treble",
+    "ch": "Chain",
+    "sl": "Slip stitch",
+    "puff": "Puff",
+    "bobble": "Bobble",
+    "popcorn": "Popcorn"
+  },
+  "measure": {
+    "sizes": "Start from a standard size",
+    "sizesHint": "A size fills in the fields below. You can still change every number.",
+    "optional": "optional",
+    "unit": "cm",
+    "fields": {
+      "chest": {
+        "label": "Chest",
+        "how": "Measure around the fullest part of your chest, under your arms. Keep the tape level and snug."
+      },
+      "length": {
+        "label": "Length",
+        "how": "From the top of your shoulder, next to your neck, down to where you want the hem."
+      },
+      "sleeve": {
+        "label": "Sleeve",
+        "how": "From the tip of your shoulder to your wrist, with your arm slightly bent."
+      },
+      "waist": {
+        "label": "Waist",
+        "how": "Around the narrowest part of your waist."
+      },
+      "hips": {
+        "label": "Hips",
+        "how": "Around the fullest part of your hips."
+      },
+      "head": {
+        "label": "Head",
+        "how": "Around your head, just above your eyebrows and ears."
+      }
+    },
+    "problems": {
+      "required": "Enter your {field}.",
+      "number": "Enter a number, like 96.",
+      "range": "Enter a number between {min} and {max} cm."
+    },
+    "summary": "Please fix these measurements",
+    "rebuildTitle": "Rebuild the grid?",
+    "rebuildBody": "New measurements change how many stitches and rows each panel has, so your design starts again from a blank piece.",
+    "rebuildConfirm": "Rebuild and start again",
+    "rebuildKeep": "Keep my design"
+  },
+  "editor": {
+    "toolbar": "Tools",
+    "tools": {
+      "brush": "Brush",
+      "fill": "Fill",
+      "pick": "Pick up",
+      "stamp": "Pattern stamp",
+      "hand": "Move canvas"
+    },
+    "brushSize": "Brush size",
+    "sizeOption": "{count, plural, one {# stitch} other {# stitches}}",
+    "mirror": "Mirror",
+    "mirrorHint": "Paints both sides at once, across the centre.",
+    "undo": "Undo",
+    "redo": "Redo",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "zoomFit": "Fit to screen",
+    "view": "View",
+    "views": {
+      "colour": "Colour",
+      "chart": "Chart"
+    },
+    "panels": "Panels",
+    "paint": "Paint with",
+    "paintStitch": "Stitch",
+    "paintYarn": "Yarn",
+    "stitchPicker": "Stitch",
+    "yarnPicker": "Yarn",
+    "canvas": "{panel} panel, {cols} by {rows} stitches, {count} stitches in total",
+    "canvasHint": "Arrow keys move the cursor and Space or Enter applies the tool. B, F, I, S and H choose a tool. Plus and minus zoom. Hold Space and drag, or use the move tool, to pan.",
+    "cursorAt": "Row {row}, stitch {col}: {stitch}, {yarn}",
+    "cursorOutside": "Row {row}, stitch {col}: outside the garment",
+    "stamp": {
+      "legend": "Pattern",
+      "motifs": {
+        "stripes": "Stripes",
+        "checker": "Checks",
+        "knot": "Nexş knot"
+      },
+      "repeat": "Repeat",
+      "tiles": {
+        "none": "Once",
+        "row": "Along the row",
+        "all": "Over the panel"
+      },
+      "hint": "Click the canvas to place the pattern in the chosen yarn."
+    },
+    "replace": {
+      "title": "Replace a colour",
+      "from": "Replace",
+      "to": "With",
+      "where": "Where",
+      "panel": "This panel",
+      "all": "All panels",
+      "apply": "Replace colour"
+    },
+    "analysis": {
+      "title": "Your design",
+      "stitches": "Stitches",
+      "changes": "Colour changes",
+      "yarn": "Yarn, estimate",
+      "grams": "about {grams} g",
+      "estimateNote": "Yarn amounts are estimates. We confirm the real amount when we quote.",
+      "checks": "Things to check",
+      "clear": "Nothing to flag. We still review every design.",
+      "show": "Show these rows on the canvas",
+      "hide": "Hide the highlighted rows",
+      "summary": "{stitches} stitches, {changes} colour changes, {warnings, plural, =0 {no notes} one {# note} other {# notes}}.",
+      "rows": "{panel}: {count, plural, one {row} other {rows}} {rows}",
+      "moreRows": "{panel}: {count} rows, including {rows}",
+      "lone": "{panel}: {count, plural, one {# stitch} other {# stitches}}"
+    }
+  },
+  "warnings": {
+    "many_colours_row": {
+      "title": "Many colours in one row",
+      "body": "Crochet carries every colour of a row inside the stitches, so more than three colours in a row gets thick and stiff. Try fewer colours per row."
+    },
+    "busy_row": {
+      "title": "A very busy row",
+      "body": "This row changes colour many times. Every change is a yarn end to weave in, so it takes long to make and can look messy."
+    },
+    "uneven_row": {
+      "title": "Mixed stitch heights",
+      "body": "Tall and short stitches side by side make a row pucker. Keep the stitch height the same across a row if you can."
+    },
+    "edge_texture": {
+      "title": "Bumpy edge",
+      "body": "Bobbles, puffs and popcorns on the edge of a panel make it hard to sew the pieces together neatly. Plain stitches on the edge work better."
+    },
+    "lone_stitch": {
+      "title": "Single stitches",
+      "body": "One stitch of a colour surrounded by others is hard to crochet cleanly. We usually embroider these on afterwards."
+    }
+  },
+  "references": {
+    "title": "Inspiration photos",
+    "hint": "Add up to {max} photos of colours, stitches or shapes you like. JPEG, PNG or WebP, up to 5 MB each.",
+    "drop": "Drag photos here or",
+    "choose": "choose photos",
+    "dropActive": "Drop to add",
+    "count": "{count} of {max} photos",
+    "uploading": "Uploading…",
+    "remove": "Remove {name}",
+    "dismiss": "Dismiss",
+    "unnamed": "Photo",
+    "errors": {
+      "type": "{name} is not a JPEG, PNG or WebP image.",
+      "size": "{name} is larger than 5 MB.",
+      "limit": "You can add up to {max} photos."
+    },
+    "notes": "Notes for the maker",
+    "notesHint": "Anything we should know: colours, fit, an occasion, a deadline.",
+    "counter": "{count} / {max}"
+  },
+  "review": {
+    "design": "Your design",
+    "measurements": "Measurements",
+    "yarns": "Yarns",
+    "photos": "Photos",
+    "photoCount": "{count, plural, =0 {No photos added} one {# photo attached} other {# photos attached}}",
+    "notes": "Notes",
+    "noNotes": "No notes",
+    "check": "Design check",
+    "checkCount": "{count, plural, =0 {Nothing flagged by the design check.} one {# note from the design check.} other {# notes from the design check.}}",
+    "reassure": "We review every design and confirm with you before making it. Nothing is made until you accept a price.",
+    "edit": "Edit",
+    "contact": "Your details",
+    "contactHint": "We send your price by phone or WhatsApp.",
+    "send": "Send my design",
+    "sending": "Sending…",
+    "name": "Full name",
+    "phone": "Phone number",
+    "email": "Email (optional)",
+    "region": "Delivery region"
+  },
+  "studioErrors": {
+    "rateLimitedUpload": "Too many uploads from this connection. Please wait a few minutes and try again.",
+    "rateLimitedSend": "Too many requests from this connection. Please wait a few minutes and try again.",
+    "reference_type": "Only JPEG, PNG or WebP photos can be added.",
+    "reference_too_large": "Photos must be smaller than 5 MB.",
+    "too_many_references": "You can add up to 4 photos.",
+    "reference_missing": "One of your photos is no longer on our server. Remove it and add it again.",
+    "measurement_missing": "A measurement this piece needs is missing. Go back and fill it in.",
+    "product_unavailable": "The piece you started from is no longer available. Start again from a blank garment.",
+    "design_invalid": "We could not read your design. Go back to the design step and try again.",
+    "notes": "Notes can be up to 1000 characters."
+  },
+  "request": {
+    "title": "Custom request",
+    "thanks": "Thank you",
+    "number": "Request number",
+    "sentOn": "Sent on {date}",
+    "keepLink": "Bookmark this page. The link is how you follow your request.",
+    "progress": "Request progress",
+    "status": {
+      "submitted": "Submitted",
+      "reviewing": "Reviewing",
+      "quoted": "Quoted",
+      "accepted": "Accepted",
+      "in_production": "In production",
+      "shipped": "Shipped",
+      "delivered": "Delivered",
+      "declined": "Declined",
+      "cancelled": "Cancelled"
+    },
+    "declinedOn": "This request was declined on {date}.",
+    "cancelledOn": "This request was cancelled on {date}.",
+    "quote": {
+      "title": "Your quote",
+      "price": "Price",
+      "note": "A note from the shop",
+      "pending": "We are still working out your price. We will contact you by phone or WhatsApp."
+    },
+    "design": "Your design",
+    "basedOn": "Based on {name}",
+    "yarns": "Yarns",
+    "measurements": "Measurements",
+    "notes": "Your notes",
+    "photos": "Your photos",
+    "photoAlt": "Reference photo {number}",
+    "next": {
+      "title": "What happens next",
+      "one": "We review your design and check that it can be crocheted.",
+      "two": "We send you a price by phone or WhatsApp.",
+      "three": "When you accept the price, we start crocheting. Until then you can change your mind."
+    },
+    "another": "Design another piece"
   }
 }

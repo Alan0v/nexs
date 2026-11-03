@@ -23,7 +23,7 @@ export function ProcessMotion({ children }: { children: ReactNode }) {
         clearProps: 'transform,opacity',
         scrollTrigger: { trigger: root.current, start: 'top 80%', once: true },
       });
-      gsap.set(thread.current, { attr: { pathLength: 1 }, strokeDasharray: '1 1', strokeDashoffset: 1 });
+      gsap.set(thread.current, { strokeDasharray: '1 1', strokeDashoffset: 1 });
       gsap.to(thread.current, {
         strokeDashoffset: 0,
         ease: 'none',
@@ -43,6 +43,8 @@ export function ProcessMotion({ children }: { children: ReactNode }) {
       >
         <path
           ref={thread}
+          // Set in markup, not by GSAP: reverting a GSAP-set attribute on leaving the page wrote an empty one.
+          pathLength={1}
           fill="none"
           stroke="var(--color-rose)"
           strokeWidth={2.5}

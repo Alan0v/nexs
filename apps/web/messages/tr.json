@@ -74,8 +74,7 @@
     "hint": "İlmekleri yeniden boyamak için kazağın üzerinde sürükleyin.",
     "reset": "Sıfırla",
     "canvas": "İlmek editörü",
-    "count": "{done} / {total} ilmek",
-    "soon": "Tam stüdyo sonraki sürümde açılacak."
+    "count": "{done} / {total} ilmek"
   },
   "process": {
     "title": "Özel bir parça nasıl üretilir",
@@ -256,5 +255,326 @@
       "address": "Açık adresinizi girin.",
       "notes": "Teslimat notları en fazla 300 karakter olabilir."
     }
+  },
+  "studioFlow": {
+    "eyebrow": "Özel stüdyo",
+    "progress": "Stüdyo adımları",
+    "steps": {
+      "start": "Başlangıç",
+      "measurements": "Ölçüler",
+      "design": "Tasarım",
+      "photos": "Fotoğraf ve notlar",
+      "send": "Gönder"
+    },
+    "titles": {
+      "start": "Nereden başlamak istersiniz?",
+      "measurements": "Ölçüleriniz",
+      "design": "Her ilmeği tasarlayın",
+      "photos": "Fotoğraflar ve notlar",
+      "send": "Gözden geçirin ve gönderin"
+    },
+    "intros": {
+      "start": "Boş bir giysi ya da mağazadan bir parça seçin. Sonrasında her şeyi değiştirebilirsiniz.",
+      "measurements": "Sizin ölçülerinize göre örüyoruz. Bir beden seçerek alanları doldurun, sonra istediğiniz gibi düzeltin.",
+      "design": "Renk boyayın, ilmek türünü değiştirin, desen ekleyin. Örerken bu şemaya bakıyoruz.",
+      "photos": "Aklınızdakini bize gösterin ve bilmemiz gereken her şeyi yazın.",
+      "send": "Tasarımınızı kontrol edin, sonra gönderin. Henüz hiçbir şey örülmez, ücret de alınmaz."
+    },
+    "back": "Geri",
+    "next": "Devam",
+    "startOver": "Baştan başla",
+    "startOverTitle": "Baştan başlansın mı?",
+    "startOverBody": "Tasarımınız, fotoğraflarınız ve bilgileriniz bu cihazdan silinir.",
+    "startOverConfirm": "Evet, baştan başla",
+    "keepWorking": "Devam et",
+    "loading": "Stüdyo açılıyor…",
+    "basedOn": "Temel alınan: {name}",
+    "start": {
+      "blankTitle": "Boş bir giysiyle başlayın",
+      "blankBody": "Bir kalıp seçin. Bedeni, renkleri ve her ilmeği siz belirlersiniz.",
+      "pieceTitle": "Ya da mağazadaki bir parçadan başlayın",
+      "pieceBody": "Kalıbını ve ipini aynen alırız. İstediğinizi değiştirin.",
+      "replaceTitle": "Başka bir tasarıma geçilsin mi?",
+      "replaceBody": "Üzerinde çalıştığınız tasarımın yerine geçer.",
+      "replaceConfirm": "Tasarımımı değiştir"
+    }
+  },
+  "templates": {
+    "sweater": {
+      "name": "Kazak",
+      "blurb": "Yuvarlak yaka ve uzun kollu."
+    },
+    "cardigan": {
+      "name": "Hırka",
+      "blurb": "Önü açık, düğme şeritli."
+    },
+    "top": {
+      "name": "Bluz",
+      "blurb": "Kısa ve kolsuz."
+    },
+    "vest": {
+      "name": "Yelek",
+      "blurb": "V yaka, kolsuz."
+    },
+    "tote": {
+      "name": "Çanta",
+      "blurb": "İki parçadan oluşan düz bir çanta."
+    },
+    "beanie": {
+      "name": "Bere",
+      "blurb": "Düz örülüp dikilen, başa oturan bir şapka."
+    }
+  },
+  "panels": {
+    "front": "Ön",
+    "back": "Arka",
+    "front-left": "Sol ön",
+    "front-right": "Sağ ön",
+    "sleeve-left": "Sol kol",
+    "sleeve-right": "Sağ kol",
+    "body": "Gövde"
+  },
+  "stitches": {
+    "sc": "Kısa ilmek",
+    "hdc": "Yarım uzun ilmek",
+    "dc": "Uzun ilmek",
+    "tr": "Çift uzun ilmek",
+    "ch": "Zincir ilmek",
+    "sl": "Gizli ilmek",
+    "puff": "Kabarık ilmek",
+    "bobble": "Boncuk ilmek",
+    "popcorn": "Patlamış mısır ilmeği"
+  },
+  "measure": {
+    "sizes": "Standart bir bedenle başlayın",
+    "sizesHint": "Bir beden seçmek aşağıdaki alanları doldurur. Her sayıyı yine de değiştirebilirsiniz.",
+    "optional": "isteğe bağlı",
+    "unit": "cm",
+    "fields": {
+      "chest": {
+        "label": "Göğüs",
+        "how": "Koltuk altlarının altından, göğsünüzün en dolgun yerinden geçecek şekilde ölçün. Mezura düz ve rahat olsun."
+      },
+      "length": {
+        "label": "Boy",
+        "how": "Boynunuzun yanındaki omuz noktasından, etek ucunun olmasını istediğiniz yere kadar."
+      },
+      "sleeve": {
+        "label": "Kol",
+        "how": "Omuz ucundan bileğe kadar, kolunuz hafif bükülü dururken."
+      },
+      "waist": {
+        "label": "Bel",
+        "how": "Belinizin en ince yerinden dolanarak."
+      },
+      "hips": {
+        "label": "Basen",
+        "how": "Basenin en geniş yerinden dolanarak."
+      },
+      "head": {
+        "label": "Baş",
+        "how": "Başınızın çevresinden, kaşlarınızın ve kulaklarınızın hemen üstünden."
+      }
+    },
+    "problems": {
+      "required": "{field} ölçünüzü girin.",
+      "number": "96 gibi bir sayı girin.",
+      "range": "{min} ile {max} cm arasında bir sayı girin."
+    },
+    "summary": "Lütfen bu ölçüleri düzeltin",
+    "rebuildTitle": "Izgara yeniden oluşturulsun mu?",
+    "rebuildBody": "Yeni ölçüler her parçadaki ilmek ve sıra sayısını değiştirir; bu yüzden tasarımınız boş bir parçadan yeniden başlar.",
+    "rebuildConfirm": "Yeniden oluştur ve baştan başla",
+    "rebuildKeep": "Tasarımımı koru"
+  },
+  "editor": {
+    "toolbar": "Araçlar",
+    "tools": {
+      "brush": "Fırça",
+      "fill": "Doldur",
+      "pick": "Rengi al",
+      "stamp": "Desen damgası",
+      "hand": "Tuvali kaydır"
+    },
+    "brushSize": "Fırça boyutu",
+    "sizeOption": "{count, plural, one {# ilmek} other {# ilmek}}",
+    "mirror": "Ayna",
+    "mirrorHint": "Ortadan yansıtarak iki tarafı birden boyar.",
+    "undo": "Geri al",
+    "redo": "Yinele",
+    "zoomIn": "Yakınlaştır",
+    "zoomOut": "Uzaklaştır",
+    "zoomFit": "Ekrana sığdır",
+    "view": "Görünüm",
+    "views": {
+      "colour": "Renk",
+      "chart": "Şema"
+    },
+    "panels": "Parçalar",
+    "paint": "Şunu uygula",
+    "paintStitch": "İlmek",
+    "paintYarn": "İp",
+    "stitchPicker": "İlmek",
+    "yarnPicker": "İp",
+    "canvas": "{panel} parçası, {cols} x {rows} ilmek, toplam {count} ilmek",
+    "canvasHint": "Ok tuşları imleci taşır, Boşluk veya Enter aracı uygular. B, F, I, S ve H araç seçer. Artı ve eksi yakınlaştırır. Kaydırmak için Boşluğa basılı tutup sürükleyin ya da kaydırma aracını kullanın.",
+    "cursorAt": "Sıra {row}, ilmek {col}: {stitch}, {yarn}",
+    "cursorOutside": "Sıra {row}, ilmek {col}: giysinin dışında",
+    "stamp": {
+      "legend": "Desen",
+      "motifs": {
+        "stripes": "Çizgiler",
+        "checker": "Kareler",
+        "knot": "Nexş düğümü"
+      },
+      "repeat": "Tekrar",
+      "tiles": {
+        "none": "Bir kez",
+        "row": "Sıra boyunca",
+        "all": "Tüm parçada"
+      },
+      "hint": "Deseni seçili iple yerleştirmek için tuvale tıklayın."
+    },
+    "replace": {
+      "title": "Bir rengi değiştir",
+      "from": "Değiştirilecek",
+      "to": "Yeni renk",
+      "where": "Nerede",
+      "panel": "Bu parça",
+      "all": "Tüm parçalar",
+      "apply": "Rengi değiştir"
+    },
+    "analysis": {
+      "title": "Tasarımınız",
+      "stitches": "İlmek",
+      "changes": "Renk geçişi",
+      "yarn": "İp, tahmini",
+      "grams": "yaklaşık {grams} g",
+      "estimateNote": "İp miktarları tahmindir. Gerçek miktarı fiyat verirken biz netleştiririz.",
+      "checks": "Kontrol edilecekler",
+      "clear": "İşaretlenecek bir şey yok. Yine de her tasarımı biz inceleriz.",
+      "show": "Bu sıraları tuvalde göster",
+      "hide": "Vurgulanan sıraları gizle",
+      "summary": "{stitches} ilmek, {changes} renk geçişi, {warnings, plural, =0 {not yok} one {# not} other {# not}}.",
+      "rows": "{panel}: sıra {rows}",
+      "moreRows": "{panel}: {count} sıra, örneğin {rows}",
+      "lone": "{panel}: {count, plural, one {# ilmek} other {# ilmek}}"
+    }
+  },
+  "warnings": {
+    "many_colours_row": {
+      "title": "Aynı sırada çok renk",
+      "body": "Örgüde bir sıranın tüm renkleri ilmeklerin içinde taşınır; bu yüzden bir sırada üçten fazla renk örgüyü kalın ve sert yapar. Sıra başına daha az renk deneyin."
+    },
+    "busy_row": {
+      "title": "Çok yoğun bir sıra",
+      "body": "Bu sırada renk çok sık değişiyor. Her değişiklik gizlenmesi gereken bir ip ucu demektir; bu yüzden örmesi uzun sürer ve dağınık görünebilir."
+    },
+    "uneven_row": {
+      "title": "Farklı ilmek yükseklikleri",
+      "body": "Uzun ve kısa ilmekler yan yana gelince sıra buruşur. Mümkünse bir sıra boyunca ilmek yüksekliğini aynı tutun."
+    },
+    "edge_texture": {
+      "title": "Kabarık kenar",
+      "body": "Parçanın kenarındaki boncuk, kabarık ve patlamış mısır ilmekleri parçaları düzgünce birleştirmeyi zorlaştırır. Kenarda düz ilmekler daha iyi olur."
+    },
+    "lone_stitch": {
+      "title": "Tek başına ilmekler",
+      "body": "Başka renklerle çevrili tek bir ilmeği temiz örmek zordur. Bunları genellikle sonradan nakışla ekleriz."
+    }
+  },
+  "references": {
+    "title": "İlham fotoğrafları",
+    "hint": "Sevdiğiniz renklerin, ilmeklerin ya da şekillerin en fazla {max} fotoğrafını ekleyin. JPEG, PNG veya WebP, her biri en fazla 5 MB.",
+    "drop": "Fotoğrafları buraya sürükleyin ya da",
+    "choose": "fotoğraf seçin",
+    "dropActive": "Eklemek için bırakın",
+    "count": "{count} / {max} fotoğraf",
+    "uploading": "Yükleniyor…",
+    "remove": "{name} dosyasını kaldır",
+    "dismiss": "Kapat",
+    "unnamed": "Fotoğraf",
+    "errors": {
+      "type": "{name} bir JPEG, PNG veya WebP görseli değil.",
+      "size": "{name} 5 MB'tan büyük.",
+      "limit": "En fazla {max} fotoğraf ekleyebilirsiniz."
+    },
+    "notes": "Ustaya notlar",
+    "notesHint": "Bilmemiz gereken her şey: renkler, kalıp, bir etkinlik, bir tarih.",
+    "counter": "{count} / {max}"
+  },
+  "review": {
+    "design": "Tasarımınız",
+    "measurements": "Ölçüler",
+    "yarns": "İpler",
+    "photos": "Fotoğraflar",
+    "photoCount": "{count, plural, =0 {Fotoğraf eklenmedi} one {# fotoğraf ekli} other {# fotoğraf ekli}}",
+    "notes": "Notlar",
+    "noNotes": "Not yok",
+    "check": "Tasarım kontrolü",
+    "checkCount": "{count, plural, =0 {Tasarım kontrolü bir şey işaretlemedi.} one {Tasarım kontrolünden # not.} other {Tasarım kontrolünden # not.}}",
+    "reassure": "Her tasarımı inceler ve örmeden önce sizinle onaylarız. Bir fiyatı kabul etmeden hiçbir şey örülmez.",
+    "edit": "Düzenle",
+    "contact": "Bilgileriniz",
+    "contactHint": "Fiyatı telefonla veya WhatsApp'tan göndeririz.",
+    "send": "Tasarımımı gönder",
+    "sending": "Gönderiliyor…",
+    "name": "Ad soyad",
+    "phone": "Telefon numarası",
+    "email": "E-posta (isteğe bağlı)",
+    "region": "Teslimat bölgesi"
+  },
+  "studioErrors": {
+    "rateLimitedUpload": "Bu bağlantıdan çok fazla yükleme yapıldı. Lütfen birkaç dakika bekleyip tekrar deneyin.",
+    "rateLimitedSend": "Bu bağlantıdan çok fazla istek gönderildi. Lütfen birkaç dakika bekleyip tekrar deneyin.",
+    "reference_type": "Yalnızca JPEG, PNG veya WebP fotoğraflar eklenebilir.",
+    "reference_too_large": "Fotoğraflar 5 MB'tan küçük olmalı.",
+    "too_many_references": "En fazla 4 fotoğraf ekleyebilirsiniz.",
+    "reference_missing": "Fotoğraflarınızdan biri artık sunucumuzda yok. Kaldırıp yeniden ekleyin.",
+    "measurement_missing": "Bu parça için gereken bir ölçü eksik. Geri dönüp doldurun.",
+    "product_unavailable": "Başladığınız parça artık mevcut değil. Boş bir giysiyle yeniden başlayın.",
+    "design_invalid": "Tasarımınız okunamadı. Tasarım adımına dönüp tekrar deneyin.",
+    "notes": "Notlar en fazla 1000 karakter olabilir."
+  },
+  "request": {
+    "title": "Özel istek",
+    "thanks": "Teşekkürler",
+    "number": "İstek numarası",
+    "sentOn": "Gönderilme tarihi: {date}",
+    "keepLink": "Bu sayfayı yer imlerine ekleyin. İsteğinizi bu bağlantıyla takip edersiniz.",
+    "progress": "İstek durumu",
+    "status": {
+      "submitted": "Gönderildi",
+      "reviewing": "İnceleniyor",
+      "quoted": "Fiyat verildi",
+      "accepted": "Kabul edildi",
+      "in_production": "Üretimde",
+      "shipped": "Kargoda",
+      "delivered": "Teslim edildi",
+      "declined": "Reddedildi",
+      "cancelled": "İptal edildi"
+    },
+    "declinedOn": "Bu istek {date} tarihinde reddedildi.",
+    "cancelledOn": "Bu istek {date} tarihinde iptal edildi.",
+    "quote": {
+      "title": "Fiyat teklifiniz",
+      "price": "Fiyat",
+      "note": "Mağazadan not",
+      "pending": "Fiyatınızı hâlâ hesaplıyoruz. Sizinle telefon veya WhatsApp üzerinden iletişime geçeceğiz."
+    },
+    "design": "Tasarımınız",
+    "basedOn": "Temel alınan: {name}",
+    "yarns": "İpler",
+    "measurements": "Ölçüler",
+    "notes": "Notlarınız",
+    "photos": "Fotoğraflarınız",
+    "photoAlt": "Referans fotoğrafı {number}",
+    "next": {
+      "title": "Sırada ne var",
+      "one": "Tasarımınızı inceler ve örülebilir olduğunu kontrol ederiz.",
+      "two": "Size telefon veya WhatsApp ile bir fiyat göndeririz.",
+      "three": "Fiyatı kabul ettiğinizde örmeye başlarız. O zamana kadar fikrinizi değiştirebilirsiniz."
+    },
+    "another": "Başka bir parça tasarlayın"
   }
 }

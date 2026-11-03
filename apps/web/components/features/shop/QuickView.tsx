@@ -53,7 +53,7 @@ function QuickViewBody({ product, onClose }: { product: Product; onClose: () => 
         >
           {t('addToBag')}
         </Button>
-        <ButtonLink variant="stitch" wide href="/#studio" onClick={onClose}>
+        <ButtonLink variant="stitch" wide href={{ pathname: '/studio', query: { from: product.slug } }} onClick={onClose}>
           {t('customise')}
         </ButtonLink>
       </div>

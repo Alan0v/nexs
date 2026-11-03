@@ -74,8 +74,7 @@
     "hint": "Ji bo guhertina rengê girêyan, li ser pulover bikişînin.",
     "reset": "Ji nû ve saz bike",
     "canvas": "Edîtora girêyan",
-    "count": "{done} / {total} gir",
-    "soon": "Stûdyoya tevahî di guhertoyeke pêşerojê de vedibe."
+    "count": "{done} / {total} gir"
   },
   "process": {
     "title": "Perçeyek taybet çawa tê çêkirin",
@@ -256,5 +255,326 @@
       "address": "Navnîşana xwe ya temam binivîsin.",
       "notes": "Têbiniyên şandinê heta 300 tîp dikarin bin."
     }
+  },
+  "studioFlow": {
+    "eyebrow": "Stûdyoya taybet",
+    "progress": "Gavên stûdyoyê",
+    "steps": {
+      "start": "Destpêk",
+      "measurements": "Pîvan",
+      "design": "Sêwiran",
+      "photos": "Wêne û têbînî",
+      "send": "Şandin"
+    },
+    "titles": {
+      "start": "Hûn dixwazin ji ku dest pê bikin?",
+      "measurements": "Pîvanên we",
+      "design": "Her girê sêwirînin",
+      "photos": "Wêne û têbînî",
+      "send": "Binêrin û bişînin"
+    },
+    "intros": {
+      "start": "Cilekî vala an perçeyekî ji dikanê hilbijêrin. Piştre hûn dikarin her tiştî biguherînin.",
+      "measurements": "Em li gorî pîvanên we dicinin. Mezinahiyekê hilbijêrin da ku qadan tije bike, paşê wan bi dilê xwe sererast bikin.",
+      "design": "Reng bikin, cureyê girê biguherînin û nexş lê zêde bikin. Em ji vê nexşeyê dicinin.",
+      "photos": "Tiştê di hişê we de ye nîşanî me bidin û her tiştê ku divê em bizanibin binivîsin.",
+      "send": "Sêwirana xwe kontrol bikin, paşê bişînin. Hê tiştek nayê çinîn û tu pere nayê standin."
+    },
+    "back": "Vegere",
+    "next": "Berdewam",
+    "startOver": "Ji nû ve dest pê bike",
+    "startOverTitle": "Ji nû ve dest pê bikin?",
+    "startOverBody": "Sêwiran, wêne û zanyariyên we ji vê cihazê têne jêbirin.",
+    "startOverConfirm": "Erê, ji nû ve",
+    "keepWorking": "Berdewam bikin",
+    "loading": "Stûdyo tê vekirin…",
+    "basedOn": "Li ser bingeha {name}",
+    "start": {
+      "blankTitle": "Ji cilekî vala dest pê bikin",
+      "blankBody": "Şeklekî hilbijêrin. Mezinahî, reng û her gir bi dilê we ye.",
+      "pieceTitle": "An jî ji perçeyekî dikanê dest pê bikin",
+      "pieceBody": "Em şekl û rîsa wê kopî dikin. Çi bixwazin biguherînin.",
+      "replaceTitle": "Sêwirana din dest pê bikin?",
+      "replaceBody": "Ew ê şûna sêwirana ku niha li ser dixebitin bigire.",
+      "replaceConfirm": "Sêwirana min biguherîne"
+    }
+  },
+  "templates": {
+    "sweater": {
+      "name": "Pûlover",
+      "blurb": "Stûyê gilover û milên dirêj."
+    },
+    "cardigan": {
+      "name": "Kardîgan",
+      "blurb": "Pêşiya vekirî bi şeritên bişkojkan."
+    },
+    "top": {
+      "name": "Bluz",
+      "blurb": "Kurt û bê mil."
+    },
+    "vest": {
+      "name": "Yelek",
+      "blurb": "Stûyê V, bê mil."
+    },
+    "tote": {
+      "name": "Çanta",
+      "blurb": "Çantayeke dûz ji du perçeyan."
+    },
+    "beanie": {
+      "name": "Kumê hirî",
+      "blurb": "Kumekî li serê rûniştî, rast tê çinîn û paşê tê dirûtin."
+    }
+  },
+  "panels": {
+    "front": "Pêş",
+    "back": "Paş",
+    "front-left": "Pêşiya çep",
+    "front-right": "Pêşiya rast",
+    "sleeve-left": "Milê çep",
+    "sleeve-right": "Milê rast",
+    "body": "Beden"
+  },
+  "stitches": {
+    "sc": "Gira yekane",
+    "hdc": "Nîv gira dualî",
+    "dc": "Gira dualî",
+    "tr": "Gira sêyalî",
+    "ch": "Gira zincîrê",
+    "sl": "Gira lixwe",
+    "puff": "Gira pif",
+    "bobble": "Gira topik",
+    "popcorn": "Gira popcorn"
+  },
+  "measure": {
+    "sizes": "Ji mezinahiyeke standard dest pê bikin",
+    "sizesHint": "Hilbijartina mezinahiyê qadên jêrîn tije dike. Hûn hîn jî dikarin her hejmarê biguherînin.",
+    "optional": "ne mecbûr",
+    "unit": "cm",
+    "fields": {
+      "chest": {
+        "label": "Sîng",
+        "how": "Li dora cihê herî fireh yê sînga xwe bipîvin, li binê bin milan. Metre rast û ne teng be."
+      },
+      "length": {
+        "label": "Dirêjî",
+        "how": "Ji serê milê li kêleka stûyê heta cihê ku hûn dixwazin kêlek lê bi dawî bibe."
+      },
+      "sleeve": {
+        "label": "Mil",
+        "how": "Ji serê milê heta zendê, dema ku milê we hinekî tê livandin."
+      },
+      "waist": {
+        "label": "Navik",
+        "how": "Li dora cihê herî tenik yê navika xwe."
+      },
+      "hips": {
+        "label": "Hip",
+        "how": "Li dora cihê herî fireh yê hipên xwe."
+      },
+      "head": {
+        "label": "Ser",
+        "how": "Li dora serê xwe, rast li jorî birûyan û guhan."
+      }
+    },
+    "problems": {
+      "required": "Pîvana {field} binivîsin.",
+      "number": "Hejmarekê binivîsin, wek 96.",
+      "range": "Hejmarekê di navbera {min} û {max} cm de binivîsin."
+    },
+    "summary": "Ji kerema xwe van pîvanan rast bikin",
+    "rebuildTitle": "Tor ji nû ve were çêkirin?",
+    "rebuildBody": "Pîvanên nû hejmara girê û rêzên her perçeyê diguherînin, ji ber vê sêwirana we ji perçeyekî vala ji nû ve dest pê dike.",
+    "rebuildConfirm": "Ji nû ve çêke û dest pê bike",
+    "rebuildKeep": "Sêwirana min bihêle"
+  },
+  "editor": {
+    "toolbar": "Amûr",
+    "tools": {
+      "brush": "Firçe",
+      "fill": "Tijîkirin",
+      "pick": "Hilgirtin",
+      "stamp": "Mohra nexşê",
+      "hand": "Tabloyê bilivîne"
+    },
+    "brushSize": "Mezinahiya firçeyê",
+    "sizeOption": "{count, plural, one {# gir} other {# gir}}",
+    "mirror": "Neynik",
+    "mirrorHint": "Her du aliyan bi hev re reng dike, li dora navîn.",
+    "undo": "Vegerîne",
+    "redo": "Dîsa bike",
+    "zoomIn": "Nêzîk bike",
+    "zoomOut": "Dûr bike",
+    "zoomFit": "Li ekranê bigire",
+    "view": "Dîmen",
+    "views": {
+      "colour": "Reng",
+      "chart": "Nexşe"
+    },
+    "panels": "Perçe",
+    "paint": "Reng bike bi",
+    "paintStitch": "Gir",
+    "paintYarn": "Rîs",
+    "stitchPicker": "Gir",
+    "yarnPicker": "Rîs",
+    "canvas": "Perçeya {panel}, {cols} × {rows} gir, tevahî {count} gir",
+    "canvasHint": "Bişkojkên tîran nîşanker dilivînin û Space an Enter amûrê bi kar tînin. B, F, I, S û H amûrekê hildibijêrin. Plus û mînus nêzîk û dûr dikin. Ji bo livandinê Space bigirin û bikişînin, an jî amûra livandinê bi kar bînin.",
+    "cursorAt": "Rêza {row}, girê {col}: {stitch}, {yarn}",
+    "cursorOutside": "Rêza {row}, girê {col}: li derveyî cil",
+    "stamp": {
+      "legend": "Nexş",
+      "motifs": {
+        "stripes": "Xet",
+        "checker": "Çarkoşe",
+        "knot": "Girêka Nexş"
+      },
+      "repeat": "Dubarekirin",
+      "tiles": {
+        "none": "Carekê",
+        "row": "Li ser rêzê",
+        "all": "Li ser tevahiya perçeyê"
+      },
+      "hint": "Li tabloyê bitikînin da ku nexş bi rîsa hilbijartî were danîn."
+    },
+    "replace": {
+      "title": "Rengekî biguherîne",
+      "from": "Biguherîne",
+      "to": "Bi",
+      "where": "Li ku",
+      "panel": "Ev perçe",
+      "all": "Hemû perçe",
+      "apply": "Rengê biguherîne"
+    },
+    "analysis": {
+      "title": "Sêwirana we",
+      "stitches": "Gir",
+      "changes": "Guhertina rengan",
+      "yarn": "Rîs, texmîn",
+      "grams": "nêzîkî {grams} g",
+      "estimateNote": "Mîqdarên rîsê texmîn in. Em mîqdara rastîn dema nirxê datînin diyar dikin.",
+      "checks": "Tiştên ji bo kontrolê",
+      "clear": "Tiştek ji bo nîşankirinê tune. Dîsa jî em her sêwiranê dinirxînin.",
+      "show": "Van rêzan li ser tabloyê nîşan bide",
+      "hide": "Rêzên bi rengê hatine nîşankirin veşêre",
+      "summary": "{stitches} gir, {changes} guhertina rengan, {warnings, plural, =0 {bê têbînî} one {# têbînî} other {# têbînî}}.",
+      "rows": "{panel}: rêza {rows}",
+      "moreRows": "{panel}: {count} rêz, di nav de {rows}",
+      "lone": "{panel}: {count, plural, one {# gir} other {# gir}}"
+    }
+  },
+  "warnings": {
+    "many_colours_row": {
+      "title": "Rengên pir di yek rêzê de",
+      "body": "Di çînînê de hemû rengên rêzekê di nav girêyan de têne hilgirtin, ji ber vê ji sê rengan zêdetir di rêzekê de qumaşê qalind û req dike. Di her rêzê de rengên kêmtir biceribînin."
+    },
+    "busy_row": {
+      "title": "Rêzeke pir qelebalix",
+      "body": "Di vê rêzê de reng gelek caran diguhere. Her guhertin serekî rîsê ye ku divê were veşartin, ji ber vê çinîn dirêj dikişîne û dibe ku nepak xuya bike."
+    },
+    "uneven_row": {
+      "title": "Bilindahiyên cuda yên girê",
+      "body": "Girêyên bilind û kurt li kêleka hev rêzê diqermiçînin. Heke gengaz be bilindahiya girêyan di rêzekê de yek bihêlin."
+    },
+    "edge_texture": {
+      "title": "Qeraxa nerast",
+      "body": "Girêyên topik, pif û popcorn li qeraxa perçeyekê dirûtina perçeyan bi rêkûpêk dijwar dikin. Girêyên sade li qeraxê çêtir in."
+    },
+    "lone_stitch": {
+      "title": "Girêyên tenê",
+      "body": "Girekî tenê bi rengekî ku bi rengên din hatiye dorpêçkirin bi paqijî nayê çinîn. Em bi gelemperî paşê bi neqşê lê zêde dikin."
+    }
+  },
+  "references": {
+    "title": "Wêneyên îlhamê",
+    "hint": "Heta {max} wêneyên rengan, girêyan an şeklên ku hez dikin lê zêde bikin. JPEG, PNG an WebP, her yek heta 5 MB.",
+    "drop": "Wêneyan bikişînin vir an jî",
+    "choose": "wêne hilbijêrin",
+    "dropActive": "Ji bo zêdekirinê berdin",
+    "count": "{count} ji {max} wêne",
+    "uploading": "Tê barkirin…",
+    "remove": "{name} jê bibin",
+    "dismiss": "Bigirin",
+    "unnamed": "Wêne",
+    "errors": {
+      "type": "{name} ne wêneyekî JPEG, PNG an WebP ye.",
+      "size": "{name} ji 5 MB mezintir e.",
+      "limit": "Hûn dikarin heta {max} wêneyan lê zêde bikin."
+    },
+    "notes": "Têbînî ji bo çêker",
+    "notesHint": "Her tiştê ku divê em bizanibin: reng, mezinahî, bûyerek, dîrokek.",
+    "counter": "{count} / {max}"
+  },
+  "review": {
+    "design": "Sêwirana we",
+    "measurements": "Pîvan",
+    "yarns": "Rîs",
+    "photos": "Wêne",
+    "photoCount": "{count, plural, =0 {Wêne nehatine zêdekirin} one {# wêne hatiye pêvekirin} other {# wêne hatine pêvekirin}}",
+    "notes": "Têbînî",
+    "noNotes": "Têbînî tune",
+    "check": "Kontrola sêwiranê",
+    "checkCount": "{count, plural, =0 {Kontrola sêwiranê tiştek nîşan neda.} one {# têbînî ji kontrola sêwiranê.} other {# têbînî ji kontrola sêwiranê.}}",
+    "reassure": "Em her sêwiranê dinirxînin û berî çêkirinê bi we re piştrast dikin. Heta hûn nirxê qebûl nekin tiştek nayê çêkirin.",
+    "edit": "Biguherîne",
+    "contact": "Zanyariyên we",
+    "contactHint": "Em nirxê bi telefon an WhatsApp ji we re dişînin.",
+    "send": "Sêwirana min bişîne",
+    "sending": "Tê şandin…",
+    "name": "Navê temam",
+    "phone": "Hejmara telefonê",
+    "email": "E-name (ne mecbûr)",
+    "region": "Herêma şandinê"
+  },
+  "studioErrors": {
+    "rateLimitedUpload": "Ji vê girêdanê gelek bar hatin kirin. Ji kerema xwe çend hûrdeman bisekinin û dîsa biceribînin.",
+    "rateLimitedSend": "Ji vê girêdanê gelek daxwaz hatin şandin. Ji kerema xwe çend hûrdeman bisekinin û dîsa biceribînin.",
+    "reference_type": "Tenê wêneyên JPEG, PNG an WebP dikarin werin zêdekirin.",
+    "reference_too_large": "Divê wêne ji 5 MB biçûktir bin.",
+    "too_many_references": "Hûn dikarin heta 4 wêneyan lê zêde bikin.",
+    "reference_missing": "Yek ji wêneyên we êdî li ser serverê me tune ye. Jê bibin û dîsa lê zêde bikin.",
+    "measurement_missing": "Pîvaneke ku ev perçe pê hewce dike kêm e. Vegerin û tije bikin.",
+    "product_unavailable": "Perçeya ku we jê dest pê kiribû êdî ne berdest e. Ji cilekî vala ji nû ve dest pê bikin.",
+    "design_invalid": "Me nikaribû sêwirana we bixwîne. Vegerin gava sêwiranê û dîsa biceribînin.",
+    "notes": "Têbînî heta 1000 tîp dikarin bin."
+  },
+  "request": {
+    "title": "Daxwaza taybet",
+    "thanks": "Spas",
+    "number": "Hejmara daxwazê",
+    "sentOn": "Di {date} de hate şandin",
+    "keepLink": "Vê rûpelê nîşan bikin. Bi vê girêdanê hûn daxwaza xwe dişopînin.",
+    "progress": "Pêşketina daxwazê",
+    "status": {
+      "submitted": "Hate şandin",
+      "reviewing": "Tê nirxandin",
+      "quoted": "Nirx hate dayîn",
+      "accepted": "Hate qebûlkirin",
+      "in_production": "Di çêkirinê de",
+      "shipped": "Hate şandin",
+      "delivered": "Hate teslîmkirin",
+      "declined": "Hate redkirin",
+      "cancelled": "Hate betalkirin"
+    },
+    "declinedOn": "Ev daxwaz di {date} de hate redkirin.",
+    "cancelledOn": "Ev daxwaz di {date} de hate betalkirin.",
+    "quote": {
+      "title": "Pêşniyara nirxê",
+      "price": "Nirx",
+      "note": "Têbiniyek ji dikanê",
+      "pending": "Em hê nirxê we hesab dikin. Em ê bi telefon an WhatsApp bi we re têkilî daynin."
+    },
+    "design": "Sêwirana we",
+    "basedOn": "Li ser bingeha {name}",
+    "yarns": "Rîs",
+    "measurements": "Pîvan",
+    "notes": "Têbiniyên we",
+    "photos": "Wêneyên we",
+    "photoAlt": "Wêneya referansê {number}",
+    "next": {
+      "title": "Piştre çi diqewime",
+      "one": "Em sêwirana we dinirxînin û kontrol dikin ku dikare were çinîn.",
+      "two": "Em nirxekî bi telefon an WhatsApp ji we re dişînin.",
+      "three": "Dema hûn nirxê qebûl bikin em dest bi çinînê dikin. Heta wê demê hûn dikarin ramana xwe biguherînin."
+    },
+    "another": "Perçeyeke din sêwirînin"
   }
 }

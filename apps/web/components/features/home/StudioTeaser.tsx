@@ -5,11 +5,10 @@ import { useLocale, useTranslations } from 'next-intl';
 import { formatCount } from '@/lib/format';
 import { Knot } from '@/components/brand/Knot';
 import { StitchEditor } from '@/components/brand/StitchEditor';
-import { Button } from '@/components/ui/Button';
+import { ButtonLink } from '@/components/ui/Button';
 import { Magnetic } from '@/components/ui/Magnetic';
 import { useShop } from '@/components/features/shop/ShopProvider';
 import { useShopText } from '@/lib/shop/use-shop-text';
-import { useUiStore } from '@/lib/stores/ui-store';
 
 /** The editor's palette starts with the brand yarns, in this order; any other yarn follows. */
 const PALETTE_ORDER = ['rose', 'gold', 'midnight', 'rose-light', 'snow', 'coal'];
@@ -20,7 +19,6 @@ export function StudioTeaser() {
   const locale = useLocale();
   const { yarns } = useShop();
   const { text } = useShopText();
-  const showToast = useUiStore((s) => s.showToast);
 
   const palette = useMemo(() => {
     const rank = (id: string) => (PALETTE_ORDER.includes(id) ? PALETTE_ORDER.indexOf(id) : PALETTE_ORDER.length);
@@ -48,10 +46,10 @@ export function StudioTeaser() {
           <p className="text-[.85rem] text-snow/55">{t('studio.hint')}</p>
           <div>
             <Magnetic>
-              <Button variant="light" onClick={() => showToast(t('studio.soon'))}>
+              <ButtonLink variant="light" href="/studio">
                 <Knot className="size-[18px] text-accent" />
                 <span>{t('studio.cta')}</span>
-              </Button>
+              </ButtonLink>
             </Magnetic>
           </div>
         </div>

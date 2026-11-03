@@ -85,7 +85,7 @@ export function ShopMenu({ itemClass }: { itemClass: string }) {
             );
           })}
           <Link
-            href="/#studio"
+            href="/studio"
             onClick={() => setOpen(false)}
             className="grid content-between gap-4 rounded-[14px] bg-coal p-5 text-snow no-underline"
           >

@@ -69,7 +69,7 @@ export function VariantPicker({ product, selection, onColorway, onSize, onCustom
             </button>
           ))}
           {product.data.customSizing ? (
-            <Link href="/#studio" onClick={onCustom} className={chip}>
+            <Link href={{ pathname: '/studio', query: { from: product.slug, step: 'measurements' } }} onClick={onCustom} className={chip}>
               {t('customSize')}
             </Link>
           ) : null}

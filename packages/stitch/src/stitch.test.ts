@@ -124,6 +124,9 @@ describe('analyze', () => {
   it('counts stitches and yarn', () => {
     const { stats, warnings } = analyze(sweater());
     expect(stats.stitches).toBeGreaterThan(20000);
+    // A size M worsted sweater weighs roughly 600-900 g.
+    expect(stats.grams.snow).toBeGreaterThan(500);
+    expect(stats.grams.snow).toBeLessThan(900);
     expect(stats.colourChanges).toBe(0);
     expect(warnings).toEqual([]);
   });

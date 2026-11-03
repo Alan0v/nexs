@@ -45,7 +45,7 @@ export function Header() {
             {t('nav.new')}
           </Link>
           <ShopMenu itemClass={navItem} />
-          <Link href="/#studio" className={navItem}>
+          <Link href="/studio" className={navItem}>
             {t('nav.studio')}
           </Link>
           <Link href="/#process" className={navItem}>
