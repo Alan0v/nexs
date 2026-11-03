@@ -32,11 +32,15 @@ env:
     value: placeholder
     availability: [BUILD, RUNTIME]
   - variable: FIREBASE_PROJECT_ID
-    value: nexs-dev
+    value: nexs-a60f4
     availability: [RUNTIME]
   # Orders, custom requests, photos and rate limits in Firestore and Cloud Storage (memory otherwise).
   - variable: NEXS_DATA
     value: firestore
+    availability: [RUNTIME]
+  # Team preview: the AI designer in copy-and-paste mode (no API key, no cost).
+  - variable: NEXS_AI_PATTERNS
+    value: external
     availability: [RUNTIME]
   # Secrets (e.g. the future ANTHROPIC_API_KEY) go in Cloud Secret Manager:
   # - variable: ANTHROPIC_API_KEY

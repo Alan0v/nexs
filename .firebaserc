@@ -1,5 +1,6 @@
 {
   "projects": {
-    "default": "nexs-dev"
+    "default": "nexs-dev",
+    "live": "nexs-a60f4"
   }
 }
