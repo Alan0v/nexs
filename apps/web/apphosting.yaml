@@ -1,8 +1,14 @@
 # Firebase App Hosting config for the Next.js app (apps/web).
 # Docs: https://firebase.google.com/docs/app-hosting/configure
+# Sized for near-zero cost on Blaze: scale to zero when idle (no traffic, no charge) and at most
+# two instances, a ceiling on the bill if traffic or abuse spikes. Rate limits are shared through
+# Firestore, so they hold across both.
 runConfig:
   minInstances: 0
   maxInstances: 2
+  cpu: 1
+  memoryMiB: 512
+  concurrency: 80
 
 env:
   # PLACEHOLDERS: replace with the real project values before deploying.
@@ -27,6 +33,10 @@ env:
     availability: [BUILD, RUNTIME]
   - variable: FIREBASE_PROJECT_ID
     value: nexs-dev
+    availability: [RUNTIME]
+  # Orders, custom requests, photos and rate limits in Firestore and Cloud Storage (memory otherwise).
+  - variable: NEXS_DATA
+    value: firestore
     availability: [RUNTIME]
   # Secrets (e.g. the future ANTHROPIC_API_KEY) go in Cloud Secret Manager:
   # - variable: ANTHROPIC_API_KEY

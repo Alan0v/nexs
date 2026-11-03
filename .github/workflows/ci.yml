@@ -19,4 +19,10 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
+      # The Firebase adapters against the Firestore and Storage emulators, which need Java.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: pnpm test:firebase
       - run: pnpm build

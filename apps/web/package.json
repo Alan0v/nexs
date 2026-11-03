@@ -15,6 +15,7 @@
     "@gsap/react": "^2.1.2",
     "@nexs/config": "workspace:*",
     "@nexs/core": "workspace:*",
+    "@nexs/firebase": "workspace:*",
     "@nexs/stitch": "workspace:*",
     "firebase": "13.1.0",
     "firebase-admin": "^14.5.0",

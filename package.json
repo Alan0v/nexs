@@ -12,6 +12,7 @@
     "lint": "pnpm -r --parallel run lint",
     "typecheck": "pnpm -r --parallel run typecheck",
     "test": "pnpm -r --parallel run test",
+    "test:firebase": "firebase emulators:exec --only firestore,storage --project nexs-dev \"pnpm --filter @nexs/firebase test\"",
     "e2e": "pnpm --filter @nexs/web e2e",
     "emulators": "firebase emulators:start --project nexs-dev",
     "format": "prettier --write ."

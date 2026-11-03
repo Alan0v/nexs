@@ -10,21 +10,25 @@ import {
   InMemoryCustomRequestRepository,
   InMemoryFileStorage,
   InMemoryOrderRepository,
+  InMemoryRateLimiter,
   LogNotifier,
   RandomIds,
   SystemClock,
   WhatsAppProvider,
 } from '@nexs/core/adapters';
 import { seedCategories, seedProducts, seedYarns } from '@nexs/core/seed';
+import { CloudFileStorage, FirestoreCustomRequestRepository, FirestoreOrderRepository, FirestoreRateLimiter, openFirebase } from '@nexs/firebase';
 import type { PatternMode } from '@/lib/studio/pattern-mode';
 import { FakePatternGenerator } from './fake-pattern-generator';
 
-// Composition root: the only place that chooses adapters. Swap the in-memory repositories for
-// Firestore ones here once the admin is connected; nothing else in the app changes.
+// Composition root: the only place that chooses adapters; nothing else in the app changes.
 function compose() {
   const generator = patternGenerator();
+  const clock = new SystemClock();
+  // The catalogue stays in code until the admin feeds it: no database read per page view.
   const catalogRepo = new InMemoryCatalogRepository({ categories: seedCategories, yarns: seedYarns, products: seedProducts });
-  const orderRepo = new InMemoryOrderRepository();
+  const store = storage(clock);
+  const orderRepo = store.orders;
 
   const payments = new PaymentRegistry([new CashOnDeliveryProvider(), new WhatsAppProvider(brand.contact.whatsapp)]);
 
@@ -37,19 +41,38 @@ function compose() {
       shipping: new FlatRateShipping(),
       payments,
       notifier: new LogNotifier(),
-      clock: new SystemClock(),
+      clock,
       ids: new RandomIds(),
     }),
     tracking: new OrderTrackingService(orderRepo),
     customRequests: new CustomRequestService({
-      requests: new InMemoryCustomRequestRepository(),
+      requests: store.requests,
       catalog: catalogRepo,
-      files: new InMemoryFileStorage(),
+      files: store.files,
       notifier: new LogNotifier(),
-      clock: new SystemClock(),
+      clock,
       ids: new RandomIds(),
     }),
     patterns: new PatternDesignService({ generator, catalog: catalogRepo, enabled: generator !== null }),
+    rateLimits: store.rateLimits,
+  };
+}
+
+/**
+ * Where orders, requests, photos and rate-limit counts live. In memory unless NEXS_DATA=firestore:
+ * fine for development and tests, but a restart loses everything and instances do not share it.
+ */
+function storage(clock: SystemClock) {
+  const local = new InMemoryRateLimiter(clock);
+  if (process.env.NEXS_DATA !== 'firestore') {
+    return { orders: new InMemoryOrderRepository(), requests: new InMemoryCustomRequestRepository(), files: new InMemoryFileStorage(), rateLimits: local };
+  }
+  const { db, bucket } = openFirebase();
+  return {
+    orders: new FirestoreOrderRepository(db),
+    requests: new FirestoreCustomRequestRepository(db),
+    files: new CloudFileStorage(bucket),
+    rateLimits: new FirestoreRateLimiter(db, clock, local),
   };
 }
 
@@ -68,11 +91,11 @@ function patternGenerator() {
 
 // Pages and route handlers are bundled separately, so each would build its own empty in-memory
 // store: a request saved by a page would be missing from the photo route. One instance per
-// process keeps them in step. Firestore adapters make this unnecessary.
+// process keeps them in step (and opens Firebase once).
 const shared = globalThis as typeof globalThis & { __nexsServices?: ReturnType<typeof compose> };
 const services = (shared.__nexsServices ??= compose());
 
-export const { catalog, payments, checkout, tracking, customRequests, patterns } = services;
+export const { catalog, payments, checkout, tracking, customRequests, patterns, rateLimits } = services;
 
 /**
  * `external` needs no server work at all (the shopper copies a prompt into an AI chat of their own

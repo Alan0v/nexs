@@ -7,8 +7,8 @@ Architecture and roadmap: [PLAN.md](./PLAN.md).
 
 - Node 24 (see `.nvmrc`)
 - pnpm 12 (`corepack enable pnpm`, or `npm i -g pnpm`)
-- Java 11+ for the Firestore emulator (`java -version`). It is only needed for `pnpm emulators`;
-  the web app, tests and builds do not need it.
+- Java 21+ for the Firebase emulators (`java -version`). It is only needed for `pnpm emulators`
+  and `pnpm test:firebase`; the web app, other tests and builds do not need it.
 
 ## Quickstart
 
@@ -27,12 +27,14 @@ pnpm dev                                        # http://localhost:3000 -> redir
 | `pnpm lint`      | ESLint across the workspace                                                                                   |
 | `pnpm typecheck` | `tsc --noEmit` across the workspace                                                                           |
 | `pnpm test`      | Vitest unit tests in `packages/*`                                                                             |
+| `pnpm test:firebase` | The `@nexs/firebase` adapter tests against the Firestore and Storage emulators (needs Java)               |
 | `pnpm e2e`       | Playwright (builds and starts the app; first run: `pnpm --filter @nexs/web exec playwright install chromium`) |
 | `pnpm emulators` | Firebase Emulator Suite (auth 9099, firestore 8080, storage 9199, UI 4000)                                    |
 | `pnpm format`    | Prettier                                                                                                      |
 
 The emulators use the placeholder project `nexs-dev` (`.firebaserc`). No Firebase login is needed locally.
-To point the app at them, keep the emulator variables from `apps/web/.env.example` in `.env.local`.
+To point the app at them, keep the emulator variables from `apps/web/.env.example` in `.env.local`
+and set `NEXS_DATA=firestore`; without it, orders, requests and photos stay in memory.
 
 ## Layout
 
@@ -43,7 +45,7 @@ apps/web/            Next.js App Router storefront (UI + thin route handlers)
   components/        ui/ (primitives), brand/ (stitch grid, diorama), features/
   messages/          en, tr, ar, ckb, kmr (non-English files carry "_meta.reviewed": false)
   i18n/              next-intl routing, navigation helpers, request config
-  lib/firebase/      admin.ts (server only) and client.ts (browser)
+  lib/firebase/      client.ts (browser; unused until customer sign-in)
   proxy.ts           locale negotiation / redirect (Next 16 name for middleware)
   app/fonts.ts       the only place font families are chosen
   app/globals.css    design tokens (one marked color block)
@@ -51,6 +53,7 @@ packages/
   config/            @nexs/config: locales, currencies, regions, payment methods, flags, brand (zod-validated)
   core/              @nexs/core: domain / ports / services / adapters (framework-free)
   stitch/            @nexs/stitch: stitch engine (framework-free)
+  firebase/          @nexs/firebase: Firestore and Cloud Storage adapters for the core ports (server only)
 firebase.json, .firebaserc, firestore.rules, storage.rules, firestore.indexes.json
 ```
 

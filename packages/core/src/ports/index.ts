@@ -69,6 +69,13 @@ export interface PatternGenerator {
   generate(request: PatternRequest): Promise<PatternOutcome>;
 }
 
+export type RateRule = { limit: number; windowMs: number };
+
+/** Counts uses of `key`. `take` records one and answers false once `key` has used up its allowance. */
+export interface RateLimiter {
+  take(key: string, rule: RateRule): Promise<boolean>;
+}
+
 export interface Clock {
   now(): Date;
 }

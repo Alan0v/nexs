@@ -1,4 +1,21 @@
 {
   "indexes": [],
-  "fieldOverrides": []
+  "fieldOverrides": [
+    {
+      "collectionGroup": "rateLimits",
+      "fieldPath": "expireAt",
+      "ttl": true,
+      "indexes": []
+    },
+    {
+      "collectionGroup": "rateLimits",
+      "fieldPath": "count",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "panels",
+      "fieldPath": "cells",
+      "indexes": []
+    }
+  ]
 }

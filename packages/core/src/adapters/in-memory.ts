@@ -1,5 +1,5 @@
 import type { Category, CustomRequest, Order, Product, Yarn } from '../domain';
-import type { CatalogRepository, CustomRequestRepository, FileStorage, OrderRepository } from '../ports';
+import type { CatalogRepository, Clock, CustomRequestRepository, FileStorage, OrderRepository, RateLimiter, RateRule } from '../ports';
 
 /** Catalogue held in memory, built from seed data. Stands in for Firestore until the admin feeds it. */
 export class InMemoryCatalogRepository implements CatalogRepository {
@@ -82,5 +82,32 @@ export class InMemoryFileStorage implements FileStorage {
 
   async exists(key: string) {
     return this.files.has(key);
+  }
+}
+
+/**
+ * Sliding-window limiter, in memory. Each server instance counts on its own, so with several
+ * instances the real allowance is the limit times the instance count.
+ */
+export class InMemoryRateLimiter implements RateLimiter {
+  private readonly hits = new Map<string, number[]>();
+  private static readonly SWEEP_AT = 1000;
+
+  constructor(private readonly clock: Clock) {}
+
+  async take(key: string, { limit, windowMs }: RateRule) {
+    const now = this.clock.now().getTime();
+    const recent = (this.hits.get(key) ?? []).filter((at) => now - at < windowMs);
+    if (recent.length >= limit) {
+      this.hits.set(key, recent);
+      return false;
+    }
+    this.hits.set(key, [...recent, now]);
+
+    // Forget keys that have gone quiet so a stream of one-off addresses cannot grow the map forever.
+    if (this.hits.size > InMemoryRateLimiter.SWEEP_AT) {
+      for (const [k, times] of this.hits) if (times.every((at) => now - at >= windowMs)) this.hits.delete(k);
+    }
+    return true;
   }
 }

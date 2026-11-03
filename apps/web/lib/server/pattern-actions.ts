@@ -5,13 +5,11 @@ import { DEFAULT_LOCALE, localeCodeSchema } from '@nexs/config';
 import { DomainError, PATTERN_PROMPT_MAX, normalizePatternPrompt } from '@nexs/core';
 import type { TextMotif } from '@nexs/stitch';
 import { clientAddress } from './action-support';
-import { takeDailySlot } from './daily-cap';
-import { allowRequest } from './rate-limit';
-import { patterns } from './shop';
+import { patterns, rateLimits } from './shop';
 
-/** 6 designs per 10 minutes from one address, and 150 a day for the whole server. */
+/** 6 designs per 10 minutes from one address, and 150 a day for the whole shop. */
 const DESIGN_LIMIT = { limit: 6, windowMs: 10 * 60 * 1000 };
-const DAILY_CAP = 150;
+const DAILY_CAP = { limit: 150, windowMs: 24 * 60 * 60 * 1000 };
 const MAX_YARNS = 12;
 
 export type DesignPatternInput = { prompt: unknown; yarnIds: unknown; locale: unknown };
@@ -27,8 +25,8 @@ export async function designPatternAction(input: DesignPatternInput): Promise<De
   if (typeof input.prompt !== 'string' || !normalizePatternPrompt(input.prompt)) return fail(t('promptInvalid', { max: PATTERN_PROMPT_MAX }));
   const yarnIds = Array.isArray(input.yarnIds) ? input.yarnIds.filter((id): id is string => typeof id === 'string').slice(0, MAX_YARNS) : [];
 
-  if (!allowRequest(`design:${await clientAddress()}`, DESIGN_LIMIT)) return fail(t('rateLimited'));
-  if (!takeDailySlot(DAILY_CAP)) return fail(t('dailyCap'));
+  if (!(await rateLimits.take(`design:${await clientAddress()}`, DESIGN_LIMIT))) return fail(t('rateLimited'));
+  if (!(await rateLimits.take('design:all', DAILY_CAP))) return fail(t('dailyCap'));
 
   try {
     const outcome = await patterns.design({ prompt: input.prompt, yarnIds });

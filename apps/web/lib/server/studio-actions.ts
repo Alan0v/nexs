@@ -6,8 +6,7 @@ import { DomainError, MAX_REFERENCE_BYTES } from '@nexs/core';
 import { StitchError } from '@nexs/stitch';
 import { CONTACT_FIELDS, type ContactField } from '@/lib/studio/contact';
 import { clientAddress, issuesOf } from './action-support';
-import { allowRequest } from './rate-limit';
-import { customRequests } from './shop';
+import { customRequests, rateLimits } from './shop';
 
 /** 20 uploads and 3 requests per 10 minutes from one address. */
 const UPLOAD_LIMIT = { limit: 20, windowMs: 10 * 60 * 1000 };
@@ -51,7 +50,7 @@ export async function uploadReferenceAction(formData: FormData): Promise<UploadR
   ]);
   const fail = (message: string): UploadResult => ({ ok: false, message });
 
-  if (!allowRequest(`upload:${await clientAddress()}`, UPLOAD_LIMIT)) return fail(t('rateLimitedUpload'));
+  if (!(await rateLimits.take(`upload:${await clientAddress()}`, UPLOAD_LIMIT))) return fail(t('rateLimitedUpload'));
 
   const file = formData.get('file');
   if (!(file instanceof File)) return fail(e('generic'));
@@ -83,7 +82,7 @@ export async function submitCustomRequestAction(input: SubmitInput): Promise<Sub
   // A real shopper never sees this input. Say nothing useful to a bot that filled it in.
   if (typeof input.website === 'string' && input.website !== '') return fail(e('generic'));
 
-  if (!allowRequest(`request:${await clientAddress()}`, REQUEST_LIMIT)) return fail(t('rateLimitedSend'));
+  if (!(await rateLimits.take(`request:${await clientAddress()}`, REQUEST_LIMIT))) return fail(t('rateLimitedSend'));
 
   const region = regionIdSchema.safeParse(input.regionId);
   if (!locale.success || !region.success) return fail(e('generic'));

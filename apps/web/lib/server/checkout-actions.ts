@@ -5,8 +5,7 @@ import { DEFAULT_LOCALE, localeCodeSchema, paymentMethodIdSchema, regionIdSchema
 import { DomainError, type CheckoutQuote } from '@nexs/core';
 import { FIELD_NAMES, fieldOfIssue, toCustomer, type FieldName, type FormValues } from '@/lib/checkout/customer-form';
 import { clientAddress, issuesOf } from './action-support';
-import { allowRequest } from './rate-limit';
-import { checkout } from './shop';
+import { checkout, rateLimits } from './shop';
 
 /** 5 orders per 10 minutes from one address. */
 const ORDER_LIMIT = { limit: 5, windowMs: 10 * 60 * 1000 };
@@ -58,7 +57,7 @@ export async function placeOrderAction(input: PlaceOrderInput): Promise<PlaceOrd
   // A real shopper never sees this input. Say nothing useful to a bot that filled it in.
   if (typeof input.website === 'string' && input.website !== '') return fail(t('generic'));
 
-  if (!allowRequest(`order:${await clientAddress()}`, ORDER_LIMIT)) return fail(t('rateLimited'));
+  if (!(await rateLimits.take(`order:${await clientAddress()}`, ORDER_LIMIT))) return fail(t('rateLimited'));
 
   const region = regionIdSchema.safeParse(input.regionId);
   const method = paymentMethodIdSchema.safeParse(input.paymentMethod);
