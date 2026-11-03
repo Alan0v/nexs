@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { History, StitchDesign, type Edit, type Measurements, type TemplateId } from '@nexs/stitch';
+import { MAX_AI_MOTIFS, type AiMotif } from '@/lib/studio/ai-motifs';
 import { EMPTY_CONTACT, type Contact, type ContactField } from '@/lib/studio/contact';
 import { clearDraft, MAX_NOTES, readDraft, type StoredReference, type StudioDraft } from '@/lib/studio/draft';
 import { checkMeasurements, inputsFromPreset, type MeasurementInputs } from '@/lib/studio/measurements';
@@ -26,6 +27,8 @@ type StudioState = {
   /** Object URLs of photos added in this tab, by reference key. Not saved: they die with the tab. */
   previews: Record<string, string>;
   contact: Contact;
+  /** Motifs from the AI designer, newest first (at most MAX_AI_MOTIFS). */
+  aiMotifs: AiMotif[];
 
   hydrate: (options: { start: Start | null; step: StepId | null }) => void;
   setStep: (step: StepId) => void;
@@ -40,6 +43,9 @@ type StudioState = {
   addReference: (reference: StoredReference, previewUrl: string) => void;
   removeReference: (key: string) => void;
   setContact: (field: ContactField, value: string) => void;
+  addAiMotif: (motif: AiMotif) => void;
+  removeAiMotif: (id: string) => void;
+  markAiStamped: (id: string) => void;
   markSent: () => void;
   reset: () => void;
 };
@@ -58,6 +64,7 @@ const blank = {
   notes: '',
   references: [] as StoredReference[],
   contact: EMPTY_CONTACT,
+  aiMotifs: [] as AiMotif[],
 };
 
 /** A piece with nothing to measure goes straight to a design; others wait for measurements. */
@@ -86,6 +93,7 @@ function fromDraft(draft: StudioDraft) {
     notes: draft.notes,
     references: draft.references,
     contact: draft.contact,
+    aiMotifs: draft.aiMotifs,
   };
 }
 
@@ -157,6 +165,10 @@ export const useStudioStore = create<StudioState>()((set, get) => ({
       return { references: s.references.filter((r) => r.key !== key), previews };
     }),
   setContact: (field, value) => set((s) => ({ contact: { ...s.contact, [field]: value } })),
+
+  addAiMotif: (motif) => set((s) => ({ aiMotifs: [motif, ...s.aiMotifs].slice(0, MAX_AI_MOTIFS) })),
+  removeAiMotif: (id) => set((s) => ({ aiMotifs: s.aiMotifs.filter((m) => m.id !== id) })),
+  markAiStamped: (id) => set((s) => ({ aiMotifs: s.aiMotifs.map((m) => (m.id === id ? { ...m, stamped: true } : m)) })),
 
   markSent: () => {
     clearDraft();

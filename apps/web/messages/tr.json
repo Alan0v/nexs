@@ -576,5 +576,41 @@
       "three": "Fiyatı kabul ettiğinizde örmeye başlarız. O zamana kadar fikrinizi değiştirebilirsiniz."
     },
     "another": "Başka bir parça tasarlayın"
+  },
+  "aiPattern": {
+    "title": "Yapay zekâ deseni",
+    "intro": "Bir desen anlatın, parçanıza damgalayabileceğiniz ilmekler olarak çizelim.",
+    "promptLabel": "Deseninizi anlatın",
+    "promptHint": "Neye benzediğini, renklerini ve nerede tekrarlandığını yazın.",
+    "promptPlaceholder": "Gül renginde küçük kalplerden bir şerit",
+    "counter": "{count} / {max}",
+    "examplesLabel": "Bir örnek deneyin",
+    "examples": {
+      "hearts": "Sıra halinde küçük kalpler",
+      "zigzag": "Altın ve kömür renginde zikzak kenar",
+      "bobbles": "Serpiştirilmiş boncuk ilmek noktaları"
+    },
+    "yarnsLabel": "İpler (isteğe bağlı)",
+    "yarnsHint": "Hiçbirini seçmezseniz tasarımcı tüm iplerimiz arasından seçer.",
+    "generate": "Deseni tasarla",
+    "generating": "Deseniniz tasarlanıyor…",
+    "size": "{cols} × {rows} ilmek",
+    "suggestedRepeat": "Önerilen tekrar: {mode}",
+    "previewLabel": "{name} önizlemesi, {cols} × {rows} ilmek",
+    "useAsStamp": "Damga olarak kullan",
+    "tryAgain": "Tekrar dene",
+    "discard": "Vazgeç",
+    "stampReady": "{name} hazır. Yerleştirmek için parçaya tıklayın.",
+    "discarded": "Desen silindi.",
+    "recent": "Son tasarımlar",
+    "disclosure": "Anlatımınızdan yapay zekâ ile tasarlandı. Mağaza her tasarımı örmeden önce kontrol eder.",
+    "errors": {
+      "promptInvalid": "Deseninizi 3 ile {max} karakter arasında anlatın.",
+      "disabled": "Desen tasarımcısı şu anda kullanılamıyor.",
+      "declined": "Bunu tasarlayamıyoruz. Farklı bir şekilde anlatmayı deneyin. Logo veya marka tasarımı yapmıyoruz.",
+      "failed": "Bu deseni tasarlayamadık. Lütfen tekrar deneyin.",
+      "rateLimited": "Bu bağlantıdan çok fazla desen isteği geldi. Lütfen birkaç dakika bekleyip tekrar deneyin.",
+      "dailyCap": "Desen tasarımcısı bugünkü sınırına ulaştı. Lütfen yarın tekrar deneyin."
+    }
   }
 }

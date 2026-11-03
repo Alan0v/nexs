@@ -17,6 +17,9 @@ export default defineConfig({
     // Production build + start, so e2e tests exercise what ships.
     command: `pnpm build && pnpm exec next start --port ${PORT}`,
     url: `http://localhost:${PORT}/en`,
+    // The AI designer runs on a canned generator, so e2e never calls the real API. An already
+    // running server (reuseExistingServer) must have been started with the same setting.
+    env: { NEXS_AI_PATTERNS: 'fake' },
     reuseExistingServer: !process.env.CI,
     timeout: 300_000,
   },

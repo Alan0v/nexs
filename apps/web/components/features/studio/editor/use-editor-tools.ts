@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import type { PanelId, Patch, StitchDesign, StitchType } from '@nexs/stitch';
 import type { Tool } from '@/lib/studio/canvas-controller';
-import type { MotifId, TileMode } from '@/lib/studio/motifs';
+import type { StampChoice } from '@/lib/studio/ai-motifs';
+import type { TileMode } from '@/lib/studio/motifs';
 
 export type Highlight = { key: string; panelId: PanelId; rows: number[] };
 
@@ -19,7 +20,7 @@ export function useEditorTools(design: StitchDesign, firstYarn: string) {
   const [paintStitch, setPaintStitch] = useState(true);
   const [paintYarn, setPaintYarn] = useState(true);
   const [mode, setMode] = useState<'colour' | 'chart'>('colour');
-  const [motifId, setMotifId] = useState<MotifId>('stripes');
+  const [motifId, setMotifId] = useState<StampChoice>('stripes');
   const [tile, setTile] = useState<TileMode>('none');
   const [panelChoice, setPanelId] = useState<PanelId>(design.panels[0]!.id);
   const [highlight, setHighlight] = useState<Highlight | null>(null);

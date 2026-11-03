@@ -573,5 +573,41 @@
       "three": "When you accept the price, we start crocheting. Until then you can change your mind."
     },
     "another": "Design another piece"
+  },
+  "aiPattern": {
+    "title": "AI pattern",
+    "intro": "Describe a pattern and we will draw it as stitches you can stamp onto your piece.",
+    "promptLabel": "Describe your pattern",
+    "promptHint": "Say what it looks like, its colours and where it repeats.",
+    "promptPlaceholder": "A band of small hearts in rose",
+    "counter": "{count} / {max}",
+    "examplesLabel": "Try an example",
+    "examples": {
+      "hearts": "Small hearts in a row",
+      "zigzag": "Zig-zag border in gold and coal",
+      "bobbles": "Scattered bobble dots"
+    },
+    "yarnsLabel": "Yarns (optional)",
+    "yarnsHint": "Choose none and the designer picks from all our yarns.",
+    "generate": "Design pattern",
+    "generating": "Designing your pattern…",
+    "size": "{cols} × {rows} stitches",
+    "suggestedRepeat": "Suggested repeat: {mode}",
+    "previewLabel": "Preview of {name}, {cols} by {rows} stitches",
+    "useAsStamp": "Use as stamp",
+    "tryAgain": "Try again",
+    "discard": "Discard",
+    "stampReady": "{name} is ready. Click the garment to place it.",
+    "discarded": "Pattern discarded.",
+    "recent": "Recent designs",
+    "disclosure": "Designed with AI from your description. The shop checks every design before making it.",
+    "errors": {
+      "promptInvalid": "Describe your pattern in 3 to {max} characters.",
+      "disabled": "The pattern designer is not available right now.",
+      "declined": "We can't design that one. Try describing it differently. We don't make logos or brand designs.",
+      "failed": "We couldn't design that pattern. Please try again.",
+      "rateLimited": "Too many pattern requests from this connection. Please wait a few minutes and try again.",
+      "dailyCap": "The pattern designer has reached its limit for today. Please try again tomorrow."
+    }
   }
 }

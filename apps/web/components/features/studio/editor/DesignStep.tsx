@@ -9,9 +9,10 @@ import { useShop } from '@/components/features/shop/ShopProvider';
 import { StepNav } from '@/components/features/studio/flow/StepNav';
 import { formatCount } from '@/lib/format';
 import { useStudioStore } from '@/lib/stores/studio-store';
-import { buildMotif } from '@/lib/studio/motifs';
+import { aiIdOf } from '@/lib/studio/ai-motifs';
 import { needsMeasurements } from '@/lib/studio/steps';
 import type { Cell } from '@/lib/studio/view';
+import { AiPatternPanel } from './ai/AiPatternPanel';
 import { AnalysisPanel } from './AnalysisPanel';
 import { EditorCanvas, type CanvasHandle } from './EditorCanvas';
 import { PanelTabs } from './PanelTabs';
@@ -20,6 +21,7 @@ import { ReplaceColour } from './ReplaceColour';
 import { StampOptions } from './StampOptions';
 import { Toolbar } from './Toolbar';
 import { useEditorTools } from './use-editor-tools';
+import { useStampMotif } from './use-stamp-motif';
 
 const FALLBACK_HEX = '#9ca3af';
 const NO_ROWS: readonly number[] = [];
@@ -46,13 +48,13 @@ function useUndoShortcuts(undo: () => void, redo: () => void) {
   }, [undo, redo]);
 }
 
-export function DesignStep() {
+export function DesignStep({ aiPatterns }: { aiPatterns: boolean }) {
   const design = useStudioStore((s) => s.design);
-  return design ? <DesignEditor design={design} /> : null;
+  return design ? <DesignEditor design={design} aiPatterns={aiPatterns} /> : null;
 }
 
 /** The design step: panel tabs and canvas on one side, tools, yarn and analysis on the other. */
-function DesignEditor({ design }: { design: StitchDesign }) {
+function DesignEditor({ design, aiPatterns }: { design: StitchDesign; aiPatterns: boolean }) {
   const t = useTranslations('editor');
   const stitches = useTranslations('stitches');
   const panelNames = useTranslations('panels');
@@ -66,6 +68,7 @@ function DesignEditor({ design }: { design: StitchDesign }) {
   const undo = useStudioStore((s) => s.undo);
   const redo = useStudioStore((s) => s.redo);
   const setStep = useStudioStore((s) => s.setStep);
+  const aiMotifs = useStudioStore((s) => s.aiMotifs);
 
   const hexOf = useCallback((id: string) => yarnById.get(id)?.hex ?? FALLBACK_HEX, [yarnById]);
   const base = design.palette[0]!;
@@ -76,7 +79,9 @@ function DesignEditor({ design }: { design: StitchDesign }) {
 
   const { panelId, setStitch, setYarn, setPaintStitch, setPaintYarn, setPanelId, setHighlight } = tools;
   const panel = design.panel(panelId);
-  const motif = useMemo(() => buildMotif(tools.motifId, tools.patch), [tools.motifId, tools.patch]);
+  const yarnIds = useMemo(() => yarns.map((y) => y.id), [yarns]);
+  const stampedMotifs = useMemo(() => aiMotifs.filter((m) => m.stamped), [aiMotifs]);
+  const { choice: stampChoice, motif } = useStampMotif(tools.motifId, tools.patch, aiMotifs, yarnIds);
   const highlightRows = tools.highlight?.panelId === panelId ? tools.highlight.rows : NO_ROWS;
   const count = (n: number) => formatCount(n, locale);
 
@@ -156,7 +161,29 @@ function DesignEditor({ design }: { design: StitchDesign }) {
             onPaintStitch={setPaintStitch}
             onPaintYarn={setPaintYarn}
           />
-          {tools.tool === 'stamp' && <StampOptions motif={tools.motifId} tile={tools.tile} onMotif={tools.setMotifId} onTile={tools.setTile} />}
+          {tools.tool === 'stamp' && (
+            <StampOptions
+              motif={stampChoice}
+              tile={tools.tile}
+              generated={stampedMotifs}
+              onMotif={(choice) => {
+                tools.setMotifId(choice);
+                // A generated motif comes with the repeat it was designed for.
+                const entry = aiMotifs.find((m) => m.id === aiIdOf(choice));
+                if (entry) tools.setTile(entry.motif.tile);
+              }}
+              onTile={tools.setTile}
+            />
+          )}
+          {aiPatterns && (
+            <AiPatternPanel
+              onStamp={(choice, tile) => {
+                tools.setMotifId(choice);
+                tools.setTile(tile);
+                tools.setTool('stamp');
+              }}
+            />
+          )}
           <ReplaceColour design={design} panelId={panelId} onCommit={commit} />
           <AnalysisPanel
             design={design}

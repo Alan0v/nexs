@@ -22,10 +22,12 @@ type Props = {
   from?: string;
   /** Step to open on (`?step=`); steps that are not reachable yet fall back to the furthest one. */
   step?: string;
+  /** The AI pattern designer is on for this server (decided there, not in the browser). */
+  aiPatterns: boolean;
 };
 
 /** The studio: reads the saved draft (or the link's starting piece), then shows the current step. */
-export function StudioFlow({ from, step: requestedStep }: Props) {
+export function StudioFlow({ from, step: requestedStep, aiPatterns }: Props) {
   const t = useTranslations('studioFlow');
   const shop = useShop();
   const { text } = useShopText();
@@ -95,7 +97,7 @@ export function StudioFlow({ from, step: requestedStep }: Props) {
           <StepHeader />
           {step === 'start' && <StartStep />}
           {step === 'measurements' && <MeasurementsStep />}
-          {step === 'design' && <DesignStep />}
+          {step === 'design' && <DesignStep aiPatterns={aiPatterns} />}
           {step === 'photos' && <PhotosStep />}
           {step === 'send' && <SendStep />}
         </>

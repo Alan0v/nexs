@@ -576,5 +576,41 @@
       "three": "Dema hûn nirxê qebûl bikin em dest bi çinînê dikin. Heta wê demê hûn dikarin ramana xwe biguherînin."
     },
     "another": "Perçeyeke din sêwirînin"
+  },
+  "aiPattern": {
+    "title": "Nexşa bi zîrekiya çêkirî",
+    "intro": "Nexşekê rave bikin û em wê wekî gir bikişînin, da ku hûn wê wekî mohrê li ser perçeya xwe deynin.",
+    "promptLabel": "Nexşa xwe rave bikin",
+    "promptHint": "Binivîsin ka çawa xuya dike, rengên wê çi ne û li ku dubare dibe.",
+    "promptPlaceholder": "Rêzeyek dilên piçûk bi rengê gulî",
+    "counter": "{count} / {max}",
+    "examplesLabel": "Mînakekê biceribînin",
+    "examples": {
+      "hearts": "Dilên piçûk di rêzekê de",
+      "zigzag": "Qeraxa zîgzag bi zêrîn û komirî",
+      "bobbles": "Xalên belav ên gira topik"
+    },
+    "yarnsLabel": "Rîs (bi dilê xwe)",
+    "yarnsHint": "Heke tiştek hilnebijêrin, sêwiranêr ji hemû rîsên me hildibijêre.",
+    "generate": "Nexşê sêwirîne",
+    "generating": "Nexşa we tê sêwirandin…",
+    "size": "{cols} × {rows} gir",
+    "suggestedRepeat": "Dubarekirina pêşniyarkirî: {mode}",
+    "previewLabel": "Pêşdîtina {name}, {cols} × {rows} gir",
+    "useAsStamp": "Wekî mohrê bi kar bîne",
+    "tryAgain": "Dîsa biceribîne",
+    "discard": "Bavêje",
+    "stampReady": "{name} amade ye. Li ser kincê bitikînin da ku bê danîn.",
+    "discarded": "Nexş hat avêtin.",
+    "recent": "Sêwiranên dawî",
+    "disclosure": "Ji ravekirina we bi zîrekiya çêkirî hatiye sêwirandin. Dikan her sêwiranê berî çêkirinê kontrol dike.",
+    "errors": {
+      "promptInvalid": "Nexşa xwe di navbera 3 û {max} tîpan de rave bikin.",
+      "disabled": "Sêwiranêrê nexşan niha ne berdest e.",
+      "declined": "Em nikarin vê sêwiran bikin. Bi awayekî din rave bikin. Em logo û sêwiranên marqeyê çênakin.",
+      "failed": "Me nikaribû vê nexşê sêwirîne. Ji kerema xwe dîsa biceribînin.",
+      "rateLimited": "Ji vê girêdanê gelek daxwazên nexşê hatin. Ji kerema xwe çend hûrdeman bisekinin û dîsa biceribînin.",
+      "dailyCap": "Sêwiranêrê nexşan îro gihîşt sînorê xwe. Ji kerema xwe sibê dîsa biceribînin."
+    }
   }
 }

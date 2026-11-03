@@ -4,6 +4,12 @@ import type { CatalogRepository, PatternGenerator } from '../ports';
 
 export const PATTERN_PROMPT_MAX = 300;
 
+/** The prompt with whitespace collapsed, or null when it is too short or too long to send. */
+export function normalizePatternPrompt(prompt: string): string | null {
+  const p = prompt.trim().replace(/\s+/g, ' ');
+  return p.length >= 3 && p.length <= PATTERN_PROMPT_MAX ? p : null;
+}
+
 export type PatternDesign = { kind: 'motif'; motif: TextMotif } | { kind: 'declined' } | { kind: 'failed' } | { kind: 'disabled' };
 
 /**
@@ -23,10 +29,8 @@ export class PatternDesignService {
     const { generator, catalog } = this.deps;
     if (!this.isEnabled || !generator) return { kind: 'disabled' };
 
-    const prompt = input.prompt.trim().replace(/\s+/g, ' ');
-    if (prompt.length < 3 || prompt.length > PATTERN_PROMPT_MAX) {
-      throw new DomainError('prompt_invalid', `Describe the pattern in 3 to ${PATTERN_PROMPT_MAX} characters`);
-    }
+    const prompt = normalizePatternPrompt(input.prompt);
+    if (!prompt) throw new DomainError('prompt_invalid', `Describe the pattern in 3 to ${PATTERN_PROMPT_MAX} characters`);
 
     const yarns = (await catalog.listYarns()).map((y) => ({ id: y.id, name: localize(y.name, 'en'), hex: y.hex }));
     const known = new Set(yarns.map((y) => y.id));

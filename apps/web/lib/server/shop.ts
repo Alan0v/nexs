@@ -16,10 +16,12 @@ import {
   WhatsAppProvider,
 } from '@nexs/core/adapters';
 import { seedCategories, seedProducts, seedYarns } from '@nexs/core/seed';
+import { FakePatternGenerator } from './fake-pattern-generator';
 
 // Composition root: the only place that chooses adapters. Swap the in-memory repositories for
 // Firestore ones here once the admin is connected; nothing else in the app changes.
 function compose() {
+  const generator = patternGenerator();
   const catalogRepo = new InMemoryCatalogRepository({ categories: seedCategories, yarns: seedYarns, products: seedProducts });
   const orderRepo = new InMemoryOrderRepository();
 
@@ -46,17 +48,20 @@ function compose() {
       clock: new SystemClock(),
       ids: new RandomIds(),
     }),
-    // Off unless the config flag is on, or this server opts in for testing. The Claude client is
-    // only created on the first request, so a server without credentials still starts.
-    patterns: new PatternDesignService({
-      generator: aiPatternsOn ? new ClaudePatternGenerator() : null,
-      catalog: catalogRepo,
-      enabled: aiPatternsOn,
-    }),
+    patterns: new PatternDesignService({ generator, catalog: catalogRepo, enabled: generator !== null }),
   };
 }
 
-const aiPatternsOn = featureFlags.aiPatternDesigner || process.env.NEXS_AI_PATTERNS === 'on';
+/**
+ * Off unless the config flag is on, or this server opts in with NEXS_AI_PATTERNS=on. `fake` is for
+ * tests only: it turns the designer on with a canned generator that never calls the API. The
+ * Claude client is only created on the first request, so a server without credentials still starts.
+ */
+function patternGenerator() {
+  const mode = process.env.NEXS_AI_PATTERNS;
+  if (mode === 'fake') return new FakePatternGenerator();
+  return featureFlags.aiPatternDesigner || mode === 'on' ? new ClaudePatternGenerator() : null;
+}
 
 // Pages and route handlers are bundled separately, so each would build its own empty in-memory
 // store: a request saved by a page would be missing from the photo route. One instance per

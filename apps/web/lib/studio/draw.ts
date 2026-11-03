@@ -39,7 +39,7 @@ export function tintOf(hex: string, amount = 0.74): string {
 }
 
 const symbolPaths = new Map<StitchType, Path2D>();
-function symbolPath(type: StitchType): Path2D {
+export function symbolPath(type: StitchType): Path2D {
   let path = symbolPaths.get(type);
   if (!path) {
     path = new Path2D(STITCHES[type].symbol.d);

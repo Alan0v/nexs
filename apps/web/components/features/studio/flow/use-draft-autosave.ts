@@ -18,6 +18,7 @@ function save() {
     notes: s.notes,
     references: s.references,
     contact: s.contact,
+    aiMotifs: s.aiMotifs,
   });
 }
 

@@ -1,5 +1,6 @@
 import { StitchDesign, type TemplateId } from '@nexs/stitch';
 import { MAX_REFERENCES } from '@nexs/core';
+import { parseAiMotifs, type AiMotif } from './ai-motifs';
 import { EMPTY_CONTACT, type Contact } from './contact';
 import { MEASUREMENT_KEYS, type MeasurementInputs } from './measurements';
 import { isStepId, type StepId } from './steps';
@@ -22,6 +23,8 @@ export type StudioDraft = {
   notes: string;
   references: StoredReference[];
   contact: Contact;
+  /** The last few motifs the AI designer made, so a reload does not lose them. */
+  aiMotifs: AiMotif[];
 };
 
 const REFERENCE_KEY = /^references\/[\w-]+\.(jpg|png|webp)$/;
@@ -80,6 +83,7 @@ export function parseDraft(raw: unknown): StudioDraft | null {
     notes: string(raw.notes, MAX_NOTES),
     references: parseReferences(raw.references),
     contact: { ...EMPTY_CONTACT, name: string(contact.name, 80), phone: string(contact.phone, 30), email: string(contact.email, 120) },
+    aiMotifs: parseAiMotifs(raw.aiMotifs),
   };
 }
 
