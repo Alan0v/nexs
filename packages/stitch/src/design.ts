@@ -49,7 +49,7 @@ export type Cell = { stitch: StitchType; yarn: string };
 
 export class StitchError extends Error {
   constructor(
-    readonly code: 'missing_measurement' | 'bad_cells' | 'unknown_panel' | 'palette_full',
+    readonly code: 'missing_measurement' | 'bad_cells' | 'unknown_panel' | 'palette_full' | 'bad_motif',
     message: string,
   ) {
     super(message);

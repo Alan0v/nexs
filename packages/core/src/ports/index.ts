@@ -1,6 +1,7 @@
 // Ports: what the application needs from the outside world. Adapters implement them
 // (in-memory now, Firestore and real payment providers later); services depend only on these.
 import type { PaymentMethodId, RegionId } from '@nexs/config';
+import type { TextMotif } from '@nexs/stitch';
 import type { Cart, Category, CustomRequest, Money, Order, Product, Yarn } from '../domain';
 
 export interface CatalogRepository {
@@ -51,6 +52,21 @@ export interface FileStorage {
 export interface Notifier {
   orderPlaced(order: Order): Promise<void>;
   customRequestSubmitted(request: CustomRequest): Promise<void>;
+}
+
+/** What the AI pattern designer is asked for. `yarns` are the only colours it may use. */
+export type PatternRequest = {
+  prompt: string;
+  yarns: readonly { id: string; name: string; hex: string }[];
+  /** Yarns the shopper picked for this motif; empty means any of `yarns`. */
+  preferredYarnIds: readonly string[];
+};
+
+/** `declined`: the model refused (after any fallback). `failed`: no usable motif (timeout, bad output, no credentials). */
+export type PatternOutcome = { kind: 'motif'; motif: TextMotif } | { kind: 'declined' } | { kind: 'failed' };
+
+export interface PatternGenerator {
+  generate(request: PatternRequest): Promise<PatternOutcome>;
 }
 
 export interface Clock {

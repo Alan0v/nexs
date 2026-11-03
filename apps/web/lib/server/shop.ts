@@ -1,9 +1,10 @@
 import 'server-only';
 import { cookies } from 'next/headers';
-import { brand, getRegion, regionIdSchema, type RegionId } from '@nexs/config';
-import { CatalogService, CheckoutService, CustomRequestService, OrderTrackingService, PaymentRegistry } from '@nexs/core';
+import { brand, featureFlags, getRegion, regionIdSchema, type RegionId } from '@nexs/config';
+import { CatalogService, CheckoutService, CustomRequestService, OrderTrackingService, PatternDesignService, PaymentRegistry } from '@nexs/core';
 import {
   CashOnDeliveryProvider,
+  ClaudePatternGenerator,
   FlatRateShipping,
   InMemoryCatalogRepository,
   InMemoryCustomRequestRepository,
@@ -45,8 +46,17 @@ function compose() {
       clock: new SystemClock(),
       ids: new RandomIds(),
     }),
+    // Off unless the config flag is on, or this server opts in for testing. The Claude client is
+    // only created on the first request, so a server without credentials still starts.
+    patterns: new PatternDesignService({
+      generator: aiPatternsOn ? new ClaudePatternGenerator() : null,
+      catalog: catalogRepo,
+      enabled: aiPatternsOn,
+    }),
   };
 }
+
+const aiPatternsOn = featureFlags.aiPatternDesigner || process.env.NEXS_AI_PATTERNS === 'on';
 
 // Pages and route handlers are bundled separately, so each would build its own empty in-memory
 // store: a request saved by a page would be missing from the photo route. One instance per
@@ -54,7 +64,7 @@ function compose() {
 const shared = globalThis as typeof globalThis & { __nexsServices?: ReturnType<typeof compose> };
 const services = (shared.__nexsServices ??= compose());
 
-export const { catalog, payments, checkout, tracking, customRequests } = services;
+export const { catalog, payments, checkout, tracking, customRequests, patterns } = services;
 
 export const REGION_COOKIE = 'nexs-region';
 const DEFAULT_REGION: RegionId = 'iraq-krg';

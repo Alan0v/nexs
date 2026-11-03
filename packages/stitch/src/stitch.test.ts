@@ -8,6 +8,7 @@ import {
   analyze,
   brush,
   fill,
+  motifFromText,
   paint,
   panelToSvg,
   replace,
@@ -141,6 +142,33 @@ describe('analyze', () => {
     const codes = analyze(d).warnings.map((w) => `${w.code}:${w.rows.join('|') || w.count}`);
     expect(codes).toEqual(expect.arrayContaining(['many_colours_row:13', 'busy_row:13', 'edge_texture:21', 'uneven_row:51']));
     expect(codes.some((c) => c.startsWith('lone_stitch'))).toBe(true);
+  });
+});
+
+describe('motifFromText', () => {
+  const heart = {
+    name: 'Heart',
+    rows: ['.A.A.', 'AAAAA', '.AAA.', '..A..'],
+    legend: [{ symbol: 'A', yarn: 'rose', stitch: 'sc' }],
+    tile: 'row',
+  };
+
+  it('turns text rows into a bottom-up motif that stamps', () => {
+    const { motif, tile } = motifFromText(heart, ['rose', 'snow']);
+    expect([motif.cols, motif.rows, tile]).toEqual([5, 4, 'row']);
+    // The heart's point (last text row) is the motif's bottom row.
+    expect(motif.cells.slice(0, 5).map((c) => (c ? 'A' : '.')).join('')).toBe('..A..');
+    const { design } = stamp(sweater(), 'front', motif, [0, 40], tile);
+    expect(design.cell('front', 2, 40)?.yarn).toBe('rose');
+    expect(design.cell('front', 7, 40)?.yarn).toBe('rose');
+  });
+
+  it('rejects ragged rows, unknown symbols and yarns that are not offered', () => {
+    expect(() => motifFromText({ ...heart, rows: ['AA', 'A'] }, ['rose'])).toThrow(StitchError);
+    expect(() => motifFromText({ ...heart, rows: ['AB'] }, ['rose'])).toThrow(/not in the legend/);
+    expect(() => motifFromText(heart, ['snow'])).toThrow(/not available/);
+    expect(() => motifFromText({ ...heart, rows: ['...'] }, ['rose'])).toThrow(/empty/);
+    expect(() => motifFromText({ ...heart, rows: Array(25).fill('A') }, ['rose'])).toThrow(StitchError);
   });
 });
 

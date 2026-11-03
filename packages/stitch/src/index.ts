@@ -6,3 +6,4 @@ export * from './design';
 export * from './edits';
 export * from './analysis';
 export * from './render-svg';
+export * from './text-motif';
