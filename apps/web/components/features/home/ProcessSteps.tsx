@@ -1,11 +1,13 @@
 import { getTranslations } from 'next-intl/server';
+import { PaperCard, type PaperTone } from '@/components/brand/PaperCard';
+import { Spot, type SpotName } from '@/components/brand/Spot';
 import { ProcessMotion } from './ProcessMotion';
 
 const STEPS = [
-  { title: 'step1', meta: 'meta1' },
-  { title: 'step2', meta: 'meta2' },
-  { title: 'step3', meta: 'meta3' },
-] as const;
+  { title: 'step1', meta: 'meta1', spot: 'process-measure', tone: 'midnight' },
+  { title: 'step2', meta: 'meta2', spot: 'process-yarn', tone: 'coal' },
+  { title: 'step3', meta: 'meta3', spot: 'process-hook', tone: 'snow' },
+] as const satisfies readonly { title: string; meta: string; spot: SpotName; tone: PaperTone }[];
 
 /** Three steps of a custom order, joined by a thread that is drawn as the section scrolls. */
 export async function ProcessSteps() {
@@ -21,8 +23,11 @@ export async function ProcessSteps() {
             <div
               key={step.title}
               data-step
-              className="relative grid min-h-[200px] content-between gap-3.5 rounded-[20px] border border-line bg-bg p-6"
+              className="relative grid content-between gap-3.5 rounded-[20px] border border-line bg-bg p-6"
             >
+              <PaperCard tone={step.tone} className="aspect-[4/3] w-full">
+                <Spot name={step.spot} className="w-[55%]" />
+              </PaperCard>
               <span className="font-latin text-[4.2rem] leading-[.8] font-bold tracking-[-0.05em] text-accent">{i + 1}</span>
               <div>
                 <h3 className="text-[1.35rem]">{t(step.title)}</h3>

@@ -34,7 +34,7 @@ export function LineSummary({ productId, colorwayId, name, size, quantity, total
         className="grid aspect-[4/5] place-items-center rounded-xl bg-sunk"
         style={{ backgroundColor: yarn ? tint(yarn.hex, 20) : undefined }}
       >
-        {product && <ProductArt product={product} colorwayId={colorwayId} className="w-4/5" />}
+        {product && <ProductArt product={product} colorwayId={colorwayId} className="w-[88%]" />}
       </span>
       <div className="min-w-0">
         <div className="font-latin font-semibold tracking-[-0.02em]">{name}</div>

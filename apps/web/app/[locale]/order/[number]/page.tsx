@@ -6,6 +6,7 @@ import { localize, Money, type MoneyData } from '@nexs/core';
 import { OrderPayment } from '@/components/features/order/OrderPayment';
 import { OrderTimeline } from '@/components/features/order/OrderTimeline';
 import { LineSummary } from '@/components/features/shop/LineSummary';
+import { Spot } from '@/components/brand/Spot';
 import { ButtonLink } from '@/components/ui/Button';
 import { routing } from '@/i18n/routing';
 import { formatDate } from '@/lib/format';
@@ -53,17 +54,20 @@ export default async function OrderPage({ params, searchParams }: Props) {
 
   return (
     <div className="wrap pt-[clamp(24px,4vw,48px)] pb-[clamp(48px,7vw,96px)]">
-      <header className="mb-[clamp(24px,4vw,40px)] grid gap-2">
-        <p className="label-mono text-muted">{t('thanks')}</p>
-        <h1 className="text-[clamp(2rem,4vw,3.2rem)] leading-none">{t('title')}</h1>
-        <p className="mt-1">
-          {t('number')}{' '}
-          <span className="font-mono text-[1.15rem] font-semibold" data-testid="order-number" dir="ltr">
-            {order.number}
-          </span>
-        </p>
-        <p className="text-muted">{t('placedOn', { date: formatDate(data.history[0]!.at, locale) })}</p>
-        <p className="max-w-[60ch] text-muted">{t('keepLink')}</p>
+      <header className="mb-[clamp(24px,4vw,40px)] flex items-start justify-between gap-6 max-[480px]:flex-col-reverse">
+        <div className="grid gap-2">
+          <p className="label-mono text-muted">{t('thanks')}</p>
+          <h1 className="text-[clamp(2rem,4vw,3.2rem)] leading-none">{t('title')}</h1>
+          <p className="mt-1">
+            {t('number')}{' '}
+            <span className="font-mono text-[1.15rem] font-semibold" data-testid="order-number" dir="ltr">
+              {order.number}
+            </span>
+          </p>
+          <p className="text-muted">{t('placedOn', { date: formatDate(data.history[0]!.at, locale) })}</p>
+          <p className="max-w-[60ch] text-muted">{t('keepLink')}</p>
+        </div>
+        <Spot name="state-order-placed" className="w-28 flex-none max-[480px]:w-20" />
       </header>
 
       <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-start gap-[clamp(24px,4vw,48px)] max-[900px]:grid-cols-1">

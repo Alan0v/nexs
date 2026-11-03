@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { TEMPLATE_IDS, type TemplateId } from '@nexs/stitch';
 import { GarmentArt } from '@/components/brand/GarmentArt';
+import { LoopVideo } from '@/components/brand/LoopVideo';
 import { ProductArt } from '@/components/features/shop/ProductArt';
 import { useShop } from '@/components/features/shop/ShopProvider';
 import { cn } from '@/lib/cn';
@@ -42,6 +43,14 @@ export function StartStep() {
 
   return (
     <div className="grid gap-[clamp(32px,5vw,56px)]">
+      <div className="relative aspect-[4/1] overflow-hidden rounded-[20px] bg-[#141414] max-[640px]:aspect-video">
+        {/* The sides fade out so the clip's own lighter background melts into the band. */}
+        <LoopVideo
+          src="/video/studio-loop.webm"
+          poster="/video/studio-loop.webp"
+          className="absolute inset-y-0 left-1/2 aspect-video h-full max-w-none -translate-x-1/2 object-cover [mask-image:linear-gradient(90deg,transparent,#000_16%,#000_84%,transparent)]"
+        />
+      </div>
       <section aria-labelledby="blank-title" className="grid gap-4">
         <div>
           <h2 id="blank-title" className="text-2xl">
@@ -98,7 +107,7 @@ export function StartStep() {
                     onClick={() => choose({ templateId: templateForProduct(product), productId: product.id, baseYarn: baseYarnOf(product) })}
                   >
                     <span className={frame} style={{ backgroundColor: hex ? tint(hex, 18) : undefined }}>
-                      <ProductArt product={product} className="h-[88%] w-auto" />
+                      <ProductArt product={product} className="w-[66%]" />
                     </span>
                     <span className="px-1 pb-1 font-latin font-semibold">{text(product.data.name)}</span>
                   </button>

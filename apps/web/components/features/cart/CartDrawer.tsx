@@ -3,7 +3,7 @@
 import { useMemo } from 'react';
 import { useTranslations } from 'next-intl';
 import { Cart, DomainError, type CartLine } from '@nexs/core';
-import { Knot } from '@/components/brand/Knot';
+import { Spot } from '@/components/brand/Spot';
 import { CloseIcon } from '@/components/ui/icons';
 import { ButtonLink } from '@/components/ui/Button';
 import { Drawer } from '@/components/ui/Drawer';
@@ -51,7 +51,7 @@ function CartLineItem({ line }: { line: CartLine }) {
         className="grid aspect-[4/5] place-items-center rounded-xl"
         style={{ backgroundColor: yarn ? tint(yarn.hex, 20) : undefined }}
       >
-        <ProductArt product={product} colorwayId={line.colorwayId} className="w-4/5" />
+        <ProductArt product={product} colorwayId={line.colorwayId} className="w-[88%]" />
       </span>
       <div>
         <div className="font-latin font-semibold tracking-[-0.02em]">{text(product.data.name)}</div>
@@ -130,7 +130,7 @@ export function CartDrawer() {
 
         {cart.isEmpty ? (
           <div className="grid content-start justify-items-center gap-3.5 px-5 py-[60px] text-center text-muted">
-            <Knot className="size-16 text-line" />
+            <Spot name="state-empty-bag" className="w-40" />
             <p>{t('cart.empty')}</p>
             <ButtonLink variant="stitch" href="/shop" onClick={() => setOpen(false)}>
               {t('hero.ctaShop')}

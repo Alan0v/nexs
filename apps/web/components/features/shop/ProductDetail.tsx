@@ -28,7 +28,7 @@ export function ProductDetail({ productId }: { productId: string }) {
         style={{ backgroundColor: hex ? tint(hex, 18) : undefined }}
       >
         <ProductBadges badges={product.data.badges} className="absolute start-4 top-4 z-[2]" />
-        <ProductArt product={product} colorwayId={selection.colorwayId} className="size-[80%]" />
+        <ProductArt product={product} colorwayId={selection.colorwayId} className="w-[84%]" />
       </div>
       <div className="grid content-start gap-[22px]">
         <div>

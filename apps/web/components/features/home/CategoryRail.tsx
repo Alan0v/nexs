@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
+import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { GarmentArt } from '@/components/brand/GarmentArt';
 import { Knot } from '@/components/brand/Knot';
@@ -18,6 +19,7 @@ const tile =
   'group grid gap-3 border-0 bg-transparent p-0 text-start no-underline';
 const frame =
   'relative grid aspect-[3/4] place-items-center overflow-hidden rounded-[20px] after:absolute after:inset-2.5 after:rounded-[13px] after:border-[1.5px] after:border-dashed after:border-current/55 after:transition-[inset] after:duration-[400ms] after:ease-expo after:pointer-events-none group-hover:after:inset-1.5 group-hover:after:border-solid group-focus-visible:after:inset-1.5 group-focus-visible:after:border-solid';
+const move = 'transition-transform duration-[600ms] ease-expo group-hover:-translate-y-2.5 group-hover:-rotate-3 group-hover:scale-105';
 const label = 'flex items-center justify-between gap-2 font-semibold';
 const arrow = 'size-[18px] transition-transform duration-300 ease-expo group-hover:translate-x-1 rtl:group-hover:-translate-x-1';
 
@@ -54,13 +56,10 @@ export function CategoryRail() {
             return (
               <button key={category.id} type="button" data-reveal onClick={() => choose(category.id)} className={tile}>
                 <span className={frame} style={{ backgroundColor: look?.bg, color: look ? inkFor(look.bg) : undefined }}>
-                  {look?.shape && look.motif ? (
-                    <GarmentArt
-                      shape={look.shape}
-                      motif={look.motif}
-                      color={look.fg}
-                      className="w-[78%] transition-transform duration-[600ms] ease-expo group-hover:-translate-y-2.5 group-hover:-rotate-3 group-hover:scale-105"
-                    />
+                  {look?.image ? (
+                    <Image src={look.image} alt="" width={900} height={900} unoptimized draggable={false} className={`h-auto w-[92%] select-none ${move}`} />
+                  ) : look?.shape && look.motif ? (
+                    <GarmentArt shape={look.shape} motif={look.motif} color={look.fg} className={`w-[78%] ${move}`} />
                   ) : null}
                 </span>
                 <span className={label}>

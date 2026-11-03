@@ -21,7 +21,7 @@ export function HeroHotspot() {
       aria-label={`${t('view')}: ${name}`}
       onClick={() => openQuickView(featured.id)}
       // The diorama is a picture and does not mirror, so the hotspot keeps a physical position.
-      style={{ left: '57%', top: '49%' }}
+      style={{ left: '32%', top: '50%' }}
       className="group absolute flex items-center gap-2.5 border-0 bg-transparent p-0 text-start"
     >
       <span className="relative size-[22px] flex-none rounded-full bg-accent shadow-[0_0_0_4px_var(--color-snow)] after:absolute after:-inset-1.5 after:animate-hotspot after:rounded-full after:border-2 after:border-accent motion-reduce:after:animate-none" />

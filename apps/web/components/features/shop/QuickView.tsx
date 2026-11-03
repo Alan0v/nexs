@@ -32,7 +32,7 @@ function QuickViewBody({ product, onClose }: { product: Product; onClose: () => 
         style={{ backgroundColor: hex ? tint(hex, 18) : undefined }}
       >
         <ProductBadges badges={product.data.badges} className="absolute start-3 top-3 z-[2]" />
-        <ProductArt product={product} colorwayId={selection.colorwayId} className="size-[72%]" />
+        <ProductArt product={product} colorwayId={selection.colorwayId} className="w-[78%] max-w-[380px]" />
       </div>
       <div className="grid content-start gap-[18px] p-[34px] max-[640px]:p-[22px]">
         <div>

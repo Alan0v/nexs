@@ -47,8 +47,8 @@ export function ProductCard({ product, hidden }: { product: Product; hidden: boo
       className="group/card grid min-w-0 content-start gap-3"
     >
       <div
-        className="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-sunk transition-colors duration-500 ease-expo group-hover/card:bg-[var(--tint)]"
-        style={{ '--tint': tint(hexOf(second.yarnId) ?? 'transparent', 22) } as CSSProperties}
+        className="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-[var(--paper)] transition-colors duration-500 ease-expo group-hover/card:bg-[var(--tint)] after:pointer-events-none after:absolute after:inset-2 after:rounded-[12px] after:border-[1.5px] after:border-dashed after:border-coal/20"
+        style={{ '--paper': tint(hexOf(first.yarnId) ?? 'transparent', 16), '--tint': tint(hexOf(second.yarnId) ?? 'transparent', 22) } as CSSProperties}
       >
         <button type="button" aria-label={`${t('view')}: ${label}`} onClick={() => openQuickView(product.id)} className="absolute inset-0 z-[1] cursor-pointer border-0 bg-transparent" />
         <ProductBadges badges={product.data.badges} className="absolute start-3 top-3 z-[2] pointer-events-none" />
@@ -65,10 +65,10 @@ export function ProductCard({ product, hidden }: { product: Product; hidden: boo
         </IconButton>
         <div className="pointer-events-none absolute inset-0">
           <span className={`${view} group-hover/card:scale-[1.04] group-hover/card:-rotate-3 group-hover/card:opacity-0`}>
-            <ProductArt product={product} colorwayId={first.id} className="size-[76%]" />
+            <ProductArt product={product} colorwayId={first.id} className="w-[80%]" />
           </span>
           <span className={`${view} scale-[.94] rotate-3 opacity-0 group-hover/card:scale-100 group-hover/card:rotate-0 group-hover/card:opacity-100`}>
-            <ProductArt product={product} colorwayId={second.id} className="size-[76%]" />
+            <ProductArt product={product} colorwayId={second.id} className="w-[80%]" />
           </span>
         </div>
         <div className="absolute inset-x-2.5 bottom-2.5 z-[2] grid translate-y-[calc(100%+14px)] gap-2 rounded-[14px] bg-bg p-2.5 shadow-[0_16px_30px_-18px_rgb(0_0_0/.45)] transition-transform duration-[450ms] ease-expo group-focus-within/card:translate-y-0 group-hover/card:translate-y-0 max-[640px]:hidden">

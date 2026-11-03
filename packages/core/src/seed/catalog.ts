@@ -51,7 +51,7 @@ export const seedProducts: Product[] = seeds.map((s) =>
     description: { en: s.description },
     material: { en: s.material },
     prices: s.prices,
-    colorways: s.yarns.map((yarnId) => ({ id: yarnId, yarnId })),
+    colorways: s.yarns.map((yarnId) => ({ id: yarnId, yarnId, image: `/art/products/${s.id}--${yarnId}.webp` })),
     sizes: oneSize(s) ? ['OS'] : ['XS', 'S', 'M', 'L', 'XL'],
     customSizing: !oneSize(s),
     badges: s.badges,
