@@ -1,25 +1,23 @@
-import Image from 'next/image';
 import { cn } from '@/lib/cn';
+import { SPOTS, type SpotName } from './spot-art';
 
-/** Paper cut-out illustrations in `public/art/spots`. Decorative: the words beside them carry the meaning. */
-export type SpotName =
-  | 'page-about'
-  | 'page-care'
-  | 'page-contact'
-  | 'page-faq'
-  | 'page-legal'
-  | 'page-size'
-  | 'process-hook'
-  | 'process-measure'
-  | 'process-yarn'
-  | 'state-404'
-  | 'state-empty-bag'
-  | 'state-order-placed'
-  | 'studio-grid'
-  | 'usp-delivery'
-  | 'usp-payment';
+export type { SpotName };
 
-// Already sized and compressed WebP, so the image optimiser would only spend server time on them.
-export function Spot({ name, className, priority }: { name: SpotName; className?: string; priority?: boolean }) {
-  return <Image src={`/art/spots/${name}.webp`} alt="" width={640} height={640} unoptimized priority={priority} draggable={false} className={cn('h-auto select-none', className)} />;
+type Props = {
+  name: SpotName;
+  className?: string;
+  /** Keep moving instead of waiting for hover. For the one spot that is the focus of its section. */
+  live?: boolean;
+};
+
+/**
+ * A paper-stitch icon, drawn inline so it stays crisp and each part can move. Colours come from the
+ * `PaperCard` around it (see the `--pa` tokens). Decorative: the words beside it carry the meaning.
+ */
+export function Spot({ name, className, live }: Props) {
+  return (
+    <svg viewBox="0 0 240 240" aria-hidden="true" data-live={live ? '' : undefined} className={cn('pi h-auto select-none', className)}>
+      {SPOTS[name]}
+    </svg>
+  );
 }

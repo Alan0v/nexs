@@ -1,10 +1,9 @@
 'use client';
 
 import { useRef } from 'react';
-import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { GarmentArt } from '@/components/brand/GarmentArt';
-import { Knot } from '@/components/brand/Knot';
+import { Spot } from '@/components/brand/Spot';
 import { ArrowIcon } from '@/components/ui/icons';
 import { useShop } from '@/components/features/shop/ShopProvider';
 import { Link } from '@/i18n/navigation';
@@ -56,11 +55,7 @@ export function CategoryRail() {
             return (
               <button key={category.id} type="button" data-reveal onClick={() => choose(category.id)} className={tile}>
                 <span className={frame} style={{ backgroundColor: look?.bg, color: look ? inkFor(look.bg) : undefined }}>
-                  {look?.image ? (
-                    <Image src={look.image} alt="" width={900} height={900} unoptimized draggable={false} className={`h-auto w-[92%] select-none ${move}`} />
-                  ) : look?.shape && look.motif ? (
-                    <GarmentArt shape={look.shape} motif={look.motif} color={look.fg} className={`w-[78%] ${move}`} />
-                  ) : null}
+                  {look?.shape && look.motif ? <GarmentArt shape={look.shape} motif={look.motif} color={look.fg} className={`w-[78%] ${move}`} /> : null}
                 </span>
                 <span className={label}>
                   <span>{text(category.name)}</span>
@@ -71,7 +66,7 @@ export function CategoryRail() {
           })}
           <Link href="/studio" data-reveal className={tile}>
             <span className={`${frame} bg-bg text-coal shadow-[inset_0_0_0_1px_var(--color-line)]`}>
-              <Knot className="w-[46%] text-accent" />
+              <Spot name="studio-grid" className={`w-[78%] ${move}`} />
             </span>
             <span className={label}>
               <span>{t('custom')}</span>

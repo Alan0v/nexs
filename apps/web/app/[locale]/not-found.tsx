@@ -26,7 +26,7 @@ export default async function LocaleNotFound() {
         </div>
       </div>
       <PaperCard tone="gold" className="aspect-[4/3] w-full max-w-[380px] max-[760px]:order-1 max-[760px]:max-w-[240px]">
-        <Spot name="state-404" className="w-[58%]" />
+        <Spot name="state-404" live className="w-[58%]" />
       </PaperCard>
     </div>
   );

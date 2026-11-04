@@ -22,5 +22,5 @@ export const paperCardClass = (tone: PaperTone) =>
 
 /** The base of the paper-stitch system: a coloured card with a stitched line just inside its edge. */
 export function PaperCard({ tone, className, ...rest }: ComponentProps<'span'> & { tone: PaperTone }) {
-  return <span className={cn(paperCardClass(tone), className)} {...rest} />;
+  return <span data-paper={tone} className={cn(paperCardClass(tone), className)} {...rest} />;
 }

@@ -16,7 +16,7 @@ export async function UspStrip() {
     <section className="border-y border-dashed border-line">
       <div className="wrap grid grid-cols-4 gap-4 py-[26px] max-[1080px]:grid-cols-2 max-[640px]:grid-cols-1">
         {ITEMS.map(([key, spot]) => (
-          <div key={key} className={item}>
+          <div key={key} className={`group ${item}`}>
             <Spot name={spot} className="size-14 flex-none" />
             <span>{t(key)}</span>
           </div>

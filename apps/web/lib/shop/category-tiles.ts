@@ -10,15 +10,13 @@ const TILE_YARNS: Record<string, { bg: string; fg: string }> = {
   hats: { bg: 'rose-light', fg: 'coal' },
 };
 
-type Tile = { bg: string; fg: string; shape?: NonNullable<Product['data']['placeholderArt']>['shape']; motif?: string; image?: string };
+type Tile = { bg: string; fg: string; shape?: NonNullable<Product['data']['placeholderArt']>['shape']; motif?: string };
 
 export function tileFor(slug: string, pieces: Product[], yarnById: ReadonlyMap<string, Yarn>): Tile | null {
   const art = pieces.find((p) => p.data.placeholderArt)?.data.placeholderArt;
   const listed = TILE_YARNS[slug];
   const bg = yarnById.get(listed?.bg ?? pieces[0]?.data.colorways[0]?.yarnId ?? '')?.hex;
   if (!bg) return null;
-  const fgYarn = listed?.fg ?? (isDark(bg) ? 'snow' : 'coal');
-  const fg = yarnById.get(fgYarn)?.hex ?? bg;
-  const image = pieces.flatMap((p) => p.data.colorways).find((c) => c.yarnId === fgYarn && c.image)?.image;
-  return { bg, fg, shape: art?.shape, motif: art?.motif, image };
+  const fg = yarnById.get(listed?.fg ?? (isDark(bg) ? 'snow' : 'coal'))?.hex ?? bg;
+  return { bg, fg, shape: art?.shape, motif: art?.motif };
 }

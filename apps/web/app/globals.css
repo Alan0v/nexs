@@ -169,3 +169,171 @@
 :is(:lang(ar), :lang(ckb)) :is(h1, h2, h3, h4) {
   line-height: 1.35;
 }
+
+/*
+ * Paper-stitch icons. Each paper tone picks three colours that stand out on it (a, b, c) and the
+ * stitch ink for each. Icons sit still until hovered, unless `live`; touch screens have no hover.
+ */
+:root,
+[data-paper='snow'] {
+  --pa: var(--color-rose);
+  --pa-ink: var(--color-coal);
+  --pb: var(--color-gold);
+  --pb-ink: var(--color-coal);
+  --pc: var(--color-midnight);
+  --pc-ink: var(--color-snow);
+}
+[data-paper='rose'] {
+  --pa: var(--color-snow);
+  --pa-ink: var(--color-coal);
+  --pb: var(--color-coal);
+  --pb-ink: var(--color-snow);
+  --pc: var(--color-gold);
+  --pc-ink: var(--color-coal);
+}
+[data-paper='rose-light'],
+[data-paper='gold'] {
+  --pa: var(--color-coal);
+  --pa-ink: var(--color-snow);
+  --pb: var(--color-snow);
+  --pb-ink: var(--color-coal);
+  --pc: var(--color-midnight);
+  --pc-ink: var(--color-snow);
+}
+[data-paper='coal'] {
+  --pa: var(--color-rose);
+  --pa-ink: var(--color-coal);
+  --pb: var(--color-gold);
+  --pb-ink: var(--color-coal);
+  --pc: var(--color-snow);
+  --pc-ink: var(--color-coal);
+}
+[data-paper='midnight'] {
+  --pa: var(--color-gold);
+  --pa-ink: var(--color-coal);
+  --pb: var(--color-snow);
+  --pb-ink: var(--color-coal);
+  --pc: var(--color-rose-2);
+  --pc-ink: var(--color-coal);
+}
+
+.pi-shadow {
+  fill: var(--color-coal);
+  opacity: 0.16;
+}
+.pi-shadow-line {
+  stroke: var(--color-coal);
+  opacity: 0.16;
+}
+
+@keyframes pm-sway {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  25% {
+    rotate: -4deg;
+  }
+  75% {
+    rotate: 4deg;
+  }
+}
+@keyframes pm-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -7px;
+  }
+}
+@keyframes pm-slide {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 10px 0;
+  }
+}
+@keyframes pm-tug {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 7px -7px;
+  }
+}
+@keyframes pm-pop {
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.07;
+  }
+}
+@keyframes pm-roll {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes pm-drip {
+  0% {
+    translate: 0 -8px;
+    opacity: 0;
+  }
+  25%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    translate: 0 44px;
+    opacity: 0;
+  }
+}
+/* 48 is a whole number of repeats of both dash patterns, so the loop has no visible seam. */
+@keyframes pm-stitch {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pi .pm-sway {
+    animation: pm-sway 3.4s ease-in-out infinite paused;
+  }
+  .pi .pm-bob {
+    animation: pm-bob 2.4s ease-in-out infinite paused;
+  }
+  .pi .pm-slide {
+    animation: pm-slide 3s ease-in-out infinite paused;
+  }
+  .pi .pm-tug {
+    animation: pm-tug 1.8s ease-in-out infinite paused;
+  }
+  .pi .pm-pop {
+    animation: pm-pop 2.6s ease-in-out infinite paused;
+  }
+  .pi .pm-roll {
+    animation: pm-roll 7s linear infinite paused;
+  }
+  .pi .pm-drip {
+    animation: pm-drip 2.2s ease-in infinite paused;
+  }
+  .pi .pm-stitch {
+    animation: pm-stitch 4s linear infinite paused;
+  }
+  .pi:hover *,
+  .pi[data-live] *,
+  .group:hover .pi *,
+  .group:focus-visible .pi * {
+    animation-play-state: running;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: none) {
+  .pi.pi * {
+    animation-play-state: running;
+  }
+}

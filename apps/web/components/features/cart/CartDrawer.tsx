@@ -130,7 +130,7 @@ export function CartDrawer() {
 
         {cart.isEmpty ? (
           <div className="grid content-start justify-items-center gap-3.5 px-5 py-[60px] text-center text-muted">
-            <Spot name="state-empty-bag" className="w-40" />
+            <Spot name="state-empty-bag" live className="w-40" />
             <p>{t('cart.empty')}</p>
             <ButtonLink variant="stitch" href="/shop" onClick={() => setOpen(false)}>
               {t('hero.ctaShop')}

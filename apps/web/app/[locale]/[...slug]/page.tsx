@@ -67,7 +67,7 @@ export default async function InfoPageRoute({ params }: Props) {
           )}
         </div>
         <PaperCard tone={PICTURE[name][1]} className="aspect-[4/3] w-full max-w-[380px] max-[760px]:order-1 max-[760px]:max-w-[240px]">
-          <Spot name={PICTURE[name][0]} className="w-[58%]" />
+          <Spot name={PICTURE[name][0]} live className="w-[58%]" />
         </PaperCard>
       </header>
 

@@ -26,7 +26,7 @@ export async function ProcessSteps() {
               className="relative grid content-between gap-3.5 rounded-[20px] border border-line bg-bg p-6"
             >
               <PaperCard tone={step.tone} className="aspect-[4/3] w-full">
-                <Spot name={step.spot} className="w-[55%]" />
+                <Spot name={step.spot} live className="w-[55%]" />
               </PaperCard>
               <span className="font-latin text-[4.2rem] leading-[.8] font-bold tracking-[-0.05em] text-accent">{i + 1}</span>
               <div>
