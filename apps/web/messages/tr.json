@@ -48,7 +48,10 @@
     "sortHigh": "Fiyat: yüksekten düşüğe",
     "resultsWord": "sonuç",
     "noResults": "Aramanızla eşleşen parça bulunamadı.",
-    "filter": "Kategoriye göre filtrele"
+    "filter": "Kategoriye göre filtrele",
+    "colourFilter": "Renge göre filtrele",
+    "clear": "Filtreleri temizle",
+    "noMatch": "Bu filtrelere uyan parça yok."
   },
   "product": {
     "quickAdd": "Hızlı ekle",
@@ -64,7 +67,25 @@
     "view": "Görüntüle",
     "oneSize": "Tek beden",
     "save": "Kaydet",
-    "material": "Malzeme"
+    "material": "Malzeme",
+    "details": "Detaylar",
+    "detailsBody": "Siparişine özel elle örülür, bu yüzden ilmekler arasındaki küçük farklar parçanın doğasındandır.",
+    "sizeFit": "Beden ve kalıp",
+    "sizeBody": "İki beden arasında mısın? Rahat bir kalıp için bir beden büyük seç ya da {custom} seçeneğini seç, ölçülerine göre yapalım.",
+    "careTitle": "Bakım",
+    "careBody": "Soğuk suda elde yıka ve düz sererek kurut. Islak örgüyü sıkma ve asma, yoksa esner.",
+    "deliveryTitle": "Teslimat",
+    "share": "Paylaş",
+    "linkCopied": "Bağlantı kopyalandı",
+    "saved": "Kaydedildi",
+    "lead": "{min}–{max} günde sana özel yapılır",
+    "deliveryTo": "Ardından {region} için {min}–{max} gün",
+    "related": "Bunları da sevebilirsin",
+    "recent": "Son bakılanlar",
+    "enlarge": "Resmi büyüt",
+    "picture": "Resim {n}",
+    "fullDetails": "Tüm detaylar",
+    "showIn": "{colour} renginde göster"
   },
   "studio": {
     "eyebrow": "Özel stüdyo",
@@ -113,7 +134,8 @@
     "draft": "Çeviriler, ana dili konuşanlarca gözden geçirilmek üzere taslaktır",
     "privacy": "Gizlilik",
     "terms": "Satış koşulları",
-    "legalNav": "Yasal"
+    "legalNav": "Yasal",
+    "prototype": "Prototip"
   },
   "cart": {
     "title": "Sepetiniz",
@@ -680,5 +702,18 @@
     "home": "Ana sayfaya dön",
     "shop": "Mağazaya göz atın",
     "studio": "Özel stüdyoyu açın"
+  },
+  "saved": {
+    "nav": "Kaydedilenler",
+    "title": "Kaydedilen parçalar",
+    "empty": "Henüz kayıtlı parça yok.",
+    "body": "Bir parçadaki kalbe dokun, burada saklansın.",
+    "browse": "Mağazaya göz at"
+  },
+  "home": {
+    "yarnTitle": "İpliğe göre alışveriş",
+    "pieces": "{label} parça",
+    "storyTitle": "Her parça tek bir iplikle başlar.",
+    "storyBody": "Her birini seçtiğin iplik ve bedende elle öreriz, bu yüzden hiçbiri bir diğerinin aynısı olmaz."
   }
 }

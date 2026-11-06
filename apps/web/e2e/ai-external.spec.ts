@@ -5,7 +5,7 @@ import { expect, test, type Page } from '@playwright/test';
 // server started with NEXS_AI_PATTERNS=external.
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => sessionStorage.setItem('nexs-intro', '1'));
+  await page.addInitScript(() => sessionStorage.setItem('nexs-intro-seen', '1'));
 });
 
 function collectErrors(page: Page) {

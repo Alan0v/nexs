@@ -48,10 +48,10 @@ function CartLineItem({ line }: { line: CartLine }) {
   return (
     <li className="grid grid-cols-[84px_minmax(0,1fr)_auto] items-center gap-3.5 border-b border-dashed border-line py-3.5">
       <span
-        className="grid aspect-[4/5] place-items-center rounded-xl"
+        className="relative grid aspect-[3/4] place-items-center overflow-hidden rounded-xl"
         style={{ backgroundColor: yarn ? tint(yarn.hex, 20) : undefined }}
       >
-        <ProductArt product={product} colorwayId={line.colorwayId} className="w-[88%]" />
+        <ProductArt product={product} colorwayId={line.colorwayId} className="w-[88%]" sizes="84px" />
       </span>
       <div>
         <div className="font-latin font-semibold tracking-[-0.02em]">{text(product.data.name)}</div>

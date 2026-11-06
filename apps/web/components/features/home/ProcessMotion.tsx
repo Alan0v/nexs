@@ -23,9 +23,9 @@ export function ProcessMotion({ children }: { children: ReactNode }) {
         clearProps: 'transform,opacity',
         scrollTrigger: { trigger: root.current, start: 'top 80%', once: true },
       });
-      gsap.set(thread.current, { strokeDasharray: '1 1', strokeDashoffset: 1 });
+      gsap.set(thread.current, { strokeDasharray: '1 1', attr: { 'stroke-dashoffset': 1 } });
       gsap.to(thread.current, {
-        strokeDashoffset: 0,
+        attr: { 'stroke-dashoffset': 0 },
         ease: 'none',
         scrollTrigger: { trigger: root.current, start: 'top 85%', end: 'bottom 45%', scrub: 1 },
       });

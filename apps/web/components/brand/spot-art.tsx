@@ -186,6 +186,11 @@ export const SPOTS = {
       <Sheet d="M54 92H186L176 196Q172 212 156 210Q120 202 84 210Q68 212 64 196Z" />
     </Move>
   ),
+  'state-saved': (
+    <Move kind="pop" at={[120, 124]}>
+      <Sheet d="M120 206C50 158 26 114 54 74C80 40 110 56 120 84C130 56 160 40 186 74C214 114 190 158 120 206Z" />
+    </Move>
+  ),
   'state-order-placed': (
     <>
       <Parcel top={100} />

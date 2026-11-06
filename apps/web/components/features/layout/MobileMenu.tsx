@@ -4,6 +4,7 @@ import { Suspense } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { getRegion, locales, regions } from '@nexs/config';
 import { Knot } from '@/components/brand/Knot';
+import { Wordmark } from '@/components/brand/Wordmark';
 import { CloseIcon } from '@/components/ui/icons';
 import { Drawer } from '@/components/ui/Drawer';
 import { IconButton } from '@/components/ui/IconButton';
@@ -75,9 +76,9 @@ export function MobileMenu() {
     <Drawer open={open} onClose={() => setOpen(false)} aria-label={t('nav.menu')} className="w-[min(360px,88vw)]">
       <div className="px-5 pt-[calc(env(safe-area-inset-top,0px)+18px)] pb-5">
         <div className="flex items-center justify-between">
-          <span className="inline-flex items-center gap-2.5 font-latin text-[1.35rem] font-bold tracking-[-0.03em]">
+          <span className="inline-flex items-center gap-2.5 text-[1.2rem]">
             <Knot className="size-[30px]" />
-            {t('site.title')}
+            <Wordmark />
           </span>
           <IconButton label={t('common.close')} onClick={close}>
             <CloseIcon />
@@ -95,6 +96,9 @@ export function MobileMenu() {
           </Link>
           <Link href="/about" onClick={close} className={item}>
             {t('nav.story')}
+          </Link>
+          <Link href="/saved" onClick={close} className={item}>
+            {t('saved.nav')}
           </Link>
         </nav>
         <Suspense fallback={null}>

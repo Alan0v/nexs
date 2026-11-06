@@ -3,13 +3,14 @@
 import { useEffect, useRef } from 'react';
 import { cn } from '@/lib/cn';
 
-type Props = { src: string; poster: string; className?: string };
+/** The paper stop-motion clips in `public/video`, each a webm, an mp4 for Safari, and a poster. */
+export type LoopName = 'studio-loop' | 'story-loop' | 'design-wait' | 'order-placed' | 'delivery-loop' | 'not-found';
 
 /**
  * A silent decorative loop. Nothing downloads until it scrolls into view, and it pauses out of
  * view. Reduced motion or a data-saver connection keeps the still poster.
  */
-export function LoopVideo({ src, poster, className }: Props) {
+export function LoopVideo({ name, className }: { name: LoopName; className?: string }) {
   const video = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -26,5 +27,10 @@ export function LoopVideo({ src, poster, className }: Props) {
     return () => observer.disconnect();
   }, []);
 
-  return <video ref={video} src={src} poster={poster} muted loop playsInline preload="none" aria-hidden="true" className={cn('select-none', className)} />;
+  return (
+    <video ref={video} poster={`/video/${name}.webp`} muted loop playsInline preload="none" aria-hidden="true" data-loop={name} className={cn('select-none', className)}>
+      <source src={`/video/${name}.webm`} type="video/webm" />
+      <source src={`/video/${name}.mp4`} type="video/mp4" />
+    </video>
+  );
 }

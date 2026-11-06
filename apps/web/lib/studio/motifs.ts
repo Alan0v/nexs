@@ -1,5 +1,5 @@
 import type { Motif, Patch } from '@nexs/stitch';
-import { KNOT_PATHS, KNOT_STROKE_WIDTH } from '@/components/brand/knot-paths';
+import { KNOT_POLYLINES, KNOT_STROKE_WIDTH } from '@/components/brand/knot-paths';
 
 export const MOTIF_IDS = ['stripes', 'checker', 'knot'] as const;
 export type MotifId = (typeof MOTIF_IDS)[number];
@@ -19,7 +19,7 @@ type Segment = readonly [x1: number, y1: number, x2: number, y2: number];
 
 function knotSegments(): Segment[] {
   const out: Segment[] = [];
-  for (const d of KNOT_PATHS) {
+  for (const d of KNOT_POLYLINES) {
     const points = [...d.matchAll(/([\d.]+) ([\d.]+)/g)].map((m) => [Number(m[1]), Number(m[2])] as const);
     for (let i = 1; i < points.length; i++) out.push([points[i - 1]![0], points[i - 1]![1], points[i]![0], points[i]![1]]);
   }

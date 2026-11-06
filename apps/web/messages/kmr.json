@@ -48,7 +48,10 @@
     "sortHigh": "Biha: ji zêde ber bi kêm",
     "resultsWord": "encam",
     "noResults": "Ji bo lêgerîna we perçe nehatin dîtin.",
-    "filter": "Li gorî kategoriyê fîltre bikin"
+    "filter": "Li gorî kategoriyê fîltre bikin",
+    "colourFilter": "Li gorî reng parzûn bike",
+    "clear": "Parzûnan paqij bike",
+    "noMatch": "Ti perçe li gorî van parzûnan tune ne."
   },
   "product": {
     "quickAdd": "Zêdekirina bilez",
@@ -64,7 +67,25 @@
     "view": "Binêrin",
     "oneSize": "Yek qebare",
     "save": "Tomar bike",
-    "material": "Materyal"
+    "material": "Materyal",
+    "details": "Hûrgilî",
+    "detailsBody": "Li gorî fermana te bi destan tê çêkirin, ji ber vê yekê cudahiyên piçûk ên di navbera xelekan de beşek ji perçeyê ne.",
+    "sizeFit": "Beden û qalib",
+    "sizeBody": "Di navbera du bedenan de yî? Ji bo qalibekî rehet bedena mezintir hilbijêre, an {custom} hilbijêre û em li gorî pîvanên te çêbikin.",
+    "careTitle": "Parastin",
+    "careBody": "Bi destan di ava sar de bişo û li ser rûyekî rast ziwa bike. Dema şil be neguvêşe û daneliqîne, wekî din dirêj dibe.",
+    "deliveryTitle": "Radest",
+    "share": "Parve bike",
+    "linkCopied": "Girêdan hat kopîkirin",
+    "saved": "Hat tomarkirin",
+    "lead": "Di {min}–{max} rojan de ji bo te tê çêkirin",
+    "deliveryTo": "Paşê {min}–{max} roj heta {region}",
+    "related": "Dibe ku ev jî li te xweş bên",
+    "recent": "Yên dawî hatine dîtin",
+    "enlarge": "Wêneyî mezin bike",
+    "picture": "Wêneyê {n}",
+    "fullDetails": "Hemû hûrgilî",
+    "showIn": "Bi rengê {colour} nîşan bide"
   },
   "studio": {
     "eyebrow": "Stûdyoya taybet",
@@ -113,7 +134,8 @@
     "draft": "Wergêr pêşnûme ne, ji bo kontrolkirina axaftvanên xwemalî",
     "privacy": "Nepenî",
     "terms": "Şertên firotanê",
-    "legalNav": "Yasayî"
+    "legalNav": "Yasayî",
+    "prototype": "Prototîp"
   },
   "cart": {
     "title": "Selê we",
@@ -680,5 +702,18 @@
     "home": "Vegere rûpela sereke",
     "shop": "Li dikanê bigerin",
     "studio": "Stûdyoya taybet vekin"
+  },
+  "saved": {
+    "nav": "Tomarkirî",
+    "title": "Perçeyên tomarkirî",
+    "empty": "Hêj ti perçe nehatine tomarkirin.",
+    "body": "Li ser dilê her perçeyî bitikîne da ku li vir bimîne.",
+    "browse": "Li firoşgehê binêre"
+  },
+  "home": {
+    "yarnTitle": "Li gorî ben bikire",
+    "pieces": "{label} perçe",
+    "storyTitle": "Her perçe bi benekî tenê dest pê dike.",
+    "storyBody": "Em her yekê bi destan, bi ben û bedena ku tu hilbijêrî çêdikin, ji ber vê yekê tu du perçe ne wek hev in."
   }
 }

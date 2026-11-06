@@ -8,7 +8,7 @@ import { catalog } from '@/lib/server/shop';
 
 type Props = {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ category?: string | string[] }>;
+  searchParams: Promise<{ category?: string | string[]; colour?: string | string[] }>;
 };
 
 export async function generateMetadata({ params }: Pick<Props, 'params'>): Promise<Metadata> {
@@ -23,10 +23,11 @@ export default async function ShopPage({ params, searchParams }: Props) {
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
 
-  const { category } = await searchParams;
+  const { category, colour } = await searchParams;
   const slug = Array.isArray(category) ? category[0] : category;
-  const [t, categories] = await Promise.all([getTranslations('nav'), catalog.categories()]);
+  const yarn = Array.isArray(colour) ? colour[0] : colour;
+  const [t, categories, yarns] = await Promise.all([getTranslations('nav'), catalog.categories(), catalog.yarns()]);
   const preselected = categories.find((c) => c.slug === slug);
 
-  return <ProductGrid as="h1" title={t('shop')} initialCategory={preselected?.id} />;
+  return <ProductGrid as="h1" title={t('shop')} initialCategory={preselected?.id} initialColour={yarns.find((y) => y.id === yarn)?.id} />;
 }

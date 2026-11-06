@@ -10,7 +10,7 @@ const LOCALES = [
 
 /** The intro curtain plays once per session; most tests start as a returning visitor. */
 async function skipIntro(page: Page) {
-  await page.addInitScript(() => sessionStorage.setItem('nexs-intro', '1'));
+  await page.addInitScript(() => sessionStorage.setItem('nexs-intro-seen', '1'));
 }
 
 test.beforeEach(async ({ page }) => {
@@ -66,7 +66,7 @@ test('quick add puts a piece in the bag and the bag survives a reload', async ({
 test('the product page adds the chosen size to the bag', async ({ page }) => {
   await page.goto('/en/shop/bobble-cardigan');
   await expect(page.getByRole('heading', { level: 1, name: 'Bobble Cardigan' })).toBeVisible();
-  await page.getByRole('button', { name: 'L', exact: true }).click();
+  await page.getByRole('group', { name: 'Size' }).getByRole('button', { name: 'L', exact: true }).click();
   await page.getByRole('button', { name: 'Add to bag' }).click();
   await expect(page.getByTestId('bag-count')).toHaveText('1');
 

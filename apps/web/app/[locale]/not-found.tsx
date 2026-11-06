@@ -1,6 +1,5 @@
 import { getTranslations } from 'next-intl/server';
-import { PaperCard } from '@/components/brand/PaperCard';
-import { Spot } from '@/components/brand/Spot';
+import { LoopVideo } from '@/components/brand/LoopVideo';
 import { ButtonLink } from '@/components/ui/Button';
 
 /** Unknown addresses inside a locale (and missing orders or requests), with the site around them. */
@@ -8,7 +7,7 @@ export default async function LocaleNotFound() {
   const t = await getTranslations('notFound');
   return (
     <div
-      className="wrap grid min-h-[60dvh] grid-cols-[minmax(0,1fr)_minmax(0,380px)] items-center gap-[clamp(24px,5vw,56px)] py-[clamp(48px,8vw,112px)] max-[760px]:grid-cols-1"
+      className="wrap grid min-h-[60dvh] grid-cols-[minmax(0,1fr)_minmax(0,480px)] items-center gap-[clamp(24px,5vw,56px)] py-[clamp(48px,8vw,112px)] max-[760px]:grid-cols-1"
       data-testid="not-found"
     >
       <div className="grid justify-items-start gap-5 max-[760px]:order-2">
@@ -25,9 +24,7 @@ export default async function LocaleNotFound() {
           </ButtonLink>
         </div>
       </div>
-      <PaperCard tone="gold" className="aspect-[4/3] w-full max-w-[380px] max-[760px]:order-1 max-[760px]:max-w-[240px]">
-        <Spot name="state-404" live className="w-[58%]" />
-      </PaperCard>
+      <LoopVideo name="not-found" className="aspect-video w-full rounded-[20px] object-cover max-[760px]:order-1" />
     </div>
   );
 }

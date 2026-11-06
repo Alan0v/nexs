@@ -5,7 +5,7 @@ import { expect, test, type Page } from '@playwright/test';
 // one server, so this file makes at most 3 generations in total. Keep it that way when adding tests.
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => sessionStorage.setItem('nexs-intro', '1'));
+  await page.addInitScript(() => sessionStorage.setItem('nexs-intro-seen', '1'));
 });
 
 function collectErrors(page: Page) {

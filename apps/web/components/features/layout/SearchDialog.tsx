@@ -63,8 +63,8 @@ export function SearchDialog() {
               onClick={() => openQuickView(product.id)}
               className="grid grid-cols-[56px_minmax(0,1fr)_auto] items-center gap-3.5 rounded-xl border-0 bg-transparent p-2 text-start hover:bg-sunk focus-visible:bg-sunk"
             >
-              <span className="grid aspect-square place-items-center rounded-[10px]" style={{ backgroundColor: hex ? tint(hex, 20) : undefined }}>
-                <ProductArt product={product} className="w-[78%]" />
+              <span className="relative grid aspect-square place-items-center overflow-hidden rounded-[10px]" style={{ backgroundColor: hex ? tint(hex, 20) : undefined }}>
+                <ProductArt product={product} className="w-[78%]" sizes="56px" />
               </span>
               <span>
                 <b className="font-latin tracking-[-0.02em]">{text(product.data.name)}</b>

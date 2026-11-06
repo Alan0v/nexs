@@ -1,9 +1,11 @@
 import type { SVGProps } from 'react';
-import { KNOT_PATHS, KNOT_STROKE_WIDTH, KNOT_VIEWBOX } from './knot-paths';
+import { KNOT_DISPLAY, KNOT_PATHS, KNOT_STROKE_WIDTH, KNOT_VIEWBOX } from './knot-paths';
 
 type KnotProps = Omit<SVGProps<SVGSVGElement>, 'children'> & {
   /** Accessible name. Omit for decorative use (the knot is then hidden from assistive tech). */
   title?: string;
+  /** `display` is the thinner cut for sizes above about 96px; `text` holds up at small sizes. */
+  weight?: 'text' | 'display';
 };
 
 /**
@@ -11,7 +13,8 @@ type KnotProps = Omit<SVGProps<SVGSVGElement>, 'children'> & {
  * Paths carry pathLength=1 and sit in a `.spin` group so motion code can draw and turn them
  * (see lib/motion/draw-knot.ts).
  */
-export function Knot({ title, className, ...rest }: KnotProps) {
+export function Knot({ title, className, weight = 'text', ...rest }: KnotProps) {
+  const [paths, width] = weight === 'display' ? [KNOT_DISPLAY.paths, KNOT_DISPLAY.width] : [KNOT_PATHS, KNOT_STROKE_WIDTH];
   return (
     <svg
       viewBox={KNOT_VIEWBOX}
@@ -23,14 +26,14 @@ export function Knot({ title, className, ...rest }: KnotProps) {
     >
       {title ? <title>{title}</title> : null}
       <g className="spin">
-        {KNOT_PATHS.map((d) => (
+        {paths.map((d) => (
           <path
             key={d.slice(0, 16)}
             d={d}
             pathLength={1}
             fill="none"
             stroke="currentColor"
-            strokeWidth={KNOT_STROKE_WIDTH}
+            strokeWidth={width}
             strokeLinecap="round"
             strokeLinejoin="round"
           />

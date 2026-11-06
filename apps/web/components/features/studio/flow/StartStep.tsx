@@ -16,7 +16,7 @@ import { ConfirmDialog } from './ConfirmDialog';
 
 const card =
   'group grid content-start gap-3 rounded-3xl border-[1.5px] border-dashed border-coal/35 bg-transparent p-3 text-start transition-colors hover:border-solid hover:border-coal aria-pressed:border-solid aria-pressed:border-coal';
-const frame = 'grid aspect-[4/3] place-items-center overflow-hidden rounded-[18px] transition-colors duration-500 ease-expo';
+const frame = 'relative grid aspect-[4/3] place-items-center overflow-hidden rounded-[18px] transition-colors duration-500 ease-expo';
 
 /** Choose what to design: a blank garment, or a piece from the shop to change. */
 export function StartStep() {
@@ -46,8 +46,7 @@ export function StartStep() {
       <div className="relative aspect-[4/1] overflow-hidden rounded-[20px] bg-[#141414] max-[640px]:aspect-video">
         {/* The sides fade out so the clip's own lighter background melts into the band. */}
         <LoopVideo
-          src="/video/studio-loop.webm"
-          poster="/video/studio-loop.webp"
+          name="studio-loop"
           className="absolute inset-y-0 start-1/2 aspect-video h-full max-w-none -translate-x-1/2 object-cover rtl:translate-x-1/2 [mask-image:linear-gradient(90deg,transparent,#000_16%,#000_84%,transparent)]"
         />
       </div>

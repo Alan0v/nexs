@@ -31,10 +31,10 @@ export function LineSummary({ productId, colorwayId, name, size, quantity, total
   return (
     <li className="grid grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-3.5 border-b border-dashed border-line py-3.5 last:border-b-0">
       <span
-        className="grid aspect-[4/5] place-items-center rounded-xl bg-sunk"
+        className="relative grid aspect-[3/4] place-items-center overflow-hidden rounded-xl bg-sunk"
         style={{ backgroundColor: yarn ? tint(yarn.hex, 20) : undefined }}
       >
-        {product && <ProductArt product={product} colorwayId={colorwayId} className="w-[88%]" />}
+        {product && <ProductArt product={product} colorwayId={colorwayId} className="w-[88%]" sizes="120px" />}
       </span>
       <div className="min-w-0">
         <div className="font-latin font-semibold tracking-[-0.02em]">{name}</div>

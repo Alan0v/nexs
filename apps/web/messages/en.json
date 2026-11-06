@@ -45,7 +45,10 @@
     "sortHigh": "Price: high to low",
     "resultsWord": "results",
     "noResults": "No pieces match your search.",
-    "filter": "Filter by category"
+    "filter": "Filter by category",
+    "colourFilter": "Filter by colour",
+    "clear": "Clear filters",
+    "noMatch": "No pieces match these filters."
   },
   "product": {
     "quickAdd": "Quick add",
@@ -61,7 +64,25 @@
     "view": "View",
     "oneSize": "One size",
     "save": "Save",
-    "material": "Material"
+    "material": "Material",
+    "details": "Details",
+    "detailsBody": "Crocheted by hand to your order, so small differences between stitches are part of the piece.",
+    "sizeFit": "Size and fit",
+    "sizeBody": "Between sizes? Go one up for a relaxed fit, or choose {custom} and we make it to your measurements.",
+    "careTitle": "Care",
+    "careBody": "Hand wash cold and dry flat. Never wring wet crochet or hang it, or it will stretch.",
+    "deliveryTitle": "Delivery",
+    "share": "Share",
+    "linkCopied": "Link copied",
+    "saved": "Saved",
+    "lead": "Made for you in {min}–{max} days",
+    "deliveryTo": "Then {min}–{max} days to {region}",
+    "related": "You may also like",
+    "recent": "Recently viewed",
+    "enlarge": "Enlarge picture",
+    "picture": "Picture {n}",
+    "fullDetails": "Full details",
+    "showIn": "Show in {colour}"
   },
   "studio": {
     "eyebrow": "Custom studio",
@@ -110,7 +131,8 @@
     "draft": "Translations are drafts for native review",
     "privacy": "Privacy",
     "terms": "Terms of sale",
-    "legalNav": "Legal"
+    "legalNav": "Legal",
+    "prototype": "Prototype"
   },
   "cart": {
     "title": "Your bag",
@@ -677,5 +699,18 @@
     "home": "Back to the home page",
     "shop": "Browse the shop",
     "studio": "Open the custom studio"
+  },
+  "saved": {
+    "nav": "Saved",
+    "title": "Saved pieces",
+    "empty": "Nothing saved yet.",
+    "body": "Tap the heart on any piece to keep it here.",
+    "browse": "Browse the shop"
+  },
+  "home": {
+    "yarnTitle": "Shop by yarn",
+    "pieces": "{count, plural, one {{label} piece} other {{label} pieces}}",
+    "storyTitle": "Every piece starts as a single thread.",
+    "storyBody": "We crochet each one by hand, in the yarn and size you choose, so no two are ever quite the same."
   }
 }

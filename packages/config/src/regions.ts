@@ -10,6 +10,8 @@ export const regionSchema = z.object({
   currency: currencyCodeSchema,
   /** Flat shipping rate in major units of `currency`. */
   flatRate: z.number().nonnegative(),
+  /** Days on the road once a piece is finished. */
+  deliveryDays: z.object({ min: z.number().int().positive(), max: z.number().int().positive() }),
   /** Country calling code for local numbers typed without one (e.g. 0750… in Iraq). */
   dialCode: z.string().regex(/^[1-9]\d{0,3}$/).optional(),
   /** Digits after the calling code, e.g. Iraqi landlines have 9 and mobiles 10. */
@@ -23,10 +25,13 @@ export type RegionConfig = z.infer<typeof regionSchema>;
  * / admin later.
  */
 export const regions: readonly RegionConfig[] = z.array(regionSchema).parse([
-  { id: 'iraq-krg', name: 'Iraq (Kurdistan Region)', currency: 'IQD', flatRate: 5000, dialCode: '964', nationalDigits: { min: 9, max: 10 } },
-  { id: 'turkey', name: 'Türkiye', currency: 'TRY', flatRate: 100, dialCode: '90', nationalDigits: { min: 10, max: 10 } },
-  { id: 'international', name: 'International', currency: 'USD', flatRate: 25 },
+  { id: 'iraq-krg', name: 'Iraq (Kurdistan Region)', currency: 'IQD', flatRate: 5000, deliveryDays: { min: 2, max: 4 }, dialCode: '964', nationalDigits: { min: 9, max: 10 } },
+  { id: 'turkey', name: 'Türkiye', currency: 'TRY', flatRate: 100, deliveryDays: { min: 3, max: 6 }, dialCode: '90', nationalDigits: { min: 10, max: 10 } },
+  { id: 'international', name: 'International', currency: 'USD', flatRate: 25, deliveryDays: { min: 7, max: 14 } },
 ]);
+
+/** PLACEHOLDER: days to crochet a piece to order, until the makers confirm their real times. */
+export const MAKE_DAYS = { min: 7, max: 14 } as const;
 
 export function getRegion(id: RegionId): RegionConfig {
   const found = regions.find((r) => r.id === id);

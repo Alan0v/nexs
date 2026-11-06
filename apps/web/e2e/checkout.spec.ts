@@ -8,7 +8,7 @@ const GONE = { lines: [{ productId: 'gone-forever', colorwayId: 'rose', size: 'M
 
 /** Tests start as returning visitors: no intro curtain. */
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => sessionStorage.setItem('nexs-intro', '1'));
+  await page.addInitScript(() => sessionStorage.setItem('nexs-intro-seen', '1'));
 });
 
 /** Puts a saved bag in place once per tab, so a bag that is later emptied is not put back by a navigation. */
@@ -38,7 +38,7 @@ test('add a piece, check out with cash on delivery and land on the order page', 
   const errors = collectErrors(page);
 
   await page.goto('/en/shop/bobble-cardigan');
-  await page.getByRole('button', { name: 'M', exact: true }).click();
+  await page.getByRole('group', { name: 'Size' }).getByRole('button', { name: 'M', exact: true }).click();
   await page.getByRole('button', { name: 'Add to bag' }).click();
   await expect(page.getByTestId('bag-count')).toHaveText('1');
 
@@ -65,6 +65,7 @@ test('add a piece, check out with cash on delivery and land on the order page', 
   await expect(page).toHaveURL(/\/en\/order\/NX-\d{6}\?t=[\w-]+$/);
 
   await expect(page.getByTestId('order-number')).toHaveText(/^NX-\d{6}$/);
+  await expect(page.locator('video[data-loop="order-placed"]')).toBeVisible();
   await expect(page.locator('[data-step="pending"]')).toHaveAttribute('data-state', 'current');
   await expect(page.locator('[data-step="pending"]')).toHaveAttribute('aria-current', 'step');
   await expect(page.locator('[data-step="confirmed"]')).toHaveAttribute('data-state', 'todo');

@@ -18,9 +18,8 @@ const HELP = [
 
 export async function Footer() {
   const locale = await getLocale();
-  const [t, site, listing, categories] = await Promise.all([
+  const [t, listing, categories] = await Promise.all([
     getTranslations('footer'),
-    getTranslations('site'),
     getTranslations('listing'),
     catalog.categories(),
   ]);
@@ -72,10 +71,13 @@ export async function Footer() {
           <Link href="/terms" className={columnLink}>
             {t('terms')}
           </Link>
+          <Link href="/prototype" className={columnLink} data-testid="prototype-link">
+            {t('prototype')}
+          </Link>
         </nav>
         <span>{t('draft')}</span>
       </div>
-      <FooterWordmark>{site('title')}</FooterWordmark>
+      <FooterWordmark />
     </footer>
   );
 }

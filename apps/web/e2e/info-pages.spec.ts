@@ -11,7 +11,7 @@ const LOCALES = [
 const PAGES = ['about', 'size-guide', 'care', 'delivery', 'faq', 'contact', 'privacy', 'terms'] as const;
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => sessionStorage.setItem('nexs-intro', '1'));
+  await page.addInitScript(() => sessionStorage.setItem('nexs-intro-seen', '1'));
 });
 
 for (const { code, dir } of LOCALES) {

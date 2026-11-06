@@ -10,14 +10,14 @@ export const seedCategories: Category[] = [
   { id: 'hats', slug: 'hats', rank: 5, name: { en: 'Hats', tr: 'Şapkalar', ar: 'القبعات', ckb: 'کڵاوەکان', kmr: 'Kum' } },
 ];
 
-/** Yarn colours follow the brand palette for now. */
+/** The real colour of each yarn, as it looks in the photos, so swatches match what arrives. */
 export const seedYarns: Yarn[] = [
-  { id: 'rose', hex: '#f43f5e', name: { en: 'Rose' }, material: { en: 'Cotton' } },
-  { id: 'rose-light', hex: '#fb7185', name: { en: 'Rose light' }, material: { en: 'Cotton' } },
-  { id: 'gold', hex: '#f59e0b', name: { en: 'Gold' }, material: { en: 'Cotton' } },
-  { id: 'midnight', hex: '#4f46e5', name: { en: 'Midnight' }, material: { en: 'Cotton' } },
-  { id: 'coal', hex: '#1c1c1c', name: { en: 'Coal' }, material: { en: 'Merino' } },
-  { id: 'snow', hex: '#f3f4f6', name: { en: 'Snow' }, material: { en: 'Merino' } },
+  { id: 'rose', hex: '#b4646c', name: { en: 'Rose' }, material: { en: 'Cotton' } },
+  { id: 'rose-light', hex: '#e2b8b6', name: { en: 'Rose light' }, material: { en: 'Cotton' } },
+  { id: 'gold', hex: '#c48a2a', name: { en: 'Gold' }, material: { en: 'Cotton' } },
+  { id: 'midnight', hex: '#2b3150', name: { en: 'Midnight' }, material: { en: 'Cotton' } },
+  { id: 'coal', hex: '#26252a', name: { en: 'Coal' }, material: { en: 'Merino' } },
+  { id: 'snow', hex: '#efe9de', name: { en: 'Snow' }, material: { en: 'Merino' } },
 ];
 
 type Seed = Pick<ProductData, 'id' | 'categoryId' | 'badges' | 'rank'> & {
@@ -51,11 +51,14 @@ export const seedProducts: Product[] = seeds.map((s) =>
     description: { en: s.description },
     material: { en: s.material },
     prices: s.prices,
-    colorways: s.yarns.map((yarnId) => ({ id: yarnId, yarnId, image: `/art/products/${s.id}--${yarnId}.webp` })),
+    colorways: s.yarns.map((yarnId) => ({ id: yarnId, yarnId, image: `/photos/${s.id}/${yarnId}-front.webp` })),
     sizes: oneSize(s) ? ['OS'] : ['XS', 'S', 'M', 'L', 'XL'],
     customSizing: !oneSize(s),
     badges: s.badges,
-    images: [],
+    images: [
+      { src: `/photos/${s.id}/detail.webp`, alt: { en: `${s.name}, stitch close-up` } },
+      { src: `/photos/${s.id}/worn.webp`, alt: { en: `${s.name} worn on a stand` } },
+    ],
     placeholderArt: s.art,
     status: 'active',
     rank: s.rank,

@@ -1,11 +1,12 @@
 'use client';
 
 import { useRef } from 'react';
+import { WORDMARK } from '@/components/brand/Wordmark';
 import { gsap } from '@/lib/motion/gsap';
 import { useMotion } from '@/lib/motion/use-motion';
 
 /** The giant faint wordmark at the foot of the page; it rises into place as the footer scrolls in. */
-export function FooterWordmark({ children }: { children: string }) {
+export function FooterWordmark() {
   const ref = useRef<HTMLDivElement>(null);
 
   useMotion(
@@ -23,9 +24,9 @@ export function FooterWordmark({ children }: { children: string }) {
     <div
       ref={ref}
       aria-hidden="true"
-      className="pb-[3vw] text-center font-latin text-[31vw] leading-[.9] font-[750] tracking-[-0.06em] whitespace-nowrap text-[color-mix(in_oklab,var(--color-snow)_6%,var(--color-coal))] select-none"
+      className="pb-[3vw] text-center wordmark text-[24.5vw] leading-[1.02] whitespace-nowrap text-[color-mix(in_oklab,var(--color-snow)_6%,var(--color-coal))] select-none"
     >
-      {children}
+      {WORDMARK}
     </div>
   );
 }

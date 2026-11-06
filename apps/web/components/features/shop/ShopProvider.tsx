@@ -4,6 +4,7 @@ import { createContext, use, useEffect, useMemo, type ReactNode } from 'react';
 import type { CurrencyCode, RegionId } from '@nexs/config';
 import { Product, type Category, type ProductData, type Yarn } from '@nexs/core';
 import { useCartStore } from '@/lib/stores/cart-store';
+import { useRecentStore } from '@/lib/stores/recent-store';
 import { useWishStore } from '@/lib/stores/wish-store';
 
 export type ShopData = {
@@ -50,6 +51,7 @@ export function ShopProvider({ data, children }: { data: ShopData; children: Rea
   useEffect(() => {
     void useCartStore.persist.rehydrate();
     void useWishStore.persist.rehydrate();
+    void useRecentStore.persist.rehydrate();
   }, [value]);
 
   return <ShopContext value={value}>{children}</ShopContext>;

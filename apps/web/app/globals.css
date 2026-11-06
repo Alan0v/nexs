@@ -135,6 +135,13 @@
 }
 
 /* Mirror directional icons (arrows) in RTL. */
+/* The name in the logo: the heading font in capitals. Capitals want a little more air than headings. */
+@utility wordmark {
+  font-family: var(--nx-font-latin-display);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
 @utility flip-rtl {
   :root[dir='rtl'] & {
     transform: scaleX(-1);
@@ -335,5 +342,20 @@
 @media (prefers-reduced-motion: no-preference) and (hover: none) {
   .pi.pi * {
     animation-play-state: running;
+  }
+}
+
+/* A band that loops without a seam: the track holds the same run twice and moves by exactly one. */
+@keyframes nx-ticker {
+  to {
+    translate: -50% 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nx-ticker {
+    animation: nx-ticker 60s linear infinite;
+  }
+  .nx-ticker:hover {
+    animation-play-state: paused;
   }
 }

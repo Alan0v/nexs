@@ -6,7 +6,7 @@ import { localize, Money, type MoneyData } from '@nexs/core';
 import { OrderPayment } from '@/components/features/order/OrderPayment';
 import { OrderTimeline } from '@/components/features/order/OrderTimeline';
 import { LineSummary } from '@/components/features/shop/LineSummary';
-import { Spot } from '@/components/brand/Spot';
+import { LoopVideo } from '@/components/brand/LoopVideo';
 import { ButtonLink } from '@/components/ui/Button';
 import { routing } from '@/i18n/routing';
 import { formatDate } from '@/lib/format';
@@ -67,7 +67,7 @@ export default async function OrderPage({ params, searchParams }: Props) {
           <p className="text-muted">{t('placedOn', { date: formatDate(data.history[0]!.at, locale) })}</p>
           <p className="max-w-[60ch] text-muted">{t('keepLink')}</p>
         </div>
-        <Spot name="state-order-placed" live className="w-28 flex-none max-[480px]:w-20" />
+        <LoopVideo name="order-placed" className="aspect-video w-[min(320px,38vw)] flex-none rounded-[18px] object-cover max-[640px]:w-full" />
       </header>
 
       <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-start gap-[clamp(24px,4vw,48px)] max-[900px]:grid-cols-1">

@@ -8,6 +8,7 @@ import { Button, ButtonLink } from '@/components/ui/Button';
 import { Dialog } from '@/components/ui/Dialog';
 import { IconButton } from '@/components/ui/IconButton';
 import { useAddToBag } from '@/components/features/cart/use-add-to-bag';
+import { Link } from '@/i18n/navigation';
 import { tint } from '@/lib/shop/color';
 import { useShopText } from '@/lib/shop/use-shop-text';
 import { useUiStore } from '@/lib/stores/ui-store';
@@ -28,11 +29,11 @@ function QuickViewBody({ product, onClose }: { product: Product; onClose: () => 
   return (
     <div className="grid grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] max-[900px]:grid-cols-1">
       <div
-        className="relative grid min-h-[420px] place-items-center transition-colors duration-500 ease-expo max-[900px]:min-h-[300px]"
+        className="relative grid min-h-[520px] place-items-center overflow-hidden transition-colors duration-500 ease-expo max-[900px]:aspect-[3/4] max-[900px]:min-h-0"
         style={{ backgroundColor: hex ? tint(hex, 18) : undefined }}
       >
         <ProductBadges badges={product.data.badges} className="absolute start-3 top-3 z-[2]" />
-        <ProductArt product={product} colorwayId={selection.colorwayId} className="w-[78%] max-w-[380px]" />
+        <ProductArt product={product} colorwayId={selection.colorwayId} className="w-[78%] max-w-[380px]" sizes="(max-width: 900px) 100vw, 50vw" />
       </div>
       <div className="grid content-start gap-[18px] p-[34px] max-[640px]:p-[22px]">
         <div>
@@ -56,6 +57,9 @@ function QuickViewBody({ product, onClose }: { product: Product; onClose: () => 
         <ButtonLink variant="stitch" wide href={{ pathname: '/studio', query: { from: product.slug } }} onClick={onClose}>
           {t('customise')}
         </ButtonLink>
+        <Link href={`/shop/${product.slug}`} onClick={onClose} className="justify-self-center text-[.9rem] font-semibold underline underline-offset-4" data-testid="full-details">
+          {t('fullDetails')}
+        </Link>
       </div>
     </div>
   );
