@@ -46,11 +46,14 @@ export const productDataSchema = z.object({
   /** Whether "made to my measurements" is offered (goes through a custom request, not the cart). */
   customSizing: z.boolean(),
   badges: z.array(productBadgeSchema),
-  images: z.array(z.object({ src: z.string().min(1), alt: localizedTextSchema })),
+  /** Close-ups and worn shots. `colorwayId` says which colourway a picture shows; without it, it suits every one. */
+  images: z.array(z.object({ src: z.string().min(1), alt: localizedTextSchema, colorwayId: idSchema.optional() })),
   /** Illustration used until product photography exists. Remove once every product has images. */
   placeholderArt: z
     .object({ shape: z.enum(['cardigan', 'top', 'vest', 'tote', 'beanie']), motif: z.string().min(1) })
     .optional(),
+  /** Shown on the home cover when set, in this colourway; lower `order` comes first. The admin picks these. */
+  spotlight: z.object({ order: z.number().int(), colorwayId: idSchema }).optional(),
   status: z.enum(['draft', 'active', 'archived']),
   /** Lower comes first in "featured" order. */
   rank: z.number().int(),

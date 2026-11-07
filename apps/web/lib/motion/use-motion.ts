@@ -16,7 +16,8 @@ export function useMotion(setup: () => void | (() => void), { scope, dependencie
       mm.add(query, () => setup());
       return () => mm.revert();
     },
-    { scope, dependencies, revertOnUpdate: true },
+    // Never undefined: useGSAP takes a present but empty key to mean "run after every render".
+    { scope, dependencies: dependencies ?? [], revertOnUpdate: true },
   );
 }
 

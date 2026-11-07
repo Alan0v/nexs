@@ -1,54 +1,35 @@
 import { getTranslations } from 'next-intl/server';
 import { ArrowIcon } from '@/components/ui/icons';
-import { ButtonLink } from '@/components/ui/Button';
-import { Magnetic } from '@/components/ui/Magnetic';
-import { HeroCopy } from './HeroCopy';
-import { ShopWindow } from './ShopWindow';
+import { Link } from '@/i18n/navigation';
+import { Cover } from './Cover';
 
-/** Home hero: the pitch and two calls to action, beside the shop window. */
+/** Home hero: the cover, with the pitch and its two calls to action in the lower corner. */
 export async function Hero() {
-  const [t, usp, footer] = await Promise.all([getTranslations('hero'), getTranslations('usp'), getTranslations('footer')]);
-  const words = t('title').split(/\s+/);
+  const t = await getTranslations('hero');
+  // Each clause gets its own line, so the title always breaks at its comma.
+  const clauses = t('title').split(/(?<=[,،])\s+/);
 
   return (
-    <section>
-      <div className="wrap grid grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] items-center gap-[clamp(24px,5vw,72px)] pt-[clamp(28px,5vw,64px)] pb-[clamp(40px,6vw,80px)] max-[900px]:grid-cols-1">
-        <HeroCopy>
-          <p className="label-mono inline-flex items-center gap-2.5 text-muted before:size-2 before:rounded-full before:bg-accent before:content-['']">
-            {t('eyebrow')}
-          </p>
-          <h1 className="text-[clamp(2.8rem,6.2vw,5.8rem)] leading-[.96]">
-            {words.map((word, i) => (
-              <span key={`${word}-${i}`}>
-                {i > 0 ? ' ' : null}
-                <span data-word className="inline-block">
-                  {word}
-                </span>
-              </span>
-            ))}
-          </h1>
-          <p className="max-w-[46ch] text-[1.15rem] text-muted">{t('body')}</p>
-          <div className="flex flex-wrap gap-3">
-            <Magnetic>
-              <ButtonLink variant="primary" href="/#shop">
-                <span>{t('ctaShop')}</span>
-                <ArrowIcon className="size-[18px]" />
-              </ButtonLink>
-            </Magnetic>
-            <ButtonLink variant="stitch" href="/studio">
-              {t('ctaDesign')}
-            </ButtonLink>
-          </div>
-          <ul className="mt-1.5 flex flex-wrap gap-x-[22px] gap-y-2 p-0 text-[.9rem] text-muted">
-            {[usp('handmade'), usp('measured'), footer('payCod')].map((tick) => (
-              <li key={tick} className="inline-flex items-center gap-2 before:font-mono before:font-semibold before:text-accent before:content-['×']">
-                {tick}
-              </li>
-            ))}
-          </ul>
-        </HeroCopy>
-        <ShopWindow />
+    <Cover>
+      <p data-rise className="label-mono font-semibold">
+        {t('eyebrow')}
+      </p>
+      <h1 data-rise className="text-[clamp(1.9rem,2.9vw,3.1rem)] leading-[.98]">
+        {clauses.map((clause) => (
+          <span key={clause} className="block [text-wrap:balance]">
+            {clause}
+          </span>
+        ))}
+      </h1>
+      <div data-rise className="mt-1 flex flex-wrap items-center gap-x-5 gap-y-2">
+        <Link href="/#shop" className="inline-flex items-center gap-2.5 rounded-full bg-[var(--copy-ink)] px-6 py-3.5 text-[.95rem] font-semibold text-[var(--copy-stage)] no-underline transition-colors duration-500">
+          {t('ctaShop')}
+          <ArrowIcon className="size-[18px]" />
+        </Link>
+        <Link href="/studio" className="py-2 text-[.95rem] font-semibold text-inherit underline decoration-1 underline-offset-[6px]">
+          {t('ctaDesign')}
+        </Link>
       </div>
-    </section>
+    </Cover>
   );
 }

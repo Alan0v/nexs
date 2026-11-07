@@ -20,3 +20,8 @@ export function formatDate(value: string | Date, locale: LocaleCode): string {
     dateStyle: 'medium',
   }).format(new Date(value));
 }
+
+/** A short day-and-month range, such as "18–26 Nov", for estimates that are only ever days ahead. */
+export function formatDayRange(from: Date, to: Date, locale: LocaleCode): string {
+  return new Intl.DateTimeFormat(resolveIntlLocale(locale), { calendar: 'gregory', numberingSystem: 'latn', day: 'numeric', month: 'short' }).formatRange(from, to);
+}

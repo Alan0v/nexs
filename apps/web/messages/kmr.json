@@ -33,7 +33,9 @@
     "body": "Perçeyên çinînê li gorî mezinahî û rengê we tên çêkirin. Yekî ji kolleksiyonê hilbijêrin, an jî perçeya xwe heta girê dawîn dîzayn bikin.",
     "ctaShop": "Kolleksiyonê bikirin",
     "ctaDesign": "Ya xwe dîzayn bikin",
-    "chip": "Nexş · Kolleksiyon 01"
+    "chip": "Nexş · Kolleksiyon 01",
+    "previous": "Perçeya berê",
+    "next": "Perçeya din"
   },
   "categories": {
     "title": "Li gorî kategoriyê bikirin",
@@ -85,7 +87,15 @@
     "enlarge": "Wêneyî mezin bike",
     "picture": "Wêneyê {n}",
     "fullDetails": "Hemû hûrgilî",
-    "showIn": "Bi rengê {colour} nîşan bide"
+    "showIn": "Bi rengê {colour} nîşan bide",
+    "shownIn": "Bi rengê {colour} tê nîşandan",
+    "chooseSize": "Mezinahiyekê hilbijêre",
+    "chooseSizeFirst": "Pêşî mezinahiyekê hilbijêre",
+    "previousPicture": "Wêneyê berê",
+    "nextPicture": "Wêneyê din",
+    "arrives": "Digihîje deriyê te {range}",
+    "orderToday": "Îro siparîş bide",
+    "made": "Bi destan tê çêkirin"
   },
   "studio": {
     "eyebrow": "Stûdyoya taybet",

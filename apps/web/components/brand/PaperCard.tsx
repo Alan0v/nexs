@@ -3,7 +3,7 @@ import { cn } from '@/lib/cn';
 
 export type PaperTone = 'rose' | 'rose-light' | 'gold' | 'coal' | 'midnight' | 'snow';
 
-export const TONES: Record<PaperTone, string> = {
+const TONES: Record<PaperTone, string> = {
   rose: 'bg-rose text-coal',
   'rose-light': 'bg-rose-2 text-coal',
   gold: 'bg-gold text-coal',

@@ -36,6 +36,17 @@
 }
 /* ============================ END COLOR TOKENS ============================ */
 
+/* A card's controls follow what the shopper is holding, not only how wide the screen is. */
+@custom-variant touchy {
+  @media (hover: none) {
+    @slot;
+  }
+  @media (max-width: 640px) {
+    @slot;
+  }
+}
+@custom-variant mouse (@media (hover: hover) and (min-width: 641px));
+
 /* Motion */
 @theme {
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -345,17 +356,36 @@
   }
 }
 
-/* A band that loops without a seam: the track holds the same run twice and moves by exactly one. */
-@keyframes nx-ticker {
-  to {
-    translate: -50% 0;
+/* A line of type rising out of its own mask, for words that change in place. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes nx-line {
+    from {
+      translate: 0 105%;
+    }
+  }
+  .nx-line {
+    animation: nx-line 0.9s cubic-bezier(0.76, 0, 0.24, 1) both;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .nx-ticker {
-    animation: nx-ticker 60s linear infinite;
+
+/* A product picture under a mouse grows from the point the mouse is on, to show the stitches. */
+@media (hover: hover) and (pointer: fine) {
+  .nx-zoom img,
+  .nx-zoom svg {
+    transform-origin: var(--zx, 50%) var(--zy, 50%);
+    transition: scale 0.6s var(--ease-expo);
   }
-  .nx-ticker:hover {
-    animation-play-state: paused;
+  .nx-zoom:hover img,
+  .nx-zoom:hover svg {
+    scale: 2;
   }
+}
+
+/* While a dialog, drawer or sheet is open the page underneath stays put. The scrollbar keeps its
+   room either way, so the page does not shift sideways when it goes away. */
+html {
+  scrollbar-gutter: stable;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
 }

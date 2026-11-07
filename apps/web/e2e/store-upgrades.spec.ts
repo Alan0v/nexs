@@ -44,6 +44,7 @@ test('saved pieces count, list, persist across reload, and show an empty state',
   await expect(page.getByTestId('saved-empty')).toBeVisible();
 
   await page.goto('/en/shop');
+  await page.waitForLoadState('networkidle');
   await page.getByTestId('product-card').first().getByRole('button', { name: /^Save:/ }).click();
   await expect(page.getByTestId('saved-count')).toHaveText('1');
   await page.reload();
@@ -75,7 +76,8 @@ test('phone: the sticky buy bar appears after the Add to bag button and adds to 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/en/shop/bobble-cardigan');
   expect(await onScreen(page, 'sticky-buy')).toBe(false);
-  await page.getByRole('button', { name: 'Add to bag' }).first().scrollIntoViewIfNeeded();
+  await page.getByRole('group', { name: 'Size' }).getByRole('button', { name: 'M', exact: true }).click();
+  await page.getByTestId('add-to-bag').scrollIntoViewIfNeeded();
   await page.mouse.wheel(0, 900);
   await expect.poll(() => onScreen(page, 'sticky-buy')).toBe(true);
   await page.getByTestId('sticky-buy').getByRole('button').click();

@@ -6,7 +6,6 @@ import { Hero } from '@/components/features/home/Hero';
 import { ProcessSteps } from '@/components/features/home/ProcessSteps';
 import { RailStory } from '@/components/features/home/RailStory';
 import { StudioTeaser } from '@/components/features/home/StudioTeaser';
-import { Ticker } from '@/components/features/home/Ticker';
 import { UspStrip } from '@/components/features/home/UspStrip';
 import { YarnRail } from '@/components/features/home/YarnRail';
 import { ProductGrid } from '@/components/features/shop/ProductGrid';
@@ -22,7 +21,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   return (
     <>
       <Hero />
-      <Ticker />
       <div className="pt-[clamp(40px,6vw,80px)]">
         <CategoryRail />
       </div>

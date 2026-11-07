@@ -7,7 +7,7 @@ import { Spot } from '@/components/brand/Spot';
 import { ArrowIcon } from '@/components/ui/icons';
 import { useShop } from '@/components/features/shop/ShopProvider';
 import { Link } from '@/i18n/navigation';
-import { crochetReveal } from '@/lib/motion/crochet-reveal';
+import { maskReveal } from '@/lib/motion/mask-reveal';
 import { motionAllowed, useMotion } from '@/lib/motion/use-motion';
 import { inkFor } from '@/lib/shop/color';
 import { tileFor } from '@/lib/shop/category-tiles';
@@ -32,7 +32,7 @@ export function CategoryRail() {
 
   useMotion(
     () => {
-      if (root.current) crochetReveal(root.current, '[data-reveal]');
+      if (root.current) maskReveal(root.current, '[data-reveal]');
     },
     { scope: root },
   );

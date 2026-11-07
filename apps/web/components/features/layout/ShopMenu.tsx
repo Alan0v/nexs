@@ -12,7 +12,7 @@ import { useShopText } from '@/lib/shop/use-shop-text';
 import { cn } from '@/lib/cn';
 
 /** The "Shop" nav item and its mega menu: one tile per catalogue category plus the studio card. */
-export function ShopMenu({ itemClass }: { itemClass: string }) {
+export function ShopMenu() {
   const t = useTranslations();
   const { products, categories, yarnById } = useShop();
   const { text } = useShopText();
@@ -45,10 +45,15 @@ export function ShopMenu({ itemClass }: { itemClass: string }) {
 
   return (
     <div ref={root} onPointerEnter={hover(true)} onPointerLeave={hover(false)}>
-      <button type="button" aria-expanded={open} aria-controls="mega-menu" onClick={() => setOpen((v) => !v)} className={cn(itemClass, open && 'bg-sunk')}>
-        <span>{t('nav.shop')}</span>
-        <ChevronIcon className={cn('size-3.5 transition-transform duration-[250ms]', open && 'rotate-180')} />
-      </button>
+      {/* The word opens the shop; the arrow, or resting on the item with a mouse, shows the categories. */}
+      <div className={cn('inline-flex items-center rounded-full hover:bg-sunk', open && 'bg-sunk')}>
+        <Link href="/shop" onClick={() => setOpen(false)} data-testid="shop-link" className="rounded-s-full py-2.5 ps-3.5 pe-1 text-[.95rem] font-medium no-underline">
+          {t('nav.shop')}
+        </Link>
+        <button type="button" aria-label={t('nav.shop')} aria-expanded={open} aria-controls="mega-menu" onClick={() => setOpen((v) => !v)} className="inline-grid min-h-11 place-items-center rounded-e-full border-0 bg-transparent ps-1 pe-3">
+          <ChevronIcon className={cn('size-3.5 transition-transform duration-[250ms]', open && 'rotate-180')} />
+        </button>
+      </div>
       <div
         id="mega-menu"
         hidden={!open}

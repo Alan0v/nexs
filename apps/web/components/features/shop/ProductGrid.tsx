@@ -4,8 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import type { Product } from '@nexs/core';
 import { Spot } from '@/components/brand/Spot';
-import { Flip, gsap, useGSAP } from '@/lib/motion/gsap';
-import { crochetReveal } from '@/lib/motion/crochet-reveal';
+import { maskReveal } from '@/lib/motion/mask-reveal';
+import { endGridShuffle, shuffleGrid } from '@/lib/motion/grid-shuffle';
 import { motionAllowed, useMotion } from '@/lib/motion/use-motion';
 import { useShopText } from '@/lib/shop/use-shop-text';
 import { useListingStore } from '@/lib/stores/listing-store';
@@ -43,7 +43,7 @@ function useFilterAddress(active: boolean, category: string, colour: string) {
   }, [active, categories, category, colour]);
 }
 
-/** The filterable, sortable listing. Filtering and sorting reflow the cards with GSAP Flip. */
+/** The filterable, sortable listing. Its cards glide to their new places when they change. */
 export function ProductGrid({ title, as: Heading = 'h2', initialCategory = ALL, initialColour = ALL }: Props) {
   const t = useTranslations('listing');
   const { products, categories, currency, yarnById } = useShop();
@@ -52,7 +52,7 @@ export function ProductGrid({ title, as: Heading = 'h2', initialCategory = ALL, 
   const [colour, setColour] = useState(initialColour);
   const [sort, setSort] = useState<Sort>('featured');
   const grid = useRef<HTMLDivElement>(null);
-  const flipState = useRef<Flip.FlipState | null>(null);
+  const stage = useRef<HTMLDivElement>(null);
   useFilterAddress(Heading === 'h1', category, colour);
 
   const ordered = useMemo(() => {
@@ -72,9 +72,11 @@ export function ProductGrid({ title, as: Heading = 'h2', initialCategory = ALL, 
   const filtered = category !== ALL || colour !== ALL;
 
   const reflow = useCallback((change: () => void) => {
-    if (grid.current && motionAllowed()) flipState.current = Flip.getState(grid.current.querySelectorAll('[data-card]'));
-    change();
+    if (stage.current && motionAllowed()) shuffleGrid(stage.current, '[data-card]', change);
+    else change();
   }, []);
+
+  useEffect(() => endGridShuffle, []);
 
   const chooseCategory = useCallback((id: string) => reflow(() => setCategory(id)), [reflow]);
   const clear = () =>
@@ -91,26 +93,9 @@ export function ProductGrid({ title, as: Heading = 'h2', initialCategory = ALL, 
     [chooseCategory],
   );
 
-  useGSAP(
-    () => {
-      const state = flipState.current;
-      if (!state) return;
-      flipState.current = null;
-      Flip.from(state, {
-        duration: 0.6,
-        ease: 'power3.inOut',
-        scale: true,
-        absolute: true,
-        onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.5, delay: 0.15 }),
-        onLeave: (els) => gsap.to(els, { opacity: 0, scale: 0.9, duration: 0.3 }),
-      });
-    },
-    { dependencies: [category, colour, sort], scope: grid, revertOnUpdate: false },
-  );
-
   useMotion(
     () => {
-      if (grid.current) crochetReveal(grid.current, '[data-card]');
+      if (grid.current) maskReveal(grid.current, '[data-card]');
     },
     { scope: grid },
   );
@@ -178,16 +163,19 @@ export function ProductGrid({ title, as: Heading = 'h2', initialCategory = ALL, 
             </button>
           ) : null}
         </div>
+        {/* Holds the outgoing cards while the grid changes. */}
+        <div ref={stage} className="relative">
         {visibleCount === 0 ? (
           <div className="grid justify-items-center gap-3 py-12 text-center text-muted" data-testid="no-results">
             <Spot name="state-404" live className="w-36" />
             <p>{t('noMatch')}</p>
           </div>
         ) : null}
-        <div ref={grid} className="grid grid-cols-4 gap-x-5 gap-y-[34px] max-[1080px]:grid-cols-3 max-[640px]:grid-cols-2 max-[640px]:gap-x-3 max-[640px]:gap-y-6">
+        <div ref={grid} className="relative z-[1] grid grid-cols-4 gap-x-5 gap-y-[34px] max-[1080px]:grid-cols-3 max-[640px]:grid-cols-2 max-[640px]:gap-x-3 max-[640px]:gap-y-6">
           {ordered.map((product) => (
-            <ProductCard key={product.id} product={product} hidden={!matches(product)} />
+            <ProductCard key={product.id} product={product} hidden={!matches(product)} yarnId={colour === ALL ? undefined : colour} />
           ))}
+        </div>
         </div>
       </div>
     </section>

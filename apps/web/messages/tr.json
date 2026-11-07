@@ -33,7 +33,9 @@
     "body": "Bedeninize ve renginize göre sipariş üzerine üretilen tığ işi parçalar. Koleksiyondan bir parça seçin ya da son ilmeğine kadar kendi tasarımınızı yapın.",
     "ctaShop": "Koleksiyonu incele",
     "ctaDesign": "Kendi tasarımınızı yapın",
-    "chip": "Nexş · Koleksiyon 01"
+    "chip": "Nexş · Koleksiyon 01",
+    "previous": "Önceki parça",
+    "next": "Sonraki parça"
   },
   "categories": {
     "title": "Kategoriye göre alışveriş",
@@ -85,7 +87,15 @@
     "enlarge": "Resmi büyüt",
     "picture": "Resim {n}",
     "fullDetails": "Tüm detaylar",
-    "showIn": "{colour} renginde göster"
+    "showIn": "{colour} renginde göster",
+    "shownIn": "{colour} renkte gösteriliyor",
+    "chooseSize": "Beden seçin",
+    "chooseSizeFirst": "Önce bir beden seçin",
+    "previousPicture": "Önceki fotoğraf",
+    "nextPicture": "Sonraki fotoğraf",
+    "arrives": "Kapınızda: {range}",
+    "orderToday": "Bugün sipariş verin",
+    "made": "Elde örülür"
   },
   "studio": {
     "eyebrow": "Özel stüdyo",

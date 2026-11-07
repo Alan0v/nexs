@@ -30,7 +30,9 @@
     "body": "Crochet pieces made to order in your size and colour. Pick one from the drop, or design your own down to the last stitch.",
     "ctaShop": "Shop the drop",
     "ctaDesign": "Design your own",
-    "chip": "Nexş · Drop 01"
+    "chip": "Nexş · Drop 01",
+    "previous": "Previous piece",
+    "next": "Next piece"
   },
   "categories": {
     "title": "Shop by category",
@@ -82,7 +84,15 @@
     "enlarge": "Enlarge picture",
     "picture": "Picture {n}",
     "fullDetails": "Full details",
-    "showIn": "Show in {colour}"
+    "showIn": "Show in {colour}",
+    "shownIn": "Shown in {colour}",
+    "chooseSize": "Choose a size",
+    "chooseSizeFirst": "Choose a size first",
+    "previousPicture": "Previous picture",
+    "nextPicture": "Next picture",
+    "arrives": "At your door {range}",
+    "orderToday": "Order today",
+    "made": "Made by hand"
   },
   "studio": {
     "eyebrow": "Custom studio",
