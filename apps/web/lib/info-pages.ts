@@ -11,8 +11,6 @@ export type InfoPage = {
   title: string;
   description: string;
   lead: string;
-  /** Holds placeholder facts (times, rates, legal wording) the shop still has to confirm. */
-  draft?: boolean;
   sections: InfoSection[];
 };
 

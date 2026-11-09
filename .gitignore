@@ -20,3 +20,8 @@ graphify-out
 assets/flow
 assets/photos
 assets/videos
+
+# Credentials
+*service-account*.json
+*.pem
+*.key

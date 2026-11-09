@@ -3,7 +3,6 @@
     "title": "Our story",
     "description": "Nexş makes crochet clothing by hand, one stitch at a time.",
     "lead": "Nexş means pattern. Every piece we make starts as a grid of stitches and ends as something you can wear for years.",
-    "draft": true,
     "sections": [
       {
         "heading": "Made by hand",
@@ -23,6 +22,13 @@
         "heading": "Yours, stitch by stitch",
         "paragraphs": [
           "In the custom studio you can change every stitch of a piece: its colours, its texture, its size. We review every design, send you a price, and only start once you agree."
+        ]
+      },
+      {
+        "heading": "Patterns drawn with Claude",
+        "paragraphs": [
+          "The AI pattern designer in our custom studio will run on Claude, the AI model made by Anthropic, through the Claude API. You describe a pattern in your own words, Claude draws it as a grid of stitches in our yarns, and the studio checks that it can really be crocheted before you place it.",
+          "Until the Claude API is connected, the studio gives you a ready-made prompt to paste into the AI chat of your choice, and reads the pattern you paste back. Either way, we check every design again before we make it."
         ]
       }
     ]
@@ -90,7 +96,6 @@
     "title": "Delivery and returns",
     "description": "Where we deliver, what it costs, how long it takes and how returns work.",
     "lead": "We deliver to the Kurdistan Region of Iraq, Türkiye and internationally. Delivery has one flat price per region.",
-    "draft": true,
     "sections": [
       {
         "heading": "How long it takes",
@@ -119,11 +124,12 @@
     "title": "Questions",
     "description": "Answers to common questions about Nexş orders, custom pieces and delivery.",
     "lead": "If your question is not here, write to us. A person reads every message.",
-    "draft": true,
     "sections": [
       {
         "heading": "Is every piece really handmade?",
-        "paragraphs": ["Yes. Crochet cannot be made by machine, so every stitch of every piece is made by hand."]
+        "paragraphs": [
+          "Yes. Crochet cannot be made by machine, so every stitch of every piece is made by hand."
+        ]
       },
       {
         "heading": "How do I pay?",
@@ -133,7 +139,9 @@
       },
       {
         "heading": "Do I need an account?",
-        "paragraphs": ["No. You can order as a guest. After you order you get a private link where you can follow it."]
+        "paragraphs": [
+          "No. You can order as a guest. After you order you get a private link where you can follow it."
+        ]
       },
       {
         "heading": "How does a custom piece work?",
@@ -155,7 +163,9 @@
       },
       {
         "heading": "Why do two pieces of the same design look slightly different?",
-        "paragraphs": ["Because they are made by hand. Small differences in tension and colour are part of every handmade piece."]
+        "paragraphs": [
+          "Because they are made by hand. Small differences in tension and colour are part of every handmade piece."
+        ]
       }
     ]
   },
@@ -163,11 +173,12 @@
     "title": "Contact",
     "description": "How to reach Nexş.",
     "lead": "Questions about a piece, an order or a custom idea: we are happy to help. Please include your order or request number if you have one.",
-    "draft": true,
     "sections": [
       {
         "heading": "When we reply",
-        "paragraphs": ["We usually reply within one working day, in English, Kurdish, Arabic or Turkish."]
+        "paragraphs": [
+          "We usually reply within one working day, in English, Kurdish, Arabic or Turkish."
+        ]
       }
     ]
   },
@@ -175,7 +186,6 @@
     "title": "Privacy",
     "description": "What personal information Nexş collects and how it is used.",
     "lead": "We only collect what we need to make and deliver your order. We do not sell your information, show you ads or use tracking cookies.",
-    "draft": true,
     "sections": [
       {
         "heading": "What we collect",
@@ -194,7 +204,8 @@
       {
         "heading": "Who handles it",
         "paragraphs": [
-          "The site and its data are hosted by Google Firebase. Delivery partners receive the name, phone number and address they need to deliver your order. If you use the AI pattern designer with your own AI chat, what you type there is shared with that service under its own terms."
+          "The site and its data are hosted by Google Firebase. Delivery partners receive the name, phone number and address they need to deliver your order. If you use the AI pattern designer with your own AI chat, what you type there is shared with that service under its own terms.",
+          "Once the AI pattern designer runs on the Claude API, the pattern description you type will be sent to Anthropic to draw it. Your name and contact details are not sent with it."
         ]
       },
       {
@@ -215,7 +226,6 @@
     "title": "Terms of sale",
     "description": "The terms that apply when you order from Nexş.",
     "lead": "These terms apply to every order and custom request placed on this site.",
-    "draft": true,
     "sections": [
       {
         "heading": "Orders",
@@ -243,7 +253,9 @@
       },
       {
         "heading": "Returns and faults",
-        "paragraphs": ["Returns, damaged pieces and wrong pieces are handled as described on the delivery and returns page."]
+        "paragraphs": [
+          "Returns, damaged pieces and wrong pieces are handled as described on the delivery and returns page."
+        ]
       }
     ]
   }

@@ -68,11 +68,6 @@ export default async function InfoPageRoute({ params }: Props) {
         <div className="grid gap-4 max-[760px]:order-2">
           <h1 className="text-[clamp(2.2rem,5vw,3.8rem)] leading-none">{page.title}</h1>
           <p className="text-[clamp(1.05rem,1.6vw,1.25rem)] leading-relaxed text-muted">{page.lead}</p>
-          {page.draft && (
-            <p role="note" className="w-fit rounded-full bg-gold/25 px-4 py-1.5 text-[.85rem] font-medium" data-testid="info-draft">
-              {t('draft')}
-            </p>
-          )}
         </div>
         {VIDEO[name] ? (
           <LoopVideo name={VIDEO[name]} className="aspect-video w-full rounded-[20px] object-cover max-[760px]:order-1" />

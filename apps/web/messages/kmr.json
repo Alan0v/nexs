@@ -124,9 +124,8 @@
   },
   "footer": {
     "title": "Beşdarî kolleksiyona bê bibin",
-    "body": "Emaileke dema kolleksiyoneke nû vedibe. Tiştekî din tune.",
-    "email": "Navnîşana e-nameyê",
-    "cta": "Min agahdar bikin",
+    "body": "Li ser WhatsApp ji me re binivîsin, dema kolleksiyoneke nû vebe em ê we agahdar bikin.",
+    "cta": "Ji me re binivîsin",
     "shop": "Dikan",
     "help": "Alîkarî",
     "sizing": "Rêbera mezinahiyê",
@@ -139,13 +138,10 @@
     "payCod": "Nexd dema teslîmê",
     "payCard": "Kart",
     "payWhatsapp": "WhatsApp",
-    "concept": "Tenê konsept: tiştek nehat şandin.",
-    "legal": "© 2026 Nexş · Konsept, berhem û bihayên nimûne",
-    "draft": "Wergêr pêşnûme ne, ji bo kontrolkirina axaftvanên xwemalî",
+    "legal": "© 2026 Nexş · Batman, Tirkiye",
     "privacy": "Nepenî",
     "terms": "Şertên firotanê",
-    "legalNav": "Yasayî",
-    "prototype": "Prototîp"
+    "legalNav": "Yasayî"
   },
   "cart": {
     "title": "Selê we",
@@ -685,7 +681,6 @@
     }
   },
   "info": {
-    "draft": "Pêşnûme: tîma Nexş hîn divê van agahiyan piştrast bike.",
     "more": "Alîkariya zêdetir",
     "sizes": {
       "caption": "Pîvanên laş ji bo her mezinahiyê, bi santîmetre",
@@ -701,8 +696,8 @@
       "heading": "Ji me re binivîsin",
       "whatsapp": "WhatsApp",
       "email": "E-name",
-      "instagram": "Instagram",
-      "placeholder": "Ev agahiyên têkiliyê nimûne ne heta ku yên rast ên dikanê werin zêdekirin."
+      "location": "Cihê me",
+      "place": "Batman, Tirkiye"
     }
   },
   "notFound": {

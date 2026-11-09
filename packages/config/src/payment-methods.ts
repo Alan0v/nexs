@@ -11,7 +11,6 @@ export const paymentMethodSchema = z.object({
 });
 export type PaymentMethodConfig = z.infer<typeof paymentMethodSchema>;
 
-// PLACEHOLDER: which methods are live per region is a business decision.
 // `card` stays disabled until a provider is chosen (iyzico for TR; FIB/FastPay/ZainCash for IQ).
 export const paymentMethods: readonly PaymentMethodConfig[] = z.array(paymentMethodSchema).parse([
   { id: 'cash_on_delivery', enabled: true, regions: ['iraq-krg', 'turkey'] },

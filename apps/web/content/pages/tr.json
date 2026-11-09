@@ -3,7 +3,6 @@
     "title": "Hikayemiz",
     "description": "Nexş, tığ işi giysileri elle, ilmek ilmek üretir.",
     "lead": "Nexş, desen demek. Yaptığımız her parça bir ilmek şemasıyla başlar ve yıllarca giyebileceğiniz bir şeye dönüşür.",
-    "draft": true,
     "sections": [
       {
         "heading": "El yapımı",
@@ -23,6 +22,13 @@
         "heading": "Sizin, ilmek ilmek",
         "paragraphs": [
           "Özel stüdyoda bir parçanın her ilmeğini değiştirebilirsiniz: renklerini, dokusunu, bedenini. Her tasarımı inceler, size bir fiyat gönderir ve ancak siz kabul edince başlarız."
+        ]
+      },
+      {
+        "heading": "Claude ile çizilen desenler",
+        "paragraphs": [
+          "Özel tasarım stüdyomuzdaki yapay zekâ desen tasarımcısı, Anthropic'in yapay zekâ modeli Claude üzerinde, Claude API aracılığıyla çalışacak. Bir deseni kendi kelimelerinizle anlatırsınız, Claude onu iplerimizle ilmek ilmek çizer ve stüdyo, siz yerleştirmeden önce gerçekten tığ işiyle örülebileceğini kontrol eder.",
+          "Claude API bağlanana kadar stüdyo size, seçtiğiniz yapay zekâ sohbetine yapıştırmanız için hazır bir metin verir ve geri yapıştırdığınız deseni okur. Her iki durumda da her tasarımı üretmeden önce yeniden kontrol ederiz."
         ]
       }
     ]
@@ -90,7 +96,6 @@
     "title": "Teslimat ve iade",
     "description": "Nereye teslim ettiğimiz, ne kadar tuttuğu, ne kadar sürdüğü ve iadelerin nasıl işlediği.",
     "lead": "Irak'ın Kürdistan Bölgesi'ne, Türkiye'ye ve yurt dışına teslimat yapıyoruz. Teslimat ücreti her bölge için tek ve sabittir.",
-    "draft": true,
     "sections": [
       {
         "heading": "Ne kadar sürer",
@@ -119,7 +124,6 @@
     "title": "Sorular",
     "description": "Nexş siparişleri, özel parçalar ve teslimat hakkında sık sorulan soruların yanıtları.",
     "lead": "Sorunuz burada yoksa bize yazın. Her mesajı bir insan okur.",
-    "draft": true,
     "sections": [
       {
         "heading": "Her parça gerçekten el yapımı mı?",
@@ -169,7 +173,6 @@
     "title": "İletişim",
     "description": "Nexş'e nasıl ulaşılır.",
     "lead": "Bir parça, bir sipariş ya da özel bir fikir hakkındaki sorularınız için yardımcı olmaktan mutluluk duyarız. Varsa lütfen sipariş veya istek numaranızı ekleyin.",
-    "draft": true,
     "sections": [
       {
         "heading": "Ne zaman yanıt veririz",
@@ -183,7 +186,6 @@
     "title": "Gizlilik",
     "description": "Nexş'in hangi kişisel bilgileri topladığı ve nasıl kullandığı.",
     "lead": "Yalnızca siparişinizi üretmek ve teslim etmek için gerekenleri topluyoruz. Bilgilerinizi satmıyoruz, size reklam göstermiyoruz ve takip çerezleri kullanmıyoruz.",
-    "draft": true,
     "sections": [
       {
         "heading": "Ne topluyoruz",
@@ -202,7 +204,8 @@
       {
         "heading": "Bilgileri kim işler",
         "paragraphs": [
-          "Site ve verileri Google Firebase üzerinde barındırılır. Teslimat ortakları, siparişinizi teslim etmek için ihtiyaç duydukları ad, telefon numarası ve adresi alır. Yapay zekâ desen tasarımcısını kendi yapay zekâ sohbetinizle kullanırsanız, orada yazdıklarınız o hizmetle kendi koşulları çerçevesinde paylaşılır."
+          "Site ve verileri Google Firebase üzerinde barındırılır. Teslimat ortakları, siparişinizi teslim etmek için ihtiyaç duydukları ad, telefon numarası ve adresi alır. Yapay zekâ desen tasarımcısını kendi yapay zekâ sohbetinizle kullanırsanız, orada yazdıklarınız o hizmetle kendi koşulları çerçevesinde paylaşılır.",
+          "Desen tasarımcısı Claude API üzerinde çalışmaya başladığında, yazdığınız desen açıklaması çizilmesi için Anthropic'e gönderilecek; adınız ve iletişim bilgileriniz onunla birlikte gönderilmez."
         ]
       },
       {
@@ -223,7 +226,6 @@
     "title": "Satış koşulları",
     "description": "Nexş'ten sipariş verdiğinizde geçerli olan koşullar.",
     "lead": "Bu koşullar, bu sitede verilen her sipariş ve özel istek için geçerlidir.",
-    "draft": true,
     "sections": [
       {
         "heading": "Siparişler",

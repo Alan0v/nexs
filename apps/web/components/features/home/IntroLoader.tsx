@@ -9,8 +9,6 @@ import { introSettled } from '@/lib/motion/intro-bus';
 
 const SEEN_KEY = 'nexs-intro-seen';
 const CURTAIN_ID = 'nexs-curtain';
-/** While the film is being tuned it replays on every load, for the team too. Set to true to play it once a session. */
-const ONCE_A_SESSION = false;
 const SAFETY_MS = 6000;
 /** A slow connection should not hold the curtain for long: the page is usable before every image is. */
 const MAX_WAIT_MS = 2600;
@@ -35,7 +33,6 @@ function alreadySeen() {
 }
 
 function markSeen() {
-  if (!ONCE_A_SESSION) return;
   try {
     sessionStorage.setItem(SEEN_KEY, '1');
   } catch {

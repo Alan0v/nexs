@@ -124,9 +124,8 @@
   },
   "footer": {
     "title": "Sıradaki koleksiyondan haberdar olun",
-    "body": "Yeni bir koleksiyon açıldığında tek bir e-posta. Başka hiçbir şey.",
-    "email": "E-posta adresi",
-    "cta": "Bana haber verin",
+    "body": "Bize WhatsApp'tan yazın, yeni bir koleksiyon açıldığında size haber verelim.",
+    "cta": "Bize yazın",
     "shop": "Mağaza",
     "help": "Yardım",
     "sizing": "Beden rehberi",
@@ -139,13 +138,10 @@
     "payCod": "Kapıda ödeme",
     "payCard": "Kart",
     "payWhatsapp": "WhatsApp",
-    "concept": "Yalnızca konsept: hiçbir şey gönderilmedi.",
-    "legal": "© 2026 Nexş · Konsept, örnek ürünler ve fiyatlar",
-    "draft": "Çeviriler, ana dili konuşanlarca gözden geçirilmek üzere taslaktır",
+    "legal": "© 2026 Nexş · Batman, Türkiye",
     "privacy": "Gizlilik",
     "terms": "Satış koşulları",
-    "legalNav": "Yasal",
-    "prototype": "Prototip"
+    "legalNav": "Yasal"
   },
   "cart": {
     "title": "Sepetiniz",
@@ -685,7 +681,6 @@
     }
   },
   "info": {
-    "draft": "Taslak: Nexş ekibinin bu bilgileri hâlâ onaylaması gerekiyor.",
     "more": "Daha fazla yardım",
     "sizes": {
       "caption": "Her beden için vücut ölçüleri, santimetre cinsinden",
@@ -701,8 +696,8 @@
       "heading": "Bize yazın",
       "whatsapp": "WhatsApp",
       "email": "E-posta",
-      "instagram": "Instagram",
-      "placeholder": "Mağazanın gerçek iletişim bilgileri eklenene kadar bu bilgiler örnektir."
+      "location": "Konumumuz",
+      "place": "Batman, Türkiye"
     }
   },
   "notFound": {

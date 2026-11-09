@@ -121,9 +121,8 @@
   },
   "footer": {
     "title": "Join the next drop",
-    "body": "One email when a new drop opens. Nothing else.",
-    "email": "Email address",
-    "cta": "Notify me",
+    "body": "Message us on WhatsApp and we will tell you when a new drop opens.",
+    "cta": "Message us",
     "shop": "Shop",
     "help": "Help",
     "sizing": "Size guide",
@@ -136,13 +135,10 @@
     "payCod": "Cash on delivery",
     "payCard": "Card",
     "payWhatsapp": "WhatsApp",
-    "concept": "Concept only: nothing was sent.",
-    "legal": "© 2026 Nexş · Concept, sample products and prices",
-    "draft": "Translations are drafts for native review",
+    "legal": "© 2026 Nexş · Batman, Türkiye",
     "privacy": "Privacy",
     "terms": "Terms of sale",
-    "legalNav": "Legal",
-    "prototype": "Prototype"
+    "legalNav": "Legal"
   },
   "cart": {
     "title": "Your bag",
@@ -682,7 +678,6 @@
     }
   },
   "info": {
-    "draft": "Draft: the Nexş team still has to confirm these details.",
     "more": "More help",
     "sizes": {
       "caption": "Body measurements for each size, in centimetres",
@@ -698,8 +693,8 @@
       "heading": "Write to us",
       "whatsapp": "WhatsApp",
       "email": "Email",
-      "instagram": "Instagram",
-      "placeholder": "These contact details are placeholders until the shop's real ones are added."
+      "location": "Based in",
+      "place": "Batman, Türkiye"
     }
   },
   "notFound": {

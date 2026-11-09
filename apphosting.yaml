@@ -16,26 +16,7 @@ runConfig:
   concurrency: 80
 
 env:
-  # PLACEHOLDERS: replace with the real project values before deploying.
-  # NEXT_PUBLIC_* variables are needed at build time.
-  - variable: NEXT_PUBLIC_FIREBASE_API_KEY
-    value: placeholder
-    availability: [BUILD, RUNTIME]
-  - variable: NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
-    value: nexs-dev.firebaseapp.com
-    availability: [BUILD, RUNTIME]
-  - variable: NEXT_PUBLIC_FIREBASE_PROJECT_ID
-    value: nexs-dev
-    availability: [BUILD, RUNTIME]
-  - variable: NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
-    value: nexs-dev.appspot.com
-    availability: [BUILD, RUNTIME]
-  - variable: NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
-    value: '000000000000'
-    availability: [BUILD, RUNTIME]
-  - variable: NEXT_PUBLIC_FIREBASE_APP_ID
-    value: placeholder
-    availability: [BUILD, RUNTIME]
+  # The browser never talks to Firebase directly, so there is no public web config: only the server's.
   - variable: FIREBASE_PROJECT_ID
     value: nexs-a60f4
     availability: [RUNTIME]
@@ -43,7 +24,11 @@ env:
   - variable: NEXS_DATA
     value: firestore
     availability: [RUNTIME]
-  # Team preview: the AI designer in copy-and-paste mode (no API key, no cost).
+  # Lets search engines index the site.
+  - variable: NEXS_INDEXING
+    value: 'on'
+    availability: [BUILD, RUNTIME]
+  # The AI designer in copy-and-paste mode (no API key, no cost) until the Claude API is connected.
   - variable: NEXS_AI_PATTERNS
     value: external
     availability: [RUNTIME]

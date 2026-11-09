@@ -3,7 +3,6 @@
     "title": "Çîroka me",
     "description": "Nexş cilên krochet bi dest çêdike, gir bi gir.",
     "lead": "Nexş tê wateya sêwiran û şêwe. Her perçeya ku em çêdikin wekî tora girekan dest pê dike û dibe tiştekî ku hûn bi salan li xwe bikin.",
-    "draft": true,
     "sections": [
       {
         "heading": "Bi dest çêkirî",
@@ -23,6 +22,13 @@
         "heading": "Ya we, gir bi gir",
         "paragraphs": [
           "Di stûdyoya taybet de hûn dikarin her girê perçeyekê biguherînin: rengên wê, rûbera wê, mezinahiya wê. Em her sêwiranê dinirxînin, nirxekî ji we re dişînin û tenê piştî ku hûn razî bibin dest pê dikin."
+        ]
+      },
+      {
+        "heading": "Nexşên ku Claude xêz dike",
+        "paragraphs": [
+          "Sêwiranêrê nexşan ê bi zîrekiya çêkirî di stûdyoya me ya taybet de dê li ser Claude bixebite, modela zîrekiya çêkirî ya Anthropic, bi rêya Claude API. Hûn nexşekê bi gotinên xwe vedibêjin, Claude wê bi hiriyên me gir bi gir xêz dike, û stûdyo kontrol dike ku bi rastî bi kroşeyê dikare were çêkirin berî ku hûn wê bi cih bikin.",
+          "Heta ku Claude API were girêdan, stûdyo nivîsek amade dide we ku hûn di sohbeta zîrekiya çêkirî ya ku hûn hildibijêrin de bixin, û paşê nexşeya ku hûn vedigerînin dixwîne. Di her du rewşan de jî, em berî çêkirinê her sêwiranê dîsa kontrol dikin."
         ]
       }
     ]
@@ -90,7 +96,6 @@
     "title": "Şandin û vegerandin",
     "description": "Em ji bo kû dişînin, çiqas dike, çiqas dem digire û vegerandin çawa dixebite.",
     "lead": "Em li Herêma Kurdistanê ya Îraqê, Tirkiyê û derveyî welat dişînin. Şandin ji bo her herêmê yek bihayê rast e.",
-    "draft": true,
     "sections": [
       {
         "heading": "Çiqas dem digire",
@@ -119,11 +124,12 @@
     "title": "Pirs",
     "description": "Bersivên pirsên gelemperî li ser fermanên Nexş, perçeyên taybet û şandinê.",
     "lead": "Heke pirsa we li vir tune be, ji me re binivîsin. Mirovek her peyamê dixwîne.",
-    "draft": true,
     "sections": [
       {
         "heading": "Gelo her perçe bi rastî bi dest hatiye çêkirin?",
-        "paragraphs": ["Erê. Krochet bi makîneyê nayê çêkirin, ji ber vê her girê her perçeyê bi dest tê çêkirin."]
+        "paragraphs": [
+          "Erê. Krochet bi makîneyê nayê çêkirin, ji ber vê her girê her perçeyê bi dest tê çêkirin."
+        ]
       },
       {
         "heading": "Ez çawa bidim?",
@@ -133,7 +139,9 @@
       },
       {
         "heading": "Gelo hesab hewce ye?",
-        "paragraphs": ["Na. Hûn dikarin wekî mêvan ferman bidin. Piştî fermanê hûn girêdanek taybet distînin ku hûn fermana xwe pê bişopînin."]
+        "paragraphs": [
+          "Na. Hûn dikarin wekî mêvan ferman bidin. Piştî fermanê hûn girêdanek taybet distînin ku hûn fermana xwe pê bişopînin."
+        ]
       },
       {
         "heading": "Perçeyek taybet çawa dixebite?",
@@ -155,7 +163,9 @@
       },
       {
         "heading": "Çima du perçeyên heman sêwiranê hinekî cuda xuya dikin?",
-        "paragraphs": ["Ji ber ku bi dest têne çêkirin. Cudahiyên piçûk di tengî û rengan de beşek ji her perçeyeke destçêkirî ne."]
+        "paragraphs": [
+          "Ji ber ku bi dest têne çêkirin. Cudahiyên piçûk di tengî û rengan de beşek ji her perçeyeke destçêkirî ne."
+        ]
       }
     ]
   },
@@ -163,11 +173,12 @@
     "title": "Têkilî",
     "description": "Çawa bigihînin Nexş.",
     "lead": "Pirs li ser perçeyekê, fermanekê an ramanekî taybet: em kêfxweş dibin alîkariyê bikin. Heke hejmara fermana an daxwaza we hebe, ji kerema xwe wê binivîsin.",
-    "draft": true,
     "sections": [
       {
         "heading": "Kengî bersiv didin",
-        "paragraphs": ["Em bi gelemperî di nav yek rojê kar de bersiv didin, bi îngilîzî, kurdî, erebî an tirkî."]
+        "paragraphs": [
+          "Em bi gelemperî di nav yek rojê kar de bersiv didin, bi îngilîzî, kurdî, erebî an tirkî."
+        ]
       }
     ]
   },
@@ -175,7 +186,6 @@
     "title": "Nepenî",
     "description": "Nexş çi agahiyên kesane berhev dike û çawa wan bi kar tîne.",
     "lead": "Em tenê ya ku ji bo çêkirin û şandina fermana we hewce ye berhev dikin. Em agahiyên we nafroşin, reklamê nîşanî we nadin û çerezên şopandinê bi kar neynin.",
-    "draft": true,
     "sections": [
       {
         "heading": "Em çi berhev dikin",
@@ -194,7 +204,8 @@
       {
         "heading": "Kî bi wan re mijûl dibe",
         "paragraphs": [
-          "Malper û daneyên wê li ser Google Firebase têne cîh kirin. Hevkarên şandinê navê, hejmara telefonê û navnîşana ku ji bo teslîmkirina fermana we hewce ne distînin. Heke hûn sêwiranêrê nexşan ê bi zîrekiya çêkirî bi sohbeta xwe ya zîrekiya çêkirî bi kar bînin, ya ku hûn li wir dinivîsin li gorî şertên wê xizmetê tê parvekirin."
+          "Malper û daneyên wê li ser Google Firebase têne cîh kirin. Hevkarên şandinê navê, hejmara telefonê û navnîşana ku ji bo teslîmkirina fermana we hewce ne distînin. Heke hûn sêwiranêrê nexşan ê bi zîrekiya çêkirî bi sohbeta xwe ya zîrekiya çêkirî bi kar bînin, ya ku hûn li wir dinivîsin li gorî şertên wê xizmetê tê parvekirin.",
+          "Dema ku sêwiranêrê nexşan li ser Claude API bixebite, danasîna nexşeyê ya ku hûn dinivîsin dê ji bo xêzkirinê ji Anthropic re were şandin, bêyî nav û agahiyên we yên têkiliyê."
         ]
       },
       {
@@ -215,7 +226,6 @@
     "title": "Şertên firotanê",
     "description": "Şertên ku dema hûn ji Nexş ferman didin derbas dibin.",
     "lead": "Ev şert li ser her ferman û daxwazeke taybet a ku li vê malperê hatiye dayîn derbas dibin.",
-    "draft": true,
     "sections": [
       {
         "heading": "Ferman",
@@ -243,7 +253,9 @@
       },
       {
         "heading": "Vegerandin û kêmasî",
-        "paragraphs": ["Vegerandin, perçeyên zirardîtî û perçeyên şaş wekî di rûpela şandin û vegerandinê de hatiye ravekirin têne birêvebirin."]
+        "paragraphs": [
+          "Vegerandin, perçeyên zirardîtî û perçeyên şaş wekî di rûpela şandin û vegerandinê de hatiye ravekirin têne birêvebirin."
+        ]
       }
     ]
   }

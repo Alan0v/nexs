@@ -38,7 +38,6 @@ test('the footer leads to the help pages, which show config-backed tables', asyn
   const rates = page.getByTestId('delivery-rates');
   await expect(rates.locator('tbody tr')).toHaveCount(3);
   await expect(rates).toContainText('IQD');
-  await expect(page.getByTestId('info-draft')).toBeVisible();
 
   await page.getByRole('link', { name: 'Size guide' }).first().click();
   await expect(page.getByTestId('size-table').locator('tbody tr')).toHaveCount(5);

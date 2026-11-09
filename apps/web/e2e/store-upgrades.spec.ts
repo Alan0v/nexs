@@ -97,15 +97,6 @@ test('a home yarn leads to the shop filtered by that colour', async ({ page }) =
   await expect(page).toHaveURL(/\/en\/shop\?colour=rose/);
 });
 
-test('the prototype page shows all six videos and is linked from the footer', async ({ page }) => {
-  await page.goto('/en');
-  // A shopper reaches the footer after scrolling, by which time the page has finished starting up.
-  await page.waitForTimeout(2000);
-  await page.getByTestId('prototype-link').click();
-  await expect(page.getByTestId('prototype')).toBeVisible();
-  await expect(page.locator('video[data-loop]')).toHaveCount(6);
-});
-
 test('an unknown address shows the not-found video', async ({ page }) => {
   await page.goto('/en/this-page-does-not-exist');
   await expect(page.locator('video[data-loop="not-found"]')).toBeVisible();
