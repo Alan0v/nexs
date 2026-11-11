@@ -22,12 +22,12 @@ export function CheckoutView({ regionId }: { regionId: RegionId }) {
   if (!hydrated) return <p role="status" className="py-10 text-muted">{t('loading')}</p>;
   if (cart.lines.length === 0 && !placed) return <EmptyBag />;
 
-  const { quote, status } = state;
-  const orderable = status === 'ready' && !!quote && quote.lines.length > 0 && quote.unavailable.length === 0;
+  const { quote, status, refresh } = state;
+  const orderable = status === 'ready' && !!quote && quote.regionId === regionId && quote.lines.length > 0 && quote.unavailable.length === 0;
 
   return (
     <div className="grid grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] items-start gap-[clamp(24px,4vw,56px)] max-[900px]:grid-cols-1">
-      <CheckoutForm regionId={regionId} quote={quote} orderable={orderable} onPlaced={() => setPlaced(true)} />
+      <CheckoutForm regionId={regionId} quote={quote} orderable={orderable} onPlaced={() => setPlaced(true)} onRefreshQuote={refresh} />
       <OrderSummary state={state} />
     </div>
   );

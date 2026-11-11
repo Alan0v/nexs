@@ -50,14 +50,13 @@ export async function uploadReferenceAction(formData: FormData): Promise<UploadR
   ]);
   const fail = (message: string): UploadResult => ({ ok: false, message });
 
-  if (!(await rateLimits.take(`upload:${await clientAddress()}`, UPLOAD_LIMIT))) return fail(t('rateLimitedUpload'));
-
   const file = formData.get('file');
   if (!(file instanceof File)) return fail(e('generic'));
   // Checked before the body is read into memory; the service checks again on the bytes it gets.
   if (file.size > MAX_REFERENCE_BYTES) return fail(t('reference_too_large'));
 
   try {
+    if (!(await rateLimits.take(`upload:${await clientAddress()}`, UPLOAD_LIMIT))) return fail(t('rateLimitedUpload'));
     const reference = await customRequests.addReference(new Uint8Array(await file.arrayBuffer()));
     return { ok: true, reference };
   } catch (error) {
@@ -82,8 +81,6 @@ export async function submitCustomRequestAction(input: SubmitInput): Promise<Sub
   // A real shopper never sees this input. Say nothing useful to a bot that filled it in.
   if (typeof input.website === 'string' && input.website !== '') return fail(e('generic'));
 
-  if (!(await rateLimits.take(`request:${await clientAddress()}`, REQUEST_LIMIT))) return fail(t('rateLimitedSend'));
-
   const region = regionIdSchema.safeParse(input.regionId);
   if (!locale.success || !region.success) return fail(e('generic'));
 
@@ -91,6 +88,7 @@ export async function submitCustomRequestAction(input: SubmitInput): Promise<Sub
   const email = text(input.contact?.email).trim();
 
   try {
+    if (!(await rateLimits.take(`request:${await clientAddress()}`, REQUEST_LIMIT))) return fail(t('rateLimitedSend'));
     const request = await customRequests.submit({
       design: input.design,
       regionId: region.data,

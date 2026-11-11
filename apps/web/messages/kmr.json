@@ -4,14 +4,32 @@
   },
   "site": {
     "title": "Nexş",
-    "description": "Cilên krochet ên bi dest çêkirî."
+    "description": "Nexş platformeke teknolojiyê ya cilên krochet û çinînê yên taybet e ku bi stûdyoya CAD ya tora giran a parametrik û çêkirina li gorî pîvanan dixebite."
+  },
+  "seo": {
+    "home": {
+      "title": "Stûdyoya CAD ya Tora Giran û Cilên Krochet ên Destçêkirî",
+      "description": "Cilên krochet li gorî pîvanên xwe gir bi gir di stûdyoya CAD ya parametrik de sêwirînin, an jî perçeyên destçêkirî yên ji Batman, Tirkiyê bikirin."
+    },
+    "shop": {
+      "title": "Dikana Krochetê ya Li Gorî Fermanê",
+      "description": "Kardîgan, bluz, yelek, çanta û kumên destçêkirî bibînin ku li gorî fermanê tên çinîn, an her perçeyekî di stûdyoya tora giran de taybet bikin."
+    },
+    "studio": {
+      "title": "Stûdyoya CAD ya Tora Giran a Taybet",
+      "description": "Stûdyoya krochetê ya parametrik a înteraktîf: pîvanên laşê xwe binivîsin, gir û rîsan şane bi şane biguherînin, kontrolên çêkirinê bimeşînin û nirx bixwazin."
+    },
+    "saved": {
+      "title": "Perçeyên Tomarkirî",
+      "description": "Cilên krochet ên tomarkirî ku bi awayekî herêmî di geroka we de têne parastin."
+    }
   },
   "localeSwitcher": {
     "label": "Ziman"
   },
   "announce": {
     "one": "Her perçe li gorî fermanê bi destan tê çêkirin.",
-    "two": "Dema teslîmê bidin, bi kartê an jî bi WhatsApp.",
+    "two": "Li Îraq û Tirkiyê dema teslîmê bidin, an jî bi WhatsApp.",
     "three": "Perçeya xwe li stûdyoyê dîzayn bikin.",
     "label": "Daxuyanî"
   },
@@ -28,9 +46,9 @@
     "main": "Navîgasyona sereke"
   },
   "hero": {
-    "eyebrow": "Kolleksiyon 01 · Çinîna destçêkirî",
-    "title": "Destçêkirî, girê bi girê.",
-    "body": "Perçeyên çinînê li gorî mezinahî û rengê we tên çêkirin. Yekî ji kolleksiyonê hilbijêrin, an jî perçeya xwe heta girê dawîn dîzayn bikin.",
+    "eyebrow": "Stûdyoya CAD ya Giran · Li Gorî Fermanê",
+    "title": "Sêwirana CAD ya giran, bi dest tê çinîn.",
+    "body": "Perçeyên krochet ên li gorî pîvanên we tên amadekirin û şane bi şane di stûdyoya me de tên guhertin.",
     "ctaShop": "Kolleksiyonê bikirin",
     "ctaDesign": "Ya xwe dîzayn bikin",
     "chip": "Nexş · Kolleksiyon 01",
@@ -98,9 +116,9 @@
     "made": "Bi destan tê çêkirin"
   },
   "studio": {
-    "eyebrow": "Stûdyoya taybet",
+    "eyebrow": "Sêwirana CAD ya tora giran",
     "title": "Her girêyê biguherîne.",
-    "body": "Ji her perçeyekê an jî nexşeyeke vala dest pê bikin. Rîsê hilbijêrin, pîvanên xwe ji me re bişînin û nexşeyê heta girekî tenê biguherînin. Em bi destan çêdikin.",
+    "body": "Torekê cilê ji pîvanên xwe çêbike, gir û rîsan şane bi şane bi kontrolên çêkirinê yên zindî biguherîne, û nexşeya xwe ji bo çinînê bişîne.",
     "cta": "Stûdyoyê vekin",
     "hint": "Ji bo guhertina rengê girêyan, li ser pulover bikişînin.",
     "reset": "Ji nû ve saz bike",
@@ -119,12 +137,12 @@
   "usp": {
     "handmade": "Li gorî fermanê, bi destan çêkirî",
     "measured": "Li gorî pîvanên we hatiye çêkirin",
-    "payment": "Dema teslîmê, bi kartê an jî WhatsApp",
+    "payment": "Dema teslîmê an jî WhatsApp",
     "delivery": "Şandin li Îraqê, Tirkiyê û derveyî welat"
   },
   "footer": {
     "title": "Beşdarî kolleksiyona bê bibin",
-    "body": "Li ser WhatsApp ji me re binivîsin, dema kolleksiyoneke nû vebe em ê we agahdar bikin.",
+    "body": "Ji bo nûçeyên kolleksiyonên nû, fermanên stûdyoya taybet an alîkariyê li ser WhatsApp ji me re binivîsin.",
     "cta": "Ji me re binivîsin",
     "shop": "Dikan",
     "help": "Alîkarî",
@@ -138,7 +156,7 @@
     "payCod": "Nexd dema teslîmê",
     "payCard": "Kart",
     "payWhatsapp": "WhatsApp",
-    "legal": "© 2026 Nexş · Batman, Tirkiye",
+    "legal": "© 2026 Nexş · Çinîna Taybet û CAD ya Giran · Batman, Tirkiye",
     "privacy": "Nepenî",
     "terms": "Şertên firotanê",
     "legalNav": "Yasayî"
@@ -279,11 +297,11 @@
     "price_missing": "Perçeyek di selê we de li herêma we nayê firotin. Wê rakin û dîsa biceribînin.",
     "summary": "Ji kerema xwe van qadan rast bikin",
     "fields": {
-      "name": "Navê xwe yê temam binivîsin.",
+      "name": "Navê xwe yê temam binivîsin (2 heta 80 tîp).",
       "phone": "Hejmareke telefonê ya ji bo herêma şandinê derbasdar binivîsin.",
       "email": "E-nameyeke derbasdar binivîsin an jî vala bihêlin.",
-      "city": "Bajarê xwe binivîsin.",
-      "address": "Navnîşana xwe ya temam binivîsin.",
+      "city": "Bajarê xwe binivîsin (2 heta 60 tîp).",
+      "address": "Navnîşana xwe ya temam binivîsin (3 heta 160 tîp).",
       "notes": "Têbiniyên şandinê heta 300 tîp dikarin bin."
     }
   },
@@ -635,49 +653,17 @@
     "discarded": "Nexş hat avêtin.",
     "recent": "Sêwiranên dawî",
     "disclosure": "Ji ravekirina we bi zîrekiya çêkirî hatiye sêwirandin. Dikan her sêwiranê berî çêkirinê kontrol dike.",
+    "warning": {
+      "title": "API ya Claude ya nexşan ne girêdayî ye",
+      "body": "Çêkirina nexşan bi zîrekiya çêkirî heta ku mifteya Claude API were sazkirin rawestiyaye. Kopîkirina fermanên derveyî hatiye rakirin; hemû amûrên destî yên CAD ya tora giran û mohrên amade hîn jî berdest in."
+    },
     "errors": {
       "promptInvalid": "Nexşa xwe di navbera 3 û {max} tîpan de rave bikin.",
-      "disabled": "Sêwiranêrê nexşan niha ne berdest e.",
+      "disabled": "Çêkirina nexşan bi zîrekiya çêkirî niha rawestiyaye ji ber ku Claude API hê nehatiye girêdan.",
       "declined": "Em nikarin vê sêwiran bikin. Bi awayekî din rave bikin. Em logo û sêwiranên marqeyê çênakin.",
       "failed": "Me nikaribû vê nexşê sêwirîne. Ji kerema xwe dîsa biceribînin.",
       "rateLimited": "Ji vê girêdanê gelek daxwazên nexşê hatin. Ji kerema xwe çend hûrdeman bisekinin û dîsa biceribînin.",
       "dailyCap": "Sêwiranêrê nexşan îro gihîşt sînorê xwe. Ji kerema xwe sibê dîsa biceribînin."
-    },
-    "external": {
-      "intro": "Nexşekê rave bikin, fermana ku em amade dikin di her sohbeta zîrekiya çêkirî ya ku bi kar tînin de kopî bikin, paşê bersiva wê li vir pêve bikin. Em wê dikin gir da ku hûn wê wekî mohrê li ser perçeya xwe deynin.",
-      "steps": {
-        "describe": "Ravekirin",
-        "copy": "Fermanê kopî bikin",
-        "paste": "Bersivê pêve bikin"
-      },
-      "createPrompt": "Fermanê çêbike",
-      "copyHelp": "Wê di her sohbeta zîrekiya çêkirî ya ku bi kar tînin de pêve bikin, wekî Claude, ChatGPT an Gemini.",
-      "promptBoxLabel": "Ferman ji bo zîrekiya çêkirî",
-      "copyPrompt": "Fermanê kopî bike",
-      "copied": "Ferman hat kopîkirin.",
-      "copyManual": "Me nikaribû bixwe kopî bikira. Nivîs hatiye hilbijartin: ji bo kopîkirinê Ctrl+C bikirtînin.",
-      "replyLabel": "Bersiva zîrekiya çêkirî",
-      "replyHint": "Tevahiya bersivê pêve bikin. Nivîsa sohbetê li dora nexşê pirsgirêk nîne.",
-      "readReply": "Bersivê bixwîne",
-      "startAgain": "Ji nû ve dest pê bike",
-      "replyEmpty": "Pêşî bersiva zîrekiya çêkirî pêve bikin.",
-      "replyRead": "Bersiv hat xwendin: {name}.",
-      "problemTitle": "Me nikaribû vê bersivê bi kar bîne.",
-      "problemNext": "Rastkirinê kopî bikin, di heman sohbetê de pêve bikin, paşê bersiva nû li vir pêve bikin.",
-      "copyFix": "Rastkirinê ji bo zîrekiya çêkirî kopî bike",
-      "fixLabel": "Rastkirin ji bo zîrekiya çêkirî",
-      "fixCopied": "Rastkirin hat kopîkirin.",
-      "problems": {
-        "no_json": "Me di vê bersivê de nexşek nedît. Ji zîrekiya çêkirî bixwazin ku tenê bi JSON bersiv bide.",
-        "bad_format": "Bersiv ne di formata ku em hewce dikin de ye. Ji wê bixwazin ku formata di fermanê de tam bişopîne.",
-        "too_big": "Nexş pir mezin e. Nexşeke piçûktir bixwazin, herî zêde {max} rêz û {max} gir fireh.",
-        "ragged_rows": "Hemû rêz ne yek dirêjî ne, ji ber vê nexş rast nayê hev.",
-        "duplicate_symbol": "Heman tîp di kilîtê de ji bo du girên cuda hatiye bikaranîn.",
-        "unknown_symbol": "Tîpek di nexşê de heye ku di kilîtê de nehatiye ravekirin.",
-        "unknown_yarn": "Nexş rîsekî bi kar tîne ku ya me tune. Ji wê bixwazin ku tenê rîsên di fermanê de bi kar bîne.",
-        "empty": "Di nexşê de tu gir tune, tenê valahî heye."
-      },
-      "disclosure": "Ji aliyê zîrekiya çêkirî ya ku we hilbijartiye ve, ji ravekirina we hatiye sêwirandin. Dikan her sêwiranê berî çêkirinê kontrol dike."
     }
   },
   "info": {

@@ -3,6 +3,8 @@ import { motifFromText, textMotifJsonSchema, textMotifSchema } from '@nexs/stitc
 import type { PatternGenerator, PatternOutcome, PatternRequest } from '../ports';
 import { PATTERN_INSTRUCTIONS, patternRequestMessage } from '../services/pattern-prompt';
 
+declare const process: { env?: Record<string, string | undefined> } | undefined;
+
 /** The SDK surface this adapter uses, so tests can pass a stand-in. */
 type MessagesClient = Pick<Anthropic, 'beta'>;
 
@@ -21,6 +23,9 @@ export class ClaudePatternGenerator implements PatternGenerator {
   }
 
   async generate(request: PatternRequest): Promise<PatternOutcome> {
+    if (!this.client && !(typeof process !== 'undefined' && process.env?.ANTHROPIC_API_KEY?.trim())) {
+      return { kind: 'failed' };
+    }
     const yarnIds = request.yarns.map((y) => y.id);
 
     let response: Anthropic.Beta.BetaMessage;

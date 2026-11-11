@@ -1,42 +1,43 @@
 {
   "about": {
     "title": "Hikayemiz",
-    "description": "Nexş, tığ işi giysileri elle, ilmek ilmek üretir.",
-    "lead": "Nexş, desen demek. Yaptığımız her parça bir ilmek şemasıyla başlar ve yıllarca giyebileceğiniz bir şeye dönüşür.",
+    "description": "Nexş, Batman, Türkiye merkezli olarak parametrik ilmek ızgarası CAD yazılımı ve ölçüye özel el yapımı tığ işi giysiler geliştirip üretir.",
+    "lead": "Nexş, desen demek. Özgün ilmek ızgarası CAD yazılımımızı kişiye özel el işçiliğiyle birleştirerek her giysiyi doğrulanmış dijital geometriyle başlatıp yıllarca giyilecek bir parçaya dönüştürüyoruz.",
+    "closingImageAlt": "El yapımı bir Nexş giysisini ilmek ilmek ören usta eller.",
     "sections": [
       {
-        "heading": "El yapımı",
+        "heading": "Triko ve tığ işi teknolojisi girişimi",
         "paragraphs": [
-          "Her parça baştan sona elle örülür. Tığ işi ilmeği hiçbir makine yapamaz; bu yüzden her kazak, bluz ve çanta, onu yapan kişinin saatlerini taşır.",
-          "Aynı modelin iki parçası arasındaki küçük farkların normal olmasının nedeni de bu. Bunlar elin izidir, kusur değil."
+          "Batman, Türkiye merkezli (nexs.studio) Nexş, Irak'ın Kürdistan Bölgesi'ne, Türkiye'ye ve dünyanın dört bir yanına hizmet verir. Hiçbir makine gerçek bir tığ işi ilmeğini üretemez; bu yüzden her bitmiş giysi, tığ işi üretimi için özel geliştirilmiş yazılımlarla desteklenen usta ellerin emeğidir.",
+          "Büyük sezonluk stoklar üretmek yerine parçaları küçük seriler halinde siparişe özel üretiyoruz; böylece alıcısı olmayan hiçbir ürün yapılmıyor."
         ]
       },
       {
-        "heading": "Bilerek yavaş",
+        "heading": "Parametrik ilmek ızgarası CAD (@nexs/stitch)",
         "paragraphs": [
-          "Büyük sezonlar yerine küçük koleksiyonlar üretiyoruz. Birçok parça siparişe özel yapılır; böylece kimsenin istemediği bir şey üretilmez.",
-          "İyi yıkanan, giydikçe yumuşayan iplikler seçiyoruz ve uzun ömürlü olsunlar diye nasıl bakacağınızı anlatıyoruz."
+          "Nexş'teki her giysinin arkasında ilmek ızgarası veri modelimiz bulunur. Özel stüdyoda vücut ölçüleriniz doğrudan orantılı giysi panellerine — ön, arka, kollar ve kenar şeritleri — derlenir; burada her ilmeği ve iplik rengini hücre hücre düzenleyebilirsiniz.",
+          "İstek gönderilmeden önce stüdyo otomatik üretim uygunluk kontrolleri çalıştırır (sıra başına aşırı renk değişimi, dengesiz ilmek yükseklikleri, tekil ilmekler ve pürüzlü birleşim kenarları gibi durumları işaretler) ve ustalarımız için kesin SVG üretim şemaları oluşturur."
         ]
       },
       {
-        "heading": "Sizin, ilmek ilmek",
+        "heading": "Yapay zekâ desen modülü (entegrasyon aşamasında)",
         "paragraphs": [
-          "Özel stüdyoda bir parçanın her ilmeğini değiştirebilirsiniz: renklerini, dokusunu, bedenini. Her tasarımı inceler, size bir fiyat gönderir ve ancak siz kabul edince başlarız."
+          "Stüdyomuz, katı JSON şeması ilmek doğrulaması ve Anthropic'in Claude API'si etrafında tasarlanmış bir yapay zekâ motif oluşturucu içerir. API kimlik bilgileri tamamlanana kadar canlı yapay zekâ desen üretimi stüdyoda açık bir durum uyarısıyla geçici olarak duraklatılmıştır; harici üçüncü taraf sohbet istemleri kullanılmamaktadır.",
+          "Canlı yapay zekâ üretimi duraklatılmışken fırça, doldurma, ayna, renk değiştirme, ölçüye göre boyutlandırma ve yerleşik motif damgaları dahil tüm manuel ilmek ızgarası CAD araçları aktiftir."
         ]
       },
       {
-        "heading": "Claude ile çizilen desenler",
+        "heading": "Ekip ve iletişim",
         "paragraphs": [
-          "Özel tasarım stüdyomuzdaki yapay zekâ desen tasarımcısı, Anthropic'in yapay zekâ modeli Claude üzerinde, Claude API aracılığıyla çalışacak. Bir deseni kendi kelimelerinizle anlatırsınız, Claude onu iplerimizle ilmek ilmek çizer ve stüdyo, siz yerleştirmeden önce gerçekten tığ işiyle örülebileceğini kontrol eder.",
-          "Claude API bağlanana kadar stüdyo size, seçtiğiniz yapay zekâ sohbetine yapıştırmanız için hazır bir metin verir ve geri yapıştırdığınız deseni okur. Her iki durumda da her tasarımı üretmeden önce yeniden kontrol ederiz."
+          "Nexş; Batman, Türkiye'deki ürün, yazılım ve üretim ekibimiz tarafından yönetilmektedir. Özel stüdyo siparişleri, teknik ve ticari iş birlikleri veya sipariş desteği için dev@nexs.studio adresinden ya da WhatsApp üzerinden bize ulaşabilirsiniz."
         ]
       }
     ]
   },
   "size-guide": {
     "title": "Beden rehberi",
-    "description": "Her Nexş bedeni için vücut ölçüleri, santimetre cinsinden.",
-    "lead": "Bedenlerimiz giysi ölçülerine değil, vücut ölçülerine göre belirlenir. Önce kendinizi ölçün, sonra göğüs ölçünüze en yakın bedeni seçin.",
+    "description": "Standart Nexş tığ işi bedenleri için santimetre cinsinden vücut ölçüleri tablosu ve özel stüdyoda kişiye özel ölçü siparişi rehberi.",
+    "lead": "Bedenlerimiz düz giysi ölçülerine değil vücut ölçülerine göre belirlenir. Kendinizi dikkatlice ölçüp en yakın bedeni seçin ya da özel stüdyoya tam ölçülerinizi girin.",
     "sections": [
       {
         "heading": "Nasıl ölçülür",
@@ -50,15 +51,16 @@
       {
         "heading": "İki beden arasında mısınız?",
         "paragraphs": [
-          "Tığ işi, örme giysilere göre daha az esner. Rahat bir kalıp için büyük bedeni, daha vücuda oturan bir kalıp için küçük bedeni seçin. Ya da parçanın sizin ölçülerinize göre yapıldığı özel stüdyoyu kullanın."
+          "Tığ işi, standart örme giysilere göre daha az esner. Rahat bir kalıp için büyük bedeni, daha vücuda oturan bir kalıp için küçük bedeni seçin. Dilerseniz tam ölçülerinize göre desen derlemek için özel stüdyoyu açın."
         ]
       }
     ]
   },
   "care": {
     "title": "Tığ işi bakımı",
-    "description": "El yapımı tığ işini uzun ömürlü kılmak için nasıl yıkanır, kurutulur ve saklanır.",
+    "description": "El yapımı pamuk ve merinos tığ işi giysilerinizi uzun ömürlü kılmak için soğuk elde yıkama, düz kurutma, katlama ve saklama rehberi.",
     "lead": "El yapımı tığ işi, nazik davranılırsa yıllarca dayanır. Önce parçanızın bakım etiketine bakın; aşağıdakiler genel kurallardır.",
+    "imageAlt": "Nexş tığ işi giysiler için hazırlanmış doğal pamuk ve merinos iplik yumakları.",
     "sections": [
       {
         "heading": "Yıkama",
@@ -71,7 +73,7 @@
       {
         "heading": "Kurutma",
         "items": [
-          "Suyunun çoğunu almak için parçayı bir havlunun içinde sarın.",
+          "Fazla suyunu almak için parçayı temiz bir havlunun içinde rulo yapıp bastırın.",
           "Kuru bir havlunun üzerine düz serip şeklini hafifçe düzeltin.",
           "Doğrudan güneşten ve radyatörden uzak tutun, kurutma makinesini asla kullanmayın."
         ]
@@ -81,180 +83,209 @@
         "items": [
           "Tığ işini katlayın, asmayın. Asmak, ilmekleri zamanla uzatır.",
           "Temiz ve kuru saklayın; güveleri uzak tutmak için sedir ya da lavanta koyun.",
-          "Giydikçe oluşan küçük lif topakları (boncuklanma) normaldir ve kumaş tarağıyla temizlenebilir."
+          "Giydikçe oluşan hafif lif boncuklanması normaldir ve kumaş tarağıyla nazikçe temizlenebilir."
         ]
       },
       {
         "heading": "Çekilmiş ilmek",
         "paragraphs": [
-          "Gevşemiş bir ilmeği kesmeyin. İçeriden usulca yerine yerleştirin ya da bize ulaşın, yardım edelim."
+          "Gevşemiş bir ilmeği kesmeyin. İçeriden usulca yerine yerleştirin ya da dev@nexs.studio adresinden bize ulaşın, yardım edelim."
         ]
       }
     ]
   },
   "delivery": {
     "title": "Teslimat ve iade",
-    "description": "Nereye teslim ettiğimiz, ne kadar tuttuğu, ne kadar sürdüğü ve iadelerin nasıl işlediği.",
-    "lead": "Irak'ın Kürdistan Bölgesi'ne, Türkiye'ye ve yurt dışına teslimat yapıyoruz. Teslimat ücreti her bölge için tek ve sabittir.",
+    "description": "Nexş'in 7–14 günlük el işçiliği üretim süreleri, Irak, Türkiye ve yurt dışına sabit kargo ücretleri, gümrük kuralları ve iade politikası.",
+    "lead": "Parçaları siparişe özel üretiyor ve Irak'ın Kürdistan Bölgesi'ne, Türkiye'ye ve yurt dışına bölge başına tek sabit kargo ücretiyle teslim ediyoruz.",
+    "closingImageAlt": "Bölgesel veya uluslararası gönderime hazır paketlenmiş bir Nexş siparişi.",
     "sections": [
       {
-        "heading": "Ne kadar sürer",
+        "heading": "Üretim ve teslimat süreleri",
         "items": [
-          "Hazır parçalar 2 ila 4 iş günü içinde stüdyomuzdan çıkar.",
-          "Siparişe özel parçaların gönderilmeden önce yapılması 1 ila 3 hafta sürer.",
-          "Özel stüdyo parçaları daha uzun sürer; süreyi fiyatla birlikte size bildiririz."
+          "Siparişe özel parçaların gönderilmeden önce el işçiliğiyle üretilmesi 7 ila 14 gün (1 ila 2 hafta) sürer.",
+          "Özel stüdyo siparişlerinin süresi ilmek yoğunluğuna göre değişir; kesin üretim süresi üretime başlanmadan önce fiyat teklifinizle birlikte bildirilir.",
+          "Kargoya verildikten sonra tahmini ulaşım süresi Irak Kürdistan Bölgesi'ne 2 ila 4 gün, Türkiye içine 3 ila 6 gün, yurt dışına 7 ila 14 gündür."
+        ]
+      },
+      {
+        "heading": "Kargo firmaları ve gümrük",
+        "paragraphs": [
+          "Türkiye ve Irak Kürdistan Bölgesi içindeki siparişler bölgesel kargo ortaklarıyla, yurt dışı siparişler ise takipli uluslararası kargo ile gönderilir.",
+          "Türkiye dışındaki gönderimlerde varış ülkesi tarafından uygulanabilecek yerel gümrük vergileri, KDV veya gümrükleme masrafları alıcıya aittir."
         ]
       },
       {
         "heading": "İadeler",
         "paragraphs": [
-          "Hazır parçalar, giyilmemiş, yıkanmamış ve orijinal ambalajındaysa teslimattan sonra 14 gün içinde iade edilebilir. Önce bize ulaşın, nasıl geri göndereceğinizi anlatalım.",
-          "Siparişe özel ve özel tasarım parçalar size özel yapıldığı için, hasarlı gelmedilerse ya da siparişinizden farklı değillerse iade edilemez."
+          "Standart hazır parçalar, giyilmemiş, yıkanmamış ve orijinal ambalajındaysa teslimattan sonra 14 gün içinde iade edilebilir. İade talimatları için önce dev@nexs.studio adresinden bize ulaşın.",
+          "Siparişe özel ve özel stüdyo parçaları sizin seçiminize ve ölçülerinize göre üretildiği için, hasarlı gelmedikçe veya onayladığınız tasarımdan belirgin biçimde farklı olmadıkça iade edilemez."
         ]
       },
       {
         "heading": "Hasarlı ya da yanlış parça",
         "paragraphs": [
-          "Bir şey hasarlı gelirse ya da sipariş ettiğiniz şey değilse, teslimattan sonraki 7 gün içinde sipariş numaranız ve bir fotoğrafla bize ulaşın. Onarır, yeniden yapar ya da ücretini iade ederiz."
+          "Bir parça hasarlı gelirse ya da siparişinizle uyuşmuyorsa, teslimattan sonraki 7 gün içinde sipariş numaranız ve net bir fotoğrafla bize ulaşın. Onarır, yeniden örer veya ücretini iade ederiz."
         ]
       }
     ]
   },
   "faq": {
     "title": "Sorular",
-    "description": "Nexş siparişleri, özel parçalar ve teslimat hakkında sık sorulan soruların yanıtları.",
-    "lead": "Sorunuz burada yoksa bize yazın. Her mesajı bir insan okur.",
+    "description": "Nexş el yapımı tığ işi giysiler, ilmek ızgarası CAD stüdyosu, misafir sipariş takibi, ödeme yöntemleri ve teslimat hakkında yanıtlar.",
+    "lead": "Sorunuz burada yer almıyorsa dev@nexs.studio adresine yazın veya WhatsApp'tan mesaj gönderin.",
     "sections": [
       {
         "heading": "Her parça gerçekten el yapımı mı?",
         "paragraphs": [
-          "Evet. Tığ işi makineyle yapılamaz; bu yüzden her parçanın her ilmeği elle örülür."
+          "Evet. Tığ işi ilmekleri endüstriyel örgü makineleriyle yapılamaz; bu yüzden her parçanın her ilmeği doğrulanmış ilmek şemalarına göre elle örülür."
         ]
       },
       {
         "heading": "Nasıl ödeme yaparım?",
         "paragraphs": [
-          "Kürdistan Bölgesi'nde ve Türkiye'de siparişiniz geldiğinde nakit ödeyebilirsiniz (kapıda ödeme). Ödemeyi bizimle WhatsApp üzerinden de ayarlayabilirsiniz. Kartla ödeme yakında geliyor."
+          "Irak Kürdistan Bölgesi'nde ve Türkiye'de kapıda nakit ödeme yapabilir veya WhatsApp üzerinden ödeme ayarlayabilirsiniz. Yurt dışı siparişleri WhatsApp üzerinden onaylanıp düzenlenir. Çevrimiçi kartla ödeme gelecekteki bir güncelleme için planlanmaktadır."
         ]
       },
       {
         "heading": "Hesap açmam gerekiyor mu?",
         "paragraphs": [
-          "Hayır. Misafir olarak sipariş verebilirsiniz. Sipariş verdikten sonra, siparişi takip edebileceğiniz özel bir bağlantı alırsınız."
+          "Hayır. Ödeme ve özel stüdyo istekleri tamamen misafir olarak çalışır; hesap veya oturum açma gerekmez. Gönderdikten sonra üretimi ve teslimatı takip edebileceğiniz özel, belirteçli bir bağlantı alırsınız."
         ]
       },
       {
-        "heading": "Özel bir parça nasıl yapılır?",
+        "heading": "Özel ilmek stüdyosu nasıl çalışır?",
         "paragraphs": [
-          "Özel stüdyoyu açın, bir parça ve bedeninizi seçin, istediğiniz ilmeği değiştirin. Fotoğraf ve not ekleyip gönderin. Tasarımı inceler, size bir fiyat ve süre bildiririz; siz kabul edince başlarız."
+          "Boş bir giysi şablonu veya mağazadan bir parça seçin, vücut ölçülerinizi girin, ilmek türlerini ve iplik renklerini hücre hücre düzenleyin ve isterseniz ilham fotoğrafları ekleyin. Şemayı inceler, fiyat ve üretim süresiyle yanıt veririz; siz kabul edince üretime başlarız."
         ]
       },
       {
         "heading": "Yapay zekâ desen tasarımcısı nedir?",
         "paragraphs": [
-          "Stüdyoda bir deseni kelimelerle anlatıp bir yapay zekânın onu bizim ipliklerimizle çizmesini sağlayabilirsiniz. Stüdyo deseni siz vermeden önce kontrol eder, biz de örmeden önce yeniden kontrol ederiz."
+          "Stüdyomuz, ilmek ızgarası doğrulamasıyla desteklenen bir yapay zekâ motif oluşturucu içerir. Canlı Claude API bağlantısı tamamlanana kadar yapay zekâ üretimi bir durum uyarısı gösterir ve duraklatılır; tüm manuel ilmek düzenleme araçları ve yerleşik motif damgaları tamamen aktiftir."
         ]
       },
       {
         "heading": "Siparişimi değiştirebilir veya iptal edebilir miyim?",
         "paragraphs": [
-          "Sipariş numaranızla mümkün olan en kısa sürede bize ulaşın. Parçanızı örmeye ya da göndermeye başlamadığımız sürece genellikle değiştirebilir veya iptal edebiliriz."
+          "Sipariş numaranızla (NX-xxxxxx) mümkün olan en kısa sürede bize ulaşın. Örme veya kargoya verme süreci başlamadığı sürece siparişinizi genellikle değiştirebilir veya iptal edebiliriz."
         ]
       },
       {
         "heading": "Aynı modelin iki parçası neden biraz farklı görünüyor?",
         "paragraphs": [
-          "Çünkü elle örülüyorlar. Gerginlikteki ve renkteki küçük farklar her el yapımı parçanın bir parçasıdır."
+          "Çünkü her parça elle örülür. İlmek gerginliğindeki ve iplik boya partilerindeki küçük farklar el yapımı tığ işinin doğal özelliğidir."
         ]
       }
     ]
   },
   "contact": {
     "title": "İletişim",
-    "description": "Nexş'e nasıl ulaşılır.",
-    "lead": "Bir parça, bir sipariş ya da özel bir fikir hakkındaki sorularınız için yardımcı olmaktan mutluluk duyarız. Varsa lütfen sipariş veya istek numaranızı ekleyin.",
+    "description": "Batman, Türkiye merkezli Nexş ekibine siparişler, özel stüdyo teklifleri ve iş birlikleri için dev@nexs.studio veya WhatsApp üzerinden ulaşın.",
+    "lead": "Bir sipariş, özel ilmek şeması, beden seçimi ya da ticari ve teknik sorularınız için aşağıdan bize ulaşın; varsa lütfen sipariş veya istek numaranızı ekleyin.",
     "sections": [
       {
-        "heading": "Ne zaman yanıt veririz",
+        "heading": "Destek saatleri ve diller",
         "paragraphs": [
-          "Genellikle bir iş günü içinde İngilizce, Kürtçe, Arapça veya Türkçe yanıt veririz."
+          "Ekibimiz Pazartesi–Cumartesi 09:00–18:00 TRT (UTC+3) saatleri arasında çalışır ve genellikle bir iş günü içinde İngilizce, Kürtçe (Sorani ve Kurmancî), Arapça veya Türkçe yanıt verir."
+        ]
+      },
+      {
+        "heading": "Doğrudan iletişim",
+        "paragraphs": [
+          "Sipariş takibi, özel stüdyo teklifleri, iadeler ya da iş ortaklığı ve teknik sorular için dev@nexs.studio adresine e-posta gönderin veya aşağıdaki resmi WhatsApp hattımızdan yazın."
         ]
       }
     ]
   },
   "privacy": {
     "title": "Gizlilik",
-    "description": "Nexş'in hangi kişisel bilgileri topladığı ve nasıl kullandığı.",
-    "lead": "Yalnızca siparişinizi üretmek ve teslim etmek için gerekenleri topluyoruz. Bilgilerinizi satmıyoruz, size reklam göstermiyoruz ve takip çerezleri kullanmıyoruz.",
+    "description": "Nexş Gizlilik Politikası: toplanan kişisel veriler, zorunlu nexs-region çerezi, 6698 sayılı KVKK hakları ve yurt dışı barındırma bilgileri.",
+    "lead": "Yürürlük tarihi: 11 Kasım 2026. Nexş, gizliliğinizi koruyarak yalnızca siparişlerinizi üretmek, fiyatlandırmak ve teslim etmek için gereken bilgileri toplar.",
     "sections": [
       {
-        "heading": "Ne topluyoruz",
+        "heading": "Veri sorumlusu",
+        "paragraphs": [
+          "Batman, Türkiye merkezli olarak faaliyet gösteren Nexş (https://nexs.studio), bu site aracılığıyla işlenen kişisel verilerden sorumlu veri sorumlusudur. Gizlilikle ilgili tüm talepleriniz için dev@nexs.studio adresine ulaşabilirsiniz."
+        ]
+      },
+      {
+        "heading": "Ne topluyoruz ve hukuki sebebi",
         "items": [
-          "Sipariş verdiğinizde: adınız, telefon numaranız, e-postanız (verirseniz), teslimat adresiniz ve ne sipariş ettiğiniz.",
-          "Özel istek gönderdiğinizde: aynı iletişim bilgileri, tasarımınız, notlarınız ve yüklediğiniz fotoğraflar.",
-          "Kısa bir süre için, internet adresinizin karıştırılmış (hash'lenmiş) hali; yalnızca tekrarlanan istenmeyen siparişler gibi kötüye kullanımı önlemek için kullanılır."
+          "Siparişler: adınız soyadınız, telefon numaranız, isteğe bağlı e-posta adresiniz, teslimat şehir ve açık adresiniz, teslimat notlarınız ve sipariş ettiğiniz ürünler — satış sözleşmesinin ifası amacıyla işlenir.",
+          "Özel stüdyo istekleri: iletişim bilgileriniz, vücut ölçüleriniz, ilmek ızgarası tasarımınız, notlarınız ve yüklediğiniz ilham fotoğrafları — yapılabilirliği incelemek, fiyat teklifi sunmak ve parçanızı üretmek için işlenir.",
+          "Güvenlik ve hız sınırlama: tekrarlanan spam sipariş ve yüklemeleri önlemek amacıyla meşru menfaat kapsamında yalnızca kısa süreliğine tutulan kriptografik olarak özetlenmiş (hash'lenmiş) ağ adresi."
         ]
       },
       {
-        "heading": "Cihazınızda ne kalır",
+        "heading": "Tarayıcı depolaması ve zorunlu çerez",
         "paragraphs": [
-          "Sepetiniz, stüdyo taslağınız ve seçtiğiniz teslimat bölgesi, geri döndüğünüzde hâlâ orada olsun diye kendi tarayıcınızda saklanır. Sipariş verene ya da istek gönderene kadar bize iletilmez."
+          "Alışveriş sepetiniz, kaydedilen parçalarınız ve tamamlanmamış stüdyo taslağınız tarayıcınızın yerel depolama alanında (localStorage) tutulur ve siz bir sipariş ya da özel istek gönderene kadar sunucularımıza iletilmez.",
+          "Teslimat bölgesi seçtiğinizde, sunucunun her istekte doğru para birimi ve kargo ücretini gösterebilmesi için yalnızca zorunlu bir işlevsel çerez (nexs-region, en fazla 1 yıl geçerli) saklanır. Reklam, analiz veya siteler arası takip çerezleri kullanılmaz."
         ]
       },
       {
-        "heading": "Bilgileri kim işler",
+        "heading": "Barındırma, işleyiciler ve yurt dışı veri aktarımı",
         "paragraphs": [
-          "Site ve verileri Google Firebase üzerinde barındırılır. Teslimat ortakları, siparişinizi teslim etmek için ihtiyaç duydukları ad, telefon numarası ve adresi alır. Yapay zekâ desen tasarımcısını kendi yapay zekâ sohbetinizle kullanırsanız, orada yazdıklarınız o hizmetle kendi koşulları çerçevesinde paylaşılır.",
-          "Desen tasarımcısı Claude API üzerinde çalışmaya başladığında, yazdığınız desen açıklaması çizilmesi için Anthropic'e gönderilecek; adınız ve iletişim bilgileriniz onunla birlikte gönderilmez."
+          "Bu web sitesi ve uygulama verileri Google Firebase altyapısında (us-central1 bölgesinde App Hosting / Cloud Run ve nam5 ABD bölgesinde Firestore / Cloud Storage) barındırılır; bu durum uygun teknik erişim kontrolleri altında Türkiye ve Irak dışına veri aktarımını içerir.",
+          "Kargo ortakları yalnızca teslimat için gereken alıcı adı, telefon numarası ve adresi alır. İleride stüdyoda Claude API desen tasarımcısı etkinleştirildiğinde yalnızca desen açıklaması metni — asla adınız, telefonunuz, e-postanız veya adresiniz — Anthropic'e iletilecektir."
         ]
       },
       {
-        "heading": "Ne kadar saklıyoruz",
+        "heading": "Saklama süreleri",
         "paragraphs": [
-          "Sipariş ve istek kayıtlarını, satış kayıtları için yasanın gerektirdiği süre boyunca saklıyoruz; fotoğrafları ise yalnızca parçanızı yapmak için gerekli olduğu sürece. Hash'lenmiş internet adresleri bir gün içinde otomatik olarak silinir."
+          "Sipariş ve ticari işlem kayıtları Türk mevzuatının öngördüğü yasal ticari ve vergi saklama süreleri boyunca muhafaza edilir. Yüklenen özel istek referans fotoğrafları yalnızca parçanızın incelenmesi ve üretilmesi için gerekli olduğu sürece saklanır. Hash'lenmiş IP hız sınırı kayıtları 24 saat içinde otomatik olarak silinir."
         ]
       },
       {
-        "heading": "Haklarınız",
+        "heading": "Haklarınız (6698 sayılı KVKK dahil)",
         "paragraphs": [
-          "Hakkınızda neler tuttuğumuzu sorabilir, düzeltmemizi isteyebilir ya da yasanın izin verdiği durumlarda silmemizi isteyebilirsiniz. İletişim sayfasındaki bilgilerle bize ulaşın."
+          "6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (KVKK) 11. maddesi ve ilgili veri koruma mevzuatı uyarınca; kişisel verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, düzeltilmesini veya kanunun izin verdiği hallerde silinmesini isteme ve kanuna aykırı işlemeye itiraz etme haklarına sahipsiniz. Başvurularınız için dev@nexs.studio adresine yazabilirsiniz."
         ]
       }
     ]
   },
   "terms": {
     "title": "Satış koşulları",
-    "description": "Nexş'ten sipariş verdiğinizde geçerli olan koşullar.",
-    "lead": "Bu koşullar, bu sitede verilen her sipariş ve özel istek için geçerlidir.",
+    "description": "Nexş hazır ve özel tığ işi siparişleri, mesafeli satış, iptal, geri ödeme süreleri, stüdyo fikri mülkiyeti ve Türkiye Cumhuriyeti hukuku.",
+    "lead": "Yürürlük tarihi: 11 Kasım 2026. Bu koşullar, Batman, Türkiye merkezli Nexş tarafından işletilen https://nexs.studio üzerinden verilen her sipariş ve özel stüdyo isteği için geçerlidir.",
     "sections": [
       {
-        "heading": "Siparişler",
+        "heading": "Siparişler ve onay",
         "paragraphs": [
-          "Siparişiniz, siz verdiğinizde değil, biz kabul ettiğimizde onaylanır. Bir parçayı yapamaz ya da teslim edemezsek size söyleriz ve o parça için sizden ücret alınmaz."
+          "Siparişiniz gönderildiğinde değil, Nexş tarafından kabul edildiğinde kesinleşir. Bir parça üretilemez veya adresinize teslim edilemezse size derhal bildirilir ve hiçbir ücret tahsil edilmez."
         ]
       },
       {
-        "heading": "Fiyatlar",
+        "heading": "Fiyatlandırma ve ödeme",
         "paragraphs": [
-          "Fiyatlar teslimat bölgenizin para biriminde gösterilir ve parçanın fiyatını içerir. Teslimat, her bölge için tek ve sabit bir ücret olarak ödeme adımında eklenir."
+          "Ürün fiyatları seçtiğiniz teslimat bölgesinin para biriminde (IQD, TRY veya USD) gösterilir ve ödeme adımında bölgeye ait sabit kargo ücreti eklenir. Mevcut ödeme yöntemleri kapıda nakit ödeme (Irak Kürdistan Bölgesi ve Türkiye) ve WhatsApp üzerinden sipariş onayıdır."
         ]
       },
       {
-        "heading": "Özel parçalar",
+        "heading": "Özel stüdyo istekleri ve fikri mülkiyet",
         "paragraphs": [
-          "Özel bir istek, fiyatımızı kabul edene kadar sipariş sayılmaz. Özel bir parça sizin tasarımınıza göre yapıldığı için, kusurlu olmadıkça ya da kabul ettiğiniz tasarımdan farklı olmadıkça iade edilemez. Başkasının logosunu, markasını veya eserini kopyalayan tasarımlar reddedilebilir."
+          "Özel stüdyo gönderimi, verdiğimiz fiyat teklifini ve üretim süresini kabul edene kadar bağlayıcı bir sipariş değil, teklif talebidir. Özel parçalar sizin tasarımınıza ve ölçülerinize göre örüldüğünden, kusurlu olmadıkça veya onaylanan şemadan belirgin biçimde farklı olmadıkça iade edilemez.",
+          "Referans fotoğraf yükleyerek veya desen talebi göndererek gerekli haklara sahip olduğunuzu ve talebinizin üçüncü kişilerin ticari marka, logo veya telif haklarını ihlal etmediğini taahhüt edersiniz; ihlal içeren tasarımları reddetme hakkımız saklıdır. Nexş web sitesi, @nexs/stitch CAD motoru, yerleşik şablonlar ve ilmek ızgarası yazılımlarındaki tüm haklar Nexş'e aittir."
+        ]
+      },
+      {
+        "heading": "İptaller, iadeler ve geri ödemeler",
+        "paragraphs": [
+          "Üretim veya kargoya verme başlamadan önce sipariş numaranızla dev@nexs.studio adresine veya WhatsApp'a ulaşarak değişiklik ya da iptal talep edebilirsiniz. Standart hazır parçalar için 14 günlük iade hakkı ve teslimattan sonraki 7 gün içinde bildirilen hasarlı/yanlış ürün talepleri Teslimat ve İade sayfasında açıklandığı şekilde yürütülür.",
+          "Ödenmiş kapıda ödeme veya WhatsApp siparişlerinde geri ödeme onaylandığında, onaydan veya iade ürünün teslim alınmasından itibaren 7 ila 14 iş günü içinde banka havalesi ya da mutabık kalınan ödeme kanalıyla iade yapılır."
         ]
       },
       {
         "heading": "El yapımı farklılıklar",
         "paragraphs": [
-          "Her parça elle yapılır. Boyutta, gerginlikte ve renkte fotoğraflara göre görülen küçük farklar normaldir ve kusur sayılmaz."
+          "Her giysi elde örülür. Referans fotoğraflara kıyasla ölçüde, ilmek gerginliğinde ve iplik tonunda görülen küçük farklar el işçiliğinin doğal bir parçasıdır ve kusur sayılmaz."
         ]
       },
       {
-        "heading": "İadeler ve kusurlar",
+        "heading": "Uygulanacak hukuk ve uyuşmazlıklar",
         "paragraphs": [
-          "İadeler, hasarlı parçalar ve yanlış parçalar, teslimat ve iade sayfasında anlatıldığı şekilde ele alınır."
+          "Bu koşullar, bulunduğunuz yargı alanındaki zorunlu tüketici koruma hükümleri saklı kalmak kaydıyla Türkiye Cumhuriyeti kanunlarına tabidir. Uyuşmazlıklarda Batman, Türkiye'deki yetkili Tüketici Hakem Heyetleri ve Mahkemeleri yetkilidir."
         ]
       }
     ]

@@ -35,6 +35,8 @@ async function generate(page: Page, text: string) {
 test('a described pattern is designed, previewed, stamped onto the garment and survives a reload', async ({ page }) => {
   const errors = collectErrors(page);
   await openSweaterEditor(page);
+  await expect(panel(page)).toHaveAttribute('data-mode', 'api');
+  await expect(page.getByTestId('ai-warning')).toHaveCount(0);
   await expect(page.getByTestId('yarn-stat-rose')).toHaveCount(0);
 
   // An example chip fills the box, and the counter follows what is typed.

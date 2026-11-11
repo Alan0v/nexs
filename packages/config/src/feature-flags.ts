@@ -10,5 +10,5 @@ export type FeatureFlags = z.infer<typeof featureFlagsSchema>;
 
 export const featureFlags: FeatureFlags = featureFlagsSchema.parse({
   aiPatternDesigner: false,
-  accounts: true,
+  accounts: false,
 });

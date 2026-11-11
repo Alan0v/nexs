@@ -1,7 +1,21 @@
 import 'server-only';
 import { cookies } from 'next/headers';
 import { brand, featureFlags, getRegion, regionIdSchema, type RegionId } from '@nexs/config';
-import { CatalogService, CheckoutService, CustomRequestService, OrderTrackingService, PatternDesignService, PaymentRegistry } from '@nexs/core';
+import {
+  CatalogService,
+  CheckoutService,
+  CustomRequestService,
+  OrderTrackingService,
+  PatternDesignService,
+  PaymentRegistry,
+  type CustomRequest,
+  type CustomRequestRepository,
+  type FileStorage,
+  type Order,
+  type OrderRepository,
+  type RateLimiter,
+  type RateRule,
+} from '@nexs/core';
 import {
   CashOnDeliveryProvider,
   ClaudePatternGenerator,
@@ -62,30 +76,70 @@ function compose() {
  * Where orders, requests, photos and rate-limit counts live. In memory unless NEXS_DATA=firestore:
  * fine for development and tests, but a restart loses everything and instances do not share it.
  */
-function storage(clock: SystemClock) {
+function storage(clock: SystemClock): {
+  orders: OrderRepository;
+  requests: CustomRequestRepository;
+  files: FileStorage;
+  rateLimits: RateLimiter;
+} {
   const local = new InMemoryRateLimiter(clock);
   if (process.env.NEXS_DATA !== 'firestore') {
     return { orders: new InMemoryOrderRepository(), requests: new InMemoryCustomRequestRepository(), files: new InMemoryFileStorage(), rateLimits: local };
   }
-  const { db, bucket } = openFirebase();
+  // Open Firebase lazily so importing this module during static builds or non-DB routes never fails when credentials are absent.
+  let resolved:
+    | {
+        orders: FirestoreOrderRepository;
+        requests: FirestoreCustomRequestRepository;
+        files: CloudFileStorage;
+        rateLimits: FirestoreRateLimiter;
+      }
+    | undefined;
+  const open = () => {
+    if (!resolved) {
+      const { db, bucket } = openFirebase();
+      resolved = {
+        orders: new FirestoreOrderRepository(db),
+        requests: new FirestoreCustomRequestRepository(db),
+        files: new CloudFileStorage(bucket),
+        rateLimits: new FirestoreRateLimiter(db, clock, local),
+      };
+    }
+    return resolved;
+  };
   return {
-    orders: new FirestoreOrderRepository(db),
-    requests: new FirestoreCustomRequestRepository(db),
-    files: new CloudFileStorage(bucket),
-    rateLimits: new FirestoreRateLimiter(db, clock, local),
+    orders: {
+      save: (order: Order) => open().orders.save(order),
+      findByNumber: (number: string) => open().orders.findByNumber(number),
+      nextNumber: () => open().orders.nextNumber(),
+    },
+    requests: {
+      save: (request: CustomRequest) => open().requests.save(request),
+      findByNumber: (number: string) => open().requests.findByNumber(number),
+      nextNumber: () => open().requests.nextNumber(),
+    },
+    files: {
+      put: (key: string, bytes: Uint8Array, contentType: string) => open().files.put(key, bytes, contentType),
+      get: (key: string) => open().files.get(key),
+      exists: (key: string) => open().files.exists(key),
+    },
+    rateLimits: {
+      take: (key: string, rule: RateRule) => open().rateLimits.take(key, rule),
+    },
   };
 }
 
 /**
- * Off unless the config flag is on, or this server opts in with NEXS_AI_PATTERNS=on. `fake` is for
- * tests only: it turns the designer on with a canned generator that never calls the API. The
- * Claude client is only created on the first request, so a server without credentials still starts.
+ * Off unless the config flag is on, or this server opts in with NEXS_AI_PATTERNS=on, AND
+ * ANTHROPIC_API_KEY is set. `fake` is for tests only: it turns the designer on with a canned
+ * generator that never calls the API. External prompting is retired; without an API key (or when
+ * off), the studio keeps the pattern generator panel visible with a warning instead of hiding it.
  */
 function patternGenerator() {
   const mode = process.env.NEXS_AI_PATTERNS;
   if (mode === 'fake') return new FakePatternGenerator();
-  // External mode never calls the API, so the server action stays closed even if the flag is on.
-  if (mode === 'external') return null;
+  if (mode === 'off') return null;
+  if (!process.env.ANTHROPIC_API_KEY?.trim()) return null;
   return featureFlags.aiPatternDesigner || mode === 'on' ? new ClaudePatternGenerator() : null;
 }
 
@@ -98,11 +152,10 @@ const services = (shared.__nexsServices ??= compose());
 export const { catalog, payments, checkout, tracking, customRequests, patterns, rateLimits } = services;
 
 /**
- * `external` needs no server work at all (the shopper copies a prompt into an AI chat of their own
- * and pastes the reply back), so it is chosen only by NEXS_AI_PATTERNS=external. `api` is the
- * Claude-backed designer, or the test fake.
+ * `api` when the Claude-backed designer (with credentials) or the test fake is active;
+ * `unavailable` otherwise so the studio still shows the pattern generator with a warning.
  */
-export const patternMode: PatternMode = process.env.NEXS_AI_PATTERNS === 'external' ? 'external' : patterns.isEnabled ? 'api' : 'off';
+export const patternMode: PatternMode = patterns.isEnabled ? 'api' : 'unavailable';
 
 export const REGION_COOKIE = 'nexs-region';
 const DEFAULT_REGION: RegionId = 'iraq-krg';

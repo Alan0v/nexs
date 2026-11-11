@@ -25,10 +25,9 @@ export async function designPatternAction(input: DesignPatternInput): Promise<De
   if (typeof input.prompt !== 'string' || !normalizePatternPrompt(input.prompt)) return fail(t('promptInvalid', { max: PATTERN_PROMPT_MAX }));
   const yarnIds = Array.isArray(input.yarnIds) ? input.yarnIds.filter((id): id is string => typeof id === 'string').slice(0, MAX_YARNS) : [];
 
-  if (!(await rateLimits.take(`design:${await clientAddress()}`, DESIGN_LIMIT))) return fail(t('rateLimited'));
-  if (!(await rateLimits.take('design:all', DAILY_CAP))) return fail(t('dailyCap'));
-
   try {
+    if (!(await rateLimits.take(`design:${await clientAddress()}`, DESIGN_LIMIT))) return fail(t('rateLimited'));
+    if (!(await rateLimits.take('design:all', DAILY_CAP))) return fail(t('dailyCap'));
     const outcome = await patterns.design({ prompt: input.prompt, yarnIds });
     switch (outcome.kind) {
       case 'motif':

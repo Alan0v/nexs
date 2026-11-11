@@ -14,7 +14,7 @@ type Props = {
   motif: Motif;
   heading: Ref<HTMLHeadingElement>;
   onUseAsStamp: () => void;
-  /** Left out when there is nothing to re-run (the external flow has its own way to start again). */
+  /** Left out when generation is unavailable, so saved motifs can still be viewed and stamped. */
   onTryAgain?: () => void;
   onDiscard: () => void;
 };

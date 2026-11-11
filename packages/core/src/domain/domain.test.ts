@@ -1,14 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import { seedProducts } from '../seed/catalog';
-import { Cart, DomainError, Money, Order, normalizePhone } from './index';
+import { Cart, DomainError, MAX_CART_LINES, Money, Order, normalizePhone } from './index';
 
 describe('normalizePhone', () => {
   it.each([
     ['0750 123 4567', 'iraq-krg', '+9647501234567'],
+    ['964 750 123 4567', 'iraq-krg', '+9647501234567'],
     ['٠٧٥٠١٢٣٤٥٦٧', 'iraq-krg', '+9647501234567'],
     ['۰۷۵۰-۱۲۳-۴۵۶۷', 'iraq-krg', '+9647501234567'],
     ['00964 750 123 4567', 'turkey', '+9647501234567'],
     ['0532 123 45 67', 'turkey', '+905321234567'],
+    ['90 532 123 45 67', 'turkey', '+905321234567'],
+    ['\u2066+964 750 123 4567\u2069', 'iraq-krg', '+9647501234567'],
+    ['\u202A0750 123 4567\u202C', 'iraq-krg', '+9647501234567'],
     ['+44 20 7946 0958', 'international', '+442079460958'],
   ] as const)('%s in %s -> %s', (input, region, expected) => {
     expect(normalizePhone(input, region)).toBe(expected);
@@ -49,6 +53,18 @@ describe('Cart', () => {
     const cart = Cart.empty().add(line).add(line, 20);
     expect(cart.lines).toHaveLength(1);
     expect(cart.count).toBe(10);
+    expect(Cart.empty().add(line, 20).count).toBe(10);
+  });
+
+  it('enforces the 50-line maximum without breaking cart parsing', () => {
+    let cart = Cart.empty();
+    for (let i = 0; i < MAX_CART_LINES + 5; i++) {
+      cart = cart.add({ productId: `prod-${i}`, colorwayId: 'rose', size: 'M' });
+    }
+    expect(cart.lines).toHaveLength(MAX_CART_LINES);
+    expect(Cart.fromData(cart.toData()).lines).toHaveLength(MAX_CART_LINES);
+    // Existing lines can still be incremented while at the line cap.
+    expect(cart.add({ productId: 'prod-0', colorwayId: 'rose', size: 'M' }).lines[0]!.quantity).toBe(2);
   });
 
   it('removes a line when quantity drops to zero', () => {

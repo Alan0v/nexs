@@ -2,13 +2,21 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { currencies } from '@nexs/config';
+import { brand, currencies } from '@nexs/config';
 import { localize } from '@nexs/core';
 import { SizeTable } from '@/components/features/info/InfoExtras';
 import { ProductDetail } from '@/components/features/shop/ProductDetail';
 import { Link } from '@/i18n/navigation';
 import { ArrowIcon } from '@/components/ui/icons';
 import { routing } from '@/i18n/routing';
+import {
+  absoluteUrl,
+  breadcrumbJsonLd,
+  buildPageMetadata,
+  localePath,
+  serializeJsonLd,
+  siteUrl,
+} from '@/lib/seo';
 import { catalog, shopperRegion } from '@/lib/server/shop';
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -27,10 +35,27 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const site = await getTranslations({ locale, namespace: 'site' });
   const name = localize(product.data.name, locale);
   const description = localize(product.data.description, locale);
+  const galleryImages = [
+    ...product.data.colorways
+      .filter((c): c is typeof c & { image: string } => Boolean(c.image))
+      .map((c) => ({ url: c.image, alt: c.alt ? localize(c.alt, locale) : name })),
+    ...product.data.images.map((img) => ({
+      url: img.src,
+      alt: localize(img.alt, locale),
+    })),
+  ];
+  const uniqueImages = [...new Map(galleryImages.map((img) => [img.url, img])).values()];
+
   return {
-    title: `${name} · ${site('title')}`,
+    title: name,
     description,
-    openGraph: { title: name, description, type: 'website' },
+    ...buildPageMetadata({
+      title: `${name} · ${site('title')}`,
+      description,
+      locale,
+      path: `shop/${slug}`,
+      images: uniqueImages.length > 0 ? uniqueImages : undefined,
+    }),
   };
 }
 
@@ -44,22 +69,71 @@ export default async function ProductPage({ params }: Props) {
   const price = product?.priceIn(currency);
   if (!product || !price) notFound();
 
-  const [t, categories] = await Promise.all([getTranslations('nav'), catalog.categories()]);
+  const [t, site, categories] = await Promise.all([
+    getTranslations('nav'),
+    getTranslations('site'),
+    catalog.categories(),
+  ]);
   const category = categories.find((c) => c.id === product.data.categoryId);
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: localize(product.data.name, locale),
-    description: localize(product.data.description, locale),
-    sku: product.slug,
-    material: localize(product.data.material, locale),
-    offers: {
-      '@type': 'Offer',
-      priceCurrency: price.currency,
-      price: price.toMajor(),
-      availability: 'https://schema.org/PreOrder',
+  const name = localize(product.data.name, locale);
+  const productPath = localePath(locale, `shop/${product.slug}`);
+  const productUrl = absoluteUrl(productPath);
+  const imageUrls = [
+    ...new Set([
+      ...product.data.colorways
+        .map((c) => c.image)
+        .filter((src): src is string => Boolean(src)),
+      ...product.data.images.map((img) => img.src),
+    ]),
+  ].map((src) => absoluteUrl(src));
+
+  const offers = currencies.flatMap(({ code }) => {
+    const money = product.priceIn(code);
+    return money
+      ? [
+          {
+            '@type': 'Offer',
+            priceCurrency: money.currency,
+            price: money.toMajor(),
+            availability: 'https://schema.org/PreOrder',
+            itemCondition: 'https://schema.org/NewCondition',
+            url: productUrl,
+            seller: { '@id': `${siteUrl()}/#organization` },
+          },
+        ]
+      : [];
+  });
+
+  const breadcrumbs = [
+    { name: site('title'), path: localePath(locale) },
+    { name: t('shop'), path: localePath(locale, 'shop') },
+    ...(category
+      ? [
+          {
+            name: localize(category.name, locale),
+            path: `${localePath(locale, 'shop')}?category=${encodeURIComponent(category.slug)}`,
+          },
+        ]
+      : []),
+    { name, path: productPath },
+  ];
+
+  const structuredData = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name,
+      description: localize(product.data.description, locale),
+      sku: product.slug,
+      url: productUrl,
+      ...(imageUrls.length > 0 ? { image: imageUrls } : {}),
+      material: localize(product.data.material, locale),
+      brand: { '@type': 'Brand', name: brand.name },
+      ...(category ? { category: localize(category.name, locale) } : {}),
+      offers: offers.length === 1 ? offers[0] : offers,
     },
-  };
+    breadcrumbJsonLd(breadcrumbs),
+  ];
 
   return (
     <>
@@ -80,7 +154,7 @@ export default async function ProductPage({ params }: Props) {
         </nav>
       </div>
       <ProductDetail productId={product.id} sizeGuide={<SizeTable />} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }} />
     </>
   );
 }

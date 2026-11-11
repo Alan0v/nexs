@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { getRegion, MAKE_DAYS, type LocaleCode } from '@nexs/config';
+import { getPaymentMethodsForRegion, getRegion, MAKE_DAYS, type LocaleCode, type PaymentMethodId } from '@nexs/config';
 import { Button } from '@/components/ui/Button';
 import { ArrowIcon, ChevronIcon, CloseIcon, HeartIcon } from '@/components/ui/icons';
 import { Dialog } from '@/components/ui/Dialog';
@@ -27,6 +27,12 @@ import { useSelection, VariantPicker } from './VariantPicker';
 
 const quiet =
   'inline-flex items-center gap-1.5 border-0 bg-transparent p-0 text-[.9rem] font-semibold underline-offset-4 hover:underline';
+
+const PAY_LABEL: Record<PaymentMethodId, 'payCod' | 'payCard' | 'payWhatsapp'> = {
+  cash_on_delivery: 'payCod',
+  card: 'payCard',
+  whatsapp: 'payWhatsapp',
+};
 
 function Fold({ title, children, open }: { title: string; children: ReactNode; open?: boolean }) {
   return (
@@ -402,8 +408,8 @@ export function ProductDetail({
             />
           </ol>
           <p className="text-[.88rem] text-muted">
-            <span className="font-semibold text-fg">{footer('pay')}</span> · {footer('payCod')} ·{' '}
-            {footer('payCard')} · {footer('payWhatsapp')}
+            <span className="font-semibold text-fg">{footer('pay')}</span>
+            {getPaymentMethodsForRegion(regionId).map((m) => ` · ${footer(PAY_LABEL[m.id])}`)}
           </p>
           <div className="border-t border-dashed border-coal/30">
             <Fold title={t('details')} open>

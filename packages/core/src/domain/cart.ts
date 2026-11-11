@@ -5,6 +5,7 @@ import { DomainError } from './errors';
 import { Money } from './money';
 
 export const MAX_LINE_QUANTITY = 10;
+export const MAX_CART_LINES = 50;
 
 export const cartLineSchema = z.object({
   productId: z.string().min(1),
@@ -13,7 +14,7 @@ export const cartLineSchema = z.object({
   quantity: z.number().int().min(1).max(MAX_LINE_QUANTITY),
 });
 export type CartLine = z.infer<typeof cartLineSchema>;
-export const cartSchema = z.object({ lines: z.array(cartLineSchema).max(50) });
+export const cartSchema = z.object({ lines: z.array(cartLineSchema).max(MAX_CART_LINES) });
 export type CartData = z.infer<typeof cartSchema>;
 
 const keyOf = (l: Pick<CartLine, 'productId' | 'colorwayId' | 'size'>) => `${l.productId}:${l.colorwayId}:${l.size}`;
@@ -47,7 +48,11 @@ export class Cart {
   add(line: Omit<CartLine, 'quantity'>, quantity = 1): Cart {
     const key = keyOf(line);
     const existing = this.lines.find((l) => keyOf(l) === key);
-    if (!existing) return new Cart([...this.lines, cartLineSchema.parse({ ...line, quantity })]);
+    if (!existing) {
+      if (this.lines.length >= MAX_CART_LINES) return this;
+      const capped = quantity >= 1 ? Math.min(Math.floor(quantity), MAX_LINE_QUANTITY) : quantity;
+      return new Cart([...this.lines, cartLineSchema.parse({ ...line, quantity: capped })]);
+    }
     return this.setQuantity(key, existing.quantity + quantity);
   }
 

@@ -4,14 +4,32 @@
   },
   "site": {
     "title": "Nexş",
-    "description": "El yapımı tığ işi giysiler."
+    "description": "Nexş, parametrik ilmek ızgarası CAD stüdyosu ve kişiye özel ölçüye göre üretimle çalışan özel triko ve tığ işi giyim platformudur."
+  },
+  "seo": {
+    "home": {
+      "title": "Özel İlmek CAD Stüdyosu ve El Yapımı Tığ İşi Giyim",
+      "description": "Parametrik ilmek ızgarası CAD stüdyomuzda kişiye özel tığ işi giysiler tasarlayın veya Batman, Türkiye'de el işçiliğiyle üretilen parçalara göz atın."
+    },
+    "shop": {
+      "title": "Ölçüye Özel Tığ İşi Mağazası",
+      "description": "Siparişe özel örülen hırka, bluz, yelek, çanta ve şapkaları keşfedin. İstediğiniz rengi seçin veya parçayı ilmek CAD stüdyosunda kişiselleştirin."
+    },
+    "studio": {
+      "title": "Özel İlmek Izgarası CAD Stüdyosu",
+      "description": "Etkileşimli parametrik tığ işi stüdyosu: vücut ölçülerinizi girin, ilmekleri ve iplikleri hücre hücre düzenleyin, üretim kontrollerini çalıştırın ve teklif isteyin."
+    },
+    "saved": {
+      "title": "Kaydedilen Parçalar",
+      "description": "Tarayıcınızda yerel olarak saklanan kayıtlı tığ işi giysileriniz."
+    }
   },
   "localeSwitcher": {
     "label": "Dil"
   },
   "announce": {
     "one": "Her parça sipariş üzerine el yapımıdır",
-    "two": "Kapıda ödeme, kartla veya WhatsApp üzerinden ödeme",
+    "two": "Irak ve Türkiye'de kapıda ödeme veya WhatsApp üzerinden ödeme",
     "three": "Kendi parçanızı stüdyoda tasarlayın",
     "label": "Duyurular"
   },
@@ -28,9 +46,9 @@
     "main": "Ana gezinme"
   },
   "hero": {
-    "eyebrow": "Koleksiyon 01 · El yapımı tığ işi",
-    "title": "El yapımı, ilmek ilmek.",
-    "body": "Bedeninize ve renginize göre sipariş üzerine üretilen tığ işi parçalar. Koleksiyondan bir parça seçin ya da son ilmeğine kadar kendi tasarımınızı yapın.",
+    "eyebrow": "İlmek CAD Stüdyosu · Siparişe Özel",
+    "title": "Özel ilmek CAD, elde örülür.",
+    "body": "Ölçülerinize göre derlenen ve ilmek stüdyomuzda hücre hücre düzenlenen siparişe özel tığ işi parçalar.",
     "ctaShop": "Koleksiyonu incele",
     "ctaDesign": "Kendi tasarımınızı yapın",
     "chip": "Nexş · Koleksiyon 01",
@@ -98,9 +116,9 @@
     "made": "Elde örülür"
   },
   "studio": {
-    "eyebrow": "Özel stüdyo",
-    "title": "Her ilmeği değiştirin.",
-    "body": "Herhangi bir parçadan ya da boş bir desenden başlayın. İpliği seçin, ölçülerinizi bize iletin ve şemayı tek bir ilmeğe kadar düzenleyin. Her şeyi elle üretiyoruz.",
+    "eyebrow": "Parametrik ilmek CAD",
+    "title": "Her ilmeği düzenleyin.",
+    "body": "Ölçülerinize göre bir giysi ızgarası oluşturun, ilmek ve iplikleri canlı üretim kontrolleriyle hücre hücre düzenleyin ve şemanızı üretime gönderin.",
     "cta": "Stüdyoyu açın",
     "hint": "İlmekleri yeniden boyamak için kazağın üzerinde sürükleyin.",
     "reset": "Sıfırla",
@@ -119,12 +137,12 @@
   "usp": {
     "handmade": "Siparişe özel el yapımı",
     "measured": "Ölçülerinize göre üretim",
-    "payment": "Kapıda ödeme, kart veya WhatsApp",
+    "payment": "Kapıda ödeme veya WhatsApp",
     "delivery": "Irak, Türkiye ve yurt dışına teslimat"
   },
   "footer": {
     "title": "Sıradaki koleksiyondan haberdar olun",
-    "body": "Bize WhatsApp'tan yazın, yeni bir koleksiyon açıldığında size haber verelim.",
+    "body": "Yeni koleksiyonlar, özel stüdyo siparişleri veya destek için bize WhatsApp'tan yazın.",
     "cta": "Bize yazın",
     "shop": "Mağaza",
     "help": "Yardım",
@@ -138,7 +156,7 @@
     "payCod": "Kapıda ödeme",
     "payCard": "Kart",
     "payWhatsapp": "WhatsApp",
-    "legal": "© 2026 Nexş · Batman, Türkiye",
+    "legal": "© 2026 Nexş · Özel Triko ve İlmek CAD · Batman, Türkiye",
     "privacy": "Gizlilik",
     "terms": "Satış koşulları",
     "legalNav": "Yasal"
@@ -279,11 +297,11 @@
     "price_missing": "Sepetinizdeki bir ürün bölgenizde satılmıyor. Kaldırıp tekrar deneyin.",
     "summary": "Lütfen şu alanları düzeltin",
     "fields": {
-      "name": "Adınızı ve soyadınızı girin.",
+      "name": "Adınızı ve soyadınızı girin (2 ila 80 karakter).",
       "phone": "Teslimat bölgenizde geçerli bir telefon numarası girin.",
       "email": "Geçerli bir e-posta adresi girin veya boş bırakın.",
-      "city": "Şehrinizi girin.",
-      "address": "Açık adresinizi girin.",
+      "city": "Şehrinizi girin (2 ila 60 karakter).",
+      "address": "Açık adresinizi girin (3 ila 160 karakter).",
       "notes": "Teslimat notları en fazla 300 karakter olabilir."
     }
   },
@@ -635,49 +653,17 @@
     "discarded": "Desen silindi.",
     "recent": "Son tasarımlar",
     "disclosure": "Anlatımınızdan yapay zekâ ile tasarlandı. Mağaza her tasarımı örmeden önce kontrol eder.",
+    "warning": {
+      "title": "Claude desen API'si bağlı değil",
+      "body": "Claude API anahtarı yapılandırılana kadar yapay zekâ desen üretimi duraklatılmıştır. Harici istem kopyalama kaldırılmıştır; tüm manuel ilmek ızgarası CAD araçları ve yerleşik motif damgaları kullanılabilir."
+    },
     "errors": {
       "promptInvalid": "Deseninizi 3 ile {max} karakter arasında anlatın.",
-      "disabled": "Desen tasarımcısı şu anda kullanılamıyor.",
+      "disabled": "Claude API henüz bağlı olmadığı için yapay zekâ desen üretimi şu anda duraklatılmıştır.",
       "declined": "Bunu tasarlayamıyoruz. Farklı bir şekilde anlatmayı deneyin. Logo veya marka tasarımı yapmıyoruz.",
       "failed": "Bu deseni tasarlayamadık. Lütfen tekrar deneyin.",
       "rateLimited": "Bu bağlantıdan çok fazla desen isteği geldi. Lütfen birkaç dakika bekleyip tekrar deneyin.",
       "dailyCap": "Desen tasarımcısı bugünkü sınırına ulaştı. Lütfen yarın tekrar deneyin."
-    },
-    "external": {
-      "intro": "Bir desen anlatın, hazırladığımız istemi kullandığınız herhangi bir yapay zekâ sohbetine yapıştırın, gelen yanıtı buraya geri yapıştırın. Biz de onu parçanıza damgalayabileceğiniz ilmeklere çeviririz.",
-      "steps": {
-        "describe": "Anlatın",
-        "copy": "İstemi kopyalayın",
-        "paste": "Yanıtı yapıştırın"
-      },
-      "createPrompt": "İstemi oluştur",
-      "copyHelp": "Claude, ChatGPT veya Gemini gibi kullandığınız herhangi bir yapay zekâ sohbetine yapıştırın.",
-      "promptBoxLabel": "Yapay zekâ için istem",
-      "copyPrompt": "İstemi kopyala",
-      "copied": "İstem kopyalandı.",
-      "copyManual": "Otomatik olarak kopyalayamadık. Metin seçili: kopyalamak için Ctrl+C tuşlarına basın.",
-      "replyLabel": "Yapay zekânın yanıtı",
-      "replyHint": "Yanıtın tamamını yapıştırın. Desenin çevresindeki sohbet metni sorun değil.",
-      "readReply": "Yanıtı oku",
-      "startAgain": "Baştan başla",
-      "replyEmpty": "Önce yapay zekânın yanıtını yapıştırın.",
-      "replyRead": "Yanıt okundu: {name}.",
-      "problemTitle": "Bu yanıtı kullanamadık.",
-      "problemNext": "Düzeltmeyi kopyalayın, aynı yapay zekâ sohbetine yapıştırın, sonra gelen yeni yanıtı buraya yapıştırın.",
-      "copyFix": "Yapay zekâ için düzeltmeyi kopyala",
-      "fixLabel": "Yapay zekâ için düzeltme",
-      "fixCopied": "Düzeltme kopyalandı.",
-      "problems": {
-        "no_json": "Bu yanıtta bir desen bulamadık. Yapay zekâdan yalnızca JSON nesnesiyle yanıt vermesini isteyin.",
-        "bad_format": "Yanıt ihtiyacımız olan biçimde değil. Yapay zekâdan istemdeki biçimi aynen izlemesini isteyin.",
-        "too_big": "Desen çok büyük. Yapay zekâdan daha küçük bir tane isteyin: en fazla {max} sıra ve {max} ilmek genişliğinde.",
-        "ragged_rows": "Sıraların uzunluğu aynı değil, bu yüzden desen hizalanmıyor.",
-        "duplicate_symbol": "Anahtarda aynı harf iki farklı ilmek için kullanılmış.",
-        "unknown_symbol": "Desendeki bir harf anahtarda açıklanmamış.",
-        "unknown_yarn": "Desen elimizde olmayan bir ip kullanıyor. Yapay zekâdan yalnızca istemdeki ipleri kullanmasını isteyin.",
-        "empty": "Desende hiç ilmek yok, yalnızca boşluk var."
-      },
-      "disclosure": "Seçtiğiniz yapay zekâ tarafından, anlatımınızdan tasarlandı. Mağaza her tasarımı örmeden önce kontrol eder."
     }
   },
   "info": {

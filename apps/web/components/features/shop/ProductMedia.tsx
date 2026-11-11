@@ -78,8 +78,15 @@ export function ProductMedia({
       Number(a.colorwayId !== undefined && a.colorwayId !== colorwayId) -
       Number(b.colorwayId !== undefined && b.colorwayId !== colorwayId),
   );
+  const activeColorway = product.data.colorways.find((c) => c.id === colorwayId);
+  const activeYarn = yarnOf(colorwayId);
+  const frontAlt = activeColorway?.alt
+    ? text(activeColorway.alt)
+    : activeYarn
+      ? `${text(product.data.name)} — ${activeYarn}`
+      : text(product.data.name);
   const slides: Slide[] = [
-    { src: null, alt: text(product.data.name), shownIn: null },
+    { src: null, alt: frontAlt, shownIn: null },
     ...extras.map((image) => ({
       src: image.src,
       alt: text(image.alt),
@@ -140,7 +147,7 @@ export function ProductMedia({
         className={whole ? 'object-contain select-none' : 'object-cover select-none'}
       />
     ) : (
-      <ProductArt product={product} colorwayId={colorwayId} className={className} sizes={sizes} />
+      <ProductArt product={product} colorwayId={colorwayId} alt={slide.alt} className={className} sizes={sizes} />
     );
   };
 

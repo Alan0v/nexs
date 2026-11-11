@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { useTranslations } from 'next-intl';
-import type { Product, Size } from '@nexs/core';
+import { Cart, type Product, type Size } from '@nexs/core';
 import { useSizeLabel } from '@/components/features/shop/use-size-label';
 import { flyKnotToBag, pulseBag } from '@/lib/motion/fly-knot';
 import { useShopText } from '@/lib/shop/use-shop-text';
@@ -22,7 +22,10 @@ export function useAddToBag() {
 
   return useCallback(
     (product: Product, { colorwayId, size }: Selection, from?: Element | null) => {
+      const before = Cart.fromData(useCartStore.getState().cart).count;
       add({ productId: product.id, colorwayId, size });
+      const after = Cart.fromData(useCartStore.getState().cart).count;
+      if (after === before) return;
       const done = () => {
         showToast(`${t('added')} · ${text(product.data.name)} · ${sizeLabel(size)}`);
         pulseBag();

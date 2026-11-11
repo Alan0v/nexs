@@ -83,8 +83,14 @@ export class CheckoutService {
     const { currency } = getRegion(input.regionId);
     const provider = payments.get(input.paymentMethod, input.regionId);
     const phone = normalizePhone(input.customer.phone, input.regionId);
-    if (!phone) throw new DomainError('phone_invalid', 'The phone number is not valid for this region');
-    const customer = customerSchema.parse({ ...input.customer, phone });
+    const parsed = customerSchema.safeParse({ ...input.customer, phone: phone ?? '' });
+    if (!parsed.success) {
+      if (!phone && parsed.error.issues.every((issue) => issue.path[0] === 'phone')) {
+        throw new DomainError('phone_invalid', 'The phone number is not valid for this region');
+      }
+      throw parsed.error;
+    }
+    const customer = parsed.data;
 
     const { lines, unavailable } = await this.priceLines(cart, currency);
     const problem = unavailable[0];

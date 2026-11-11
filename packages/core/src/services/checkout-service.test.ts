@@ -53,6 +53,26 @@ describe('CheckoutService.placeOrder', () => {
     await expect(service.placeOrder({ cart, regionId: 'international', paymentMethod: 'whatsapp', customer: { ...customer, phone: '0750 123 4567' }, locale: 'en' })).rejects.toMatchObject({ code: 'phone_invalid' });
   });
 
+  it('collects all customer field errors alongside an invalid phone', async () => {
+    const { service } = checkout();
+    await expect(
+      service.placeOrder({
+        cart,
+        regionId: 'iraq-krg',
+        paymentMethod: 'cash_on_delivery',
+        customer: { name: '', phone: '123', address: { city: '', line1: '' } },
+        locale: 'en',
+      }),
+    ).rejects.toMatchObject({
+      issues: expect.arrayContaining([
+        expect.objectContaining({ path: ['name'] }),
+        expect.objectContaining({ path: ['phone'] }),
+        expect.objectContaining({ path: ['address', 'city'] }),
+        expect.objectContaining({ path: ['address', 'line1'] }),
+      ]),
+    });
+  });
+
   it('builds a WhatsApp hand-off link with the order summary', async () => {
     const { service } = checkout();
     const { payment } = await service.placeOrder({ cart, regionId: 'turkey', paymentMethod: 'whatsapp', customer, locale: 'tr' });

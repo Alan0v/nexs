@@ -14,7 +14,7 @@ import { useCartStore } from '@/lib/stores/cart-store';
 export function UnavailableNotice({ items }: { items: CheckoutQuote['unavailable'] }) {
   const t = useTranslations('checkout.unavailable');
   const remove = useCartStore((s) => s.remove);
-  const { productById } = useShop();
+  const { allProductById } = useShop();
   const { text } = useShopText();
   const sizeLabel = useSizeLabel();
 
@@ -30,7 +30,7 @@ export function UnavailableNotice({ items }: { items: CheckoutQuote['unavailable
       <p className="text-[.9rem] text-muted">{t('body')}</p>
       <ul className="grid">
         {items.map(({ line, reason }) => {
-          const product = productById.get(line.productId);
+          const product = allProductById.get(line.productId);
           const name = product ? text(product.data.name) : t('unknownItem');
           return (
             <li key={Cart.keyOf(line)} className="flex items-center justify-between gap-3 border-t border-dashed border-line py-2.5">

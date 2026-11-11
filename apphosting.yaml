@@ -24,14 +24,16 @@ env:
   - variable: NEXS_DATA
     value: firestore
     availability: [RUNTIME]
+  # Canonical production URL used for metadataBase, sitemaps, and structured data.
+  - variable: NEXT_PUBLIC_SITE_URL
+    value: https://nexs.studio
+    availability: [BUILD, RUNTIME]
   # Lets search engines index the site.
   - variable: NEXS_INDEXING
     value: 'on'
     availability: [BUILD, RUNTIME]
-  # The AI designer in copy-and-paste mode (no API key, no cost) until the Claude API is connected.
-  - variable: NEXS_AI_PATTERNS
-    value: external
-    availability: [RUNTIME]
+  # Without ANTHROPIC_API_KEY (or NEXS_AI_PATTERNS=on), the studio keeps the pattern
+  # designer panel visible with a status notice that the Claude API is not connected yet.
   # Secrets (e.g. the future ANTHROPIC_API_KEY) go in Cloud Secret Manager:
   # - variable: ANTHROPIC_API_KEY
   #   secret: anthropic-api-key

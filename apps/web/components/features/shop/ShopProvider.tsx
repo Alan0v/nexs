@@ -11,6 +11,8 @@ export type ShopData = {
   regionId: RegionId;
   currency: CurrencyCode;
   products: ProductData[];
+  /** Unfiltered catalogue across all currencies so carts/orders retain names on region change. */
+  allProducts?: ProductData[];
   categories: Category[];
   yarns: Yarn[];
 };
@@ -23,6 +25,7 @@ type ShopValue = {
   categories: Category[];
   yarns: Yarn[];
   productById: ReadonlyMap<string, Product>;
+  allProductById: ReadonlyMap<string, Product>;
   yarnById: ReadonlyMap<string, Yarn>;
 };
 
@@ -35,13 +38,19 @@ const ShopContext = createContext<ShopValue | null>(null);
 export function ShopProvider({ data, children }: { data: ShopData; children: ReactNode }) {
   const value = useMemo<ShopValue>(() => {
     const products = data.products.map((p) => Product.fromData(p));
+    const productById = new Map(products.map((p) => [p.id, p]));
+    const allProductById = new Map(productById);
+    for (const item of data.allProducts ?? []) {
+      if (!allProductById.has(item.id)) allProductById.set(item.id, Product.fromData(item));
+    }
     return {
       regionId: data.regionId,
       currency: data.currency,
       products,
       categories: data.categories,
       yarns: data.yarns,
-      productById: new Map(products.map((p) => [p.id, p])),
+      productById,
+      allProductById,
       yarnById: new Map(data.yarns.map((y) => [y.id, y])),
     };
   }, [data]);

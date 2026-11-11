@@ -173,7 +173,7 @@ export function ProductGrid({ title, as: Heading = 'h2', initialCategory = ALL, 
         ) : null}
         <div ref={grid} className="relative z-[1] grid grid-cols-4 gap-x-5 gap-y-[34px] max-[1080px]:grid-cols-3 max-[640px]:grid-cols-2 max-[640px]:gap-x-3 max-[640px]:gap-y-6">
           {ordered.map((product) => (
-            <ProductCard key={product.id} product={product} hidden={!matches(product)} yarnId={colour === ALL ? undefined : colour} />
+            <ProductCard key={product.id} product={product} hidden={!matches(product)} yarnId={colour === ALL ? undefined : colour} headingAs={Heading === 'h1' ? 'h2' : 'h3'} />
           ))}
         </div>
         </div>

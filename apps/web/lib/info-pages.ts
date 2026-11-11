@@ -11,6 +11,8 @@ export type InfoPage = {
   title: string;
   description: string;
   lead: string;
+  imageAlt?: string;
+  closingImageAlt?: string;
   sections: InfoSection[];
 };
 

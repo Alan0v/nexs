@@ -1,42 +1,43 @@
 {
   "about": {
     "title": "Çîroka me",
-    "description": "Nexş cilên krochet bi dest çêdike, gir bi gir.",
-    "lead": "Nexş tê wateya sêwiran û şêwe. Her perçeya ku em çêdikin wekî tora girekan dest pê dike û dibe tiştekî ku hûn bi salan li xwe bikin.",
+    "description": "Nexş nermalava CAD ya tora giran a parametrik ava dike û cilên krochet ên li gorî pîvanan bi komên piçûk li Batman, Tirkiyê çêdike.",
+    "lead": "Nexş tê wateya nexş û sêwiran. Em nermalava xwe ya taybet a CAD ya tora giran bi çinîna destî ya li gorî pîvanan re dike yek da ku her cil bi geometriya dîjîtal a piştrastkirî dest pê bike û bi salan bimîne.",
+    "closingImageAlt": "Destên hostayan ku perçeyekî destçêkirî yê Nexş gir bi gir dicinînin.",
     "sections": [
       {
-        "heading": "Bi dest çêkirî",
+        "heading": "Destpêşxeriya teknolojiya çinîn û krochetê",
         "paragraphs": [
-          "Her perçe ji destpêkê heta dawiyê bi dest tê çinîn. Makîne nikare girekî krochet çêbike, ji ber vê her pûlover, bluz û çanta saetên kesê ku çêkiriye li xwe digire.",
-          "Ji ber vê yekê jî cudahiyên piçûk di navbera du perçeyên heman sêwiranê de normal in. Ew nîşana destê ne, ne kêmasî ne."
+          "Nexş navenda wê li Batman, Tirkiyê ye (nexs.studio) û xizmetê dide kirrîyarên li Herêma Kurdistanê ya Îraqê, Tirkiyê û cîhanê. Tu makîne nikare girekî rastîn ê krochetê çêbike, ji ber vê her perçeya qediyayî pişta xwe dide destên jêhatî yên ku bi nermalava taybet ji bo çêkirina krochetê hatine piştgirîkirin.",
+          "Li şûna hilberîna girseyî ya stokên demsalî, em perçeyan li gorî fermanê di komên piçûk de çêdikin da ku tu tişt bê kirrîyar neyê çêkirin."
         ]
       },
       {
-        "heading": "Bi niyet hêdî",
+        "heading": "CAD ya tora giran a parametrik (@nexs/stitch)",
         "paragraphs": [
-          "Em di kolleksiyonên piçûk de çêdikin, ne di demsalên mezin de. Gelek perçe li gorî fermanê tên çêkirin, ji ber vê tiştek ku kes nexwaze nayê çêkirin.",
-          "Em rîsên ku baş tên şûştin û bi nermî li xwe tên hildibijêrin, û em ji we re dibêjin çawa lê binêrin da ku dirêj bimînin."
+          "Her cilê li ser Nexş li ser modela me ya daneyên tora giran ava bûye. Di stûdyoya taybet de, pîvanên laş rasterast dibin panelên cilê yên lihevhatî — pêş, paş, mil û qerax — ku hûn dikarin şane bi şane celebê girê û rengê rîsê biguherînin.",
+          "Berî şandina daxwazê, stûdyo kontrolên xweber ên pêkanîna çinînê dike (guhertinên zêde yên rengan, bilindahiyên newekhev ên girê, girên tenê û qeraxên dirûtinê nîşan dide) û nexşeyên hilberînê yên SVG ji bo hostayên me çêdike."
         ]
       },
       {
-        "heading": "Ya we, gir bi gir",
+        "heading": "Modula nexşan a bi zîrekiya çêkirî (di qonaxa girêdanê de)",
         "paragraphs": [
-          "Di stûdyoya taybet de hûn dikarin her girê perçeyekê biguherînin: rengên wê, rûbera wê, mezinahiya wê. Em her sêwiranê dinirxînin, nirxekî ji we re dişînin û tenê piştî ku hûn razî bibin dest pê dikin."
+          "Stûdyoya me çêkerekî motîfan ê zîrekiya çêkirî dihewîne ku li dora pejirandina hişk a JSON Schema û Claude API ya Anthropic hatiye sêwirandin. Çêkirina zindî ya nexşan niha bi agahdariyeke zelal a rewşê di stûdyoyê de hatiye rawestandin heta ku pêbawernameyên API temam bibin; şandina fermanan bo sohbetên derveyî nayê bikaranîn.",
+          "Di dema rawestandina çêkirina zindî de, hemû amûrên destî yên CAD ya tora giran — firçe, tijîkirin, neynik, guhertina reng, pîvandina kesane û mohrên amade — çalak û amade ne."
         ]
       },
       {
-        "heading": "Nexşên ku Claude xêz dike",
+        "heading": "Tîm û têkilî",
         "paragraphs": [
-          "Sêwiranêrê nexşan ê bi zîrekiya çêkirî di stûdyoya me ya taybet de dê li ser Claude bixebite, modela zîrekiya çêkirî ya Anthropic, bi rêya Claude API. Hûn nexşekê bi gotinên xwe vedibêjin, Claude wê bi hiriyên me gir bi gir xêz dike, û stûdyo kontrol dike ku bi rastî bi kroşeyê dikare were çêkirin berî ku hûn wê bi cih bikin.",
-          "Heta ku Claude API were girêdan, stûdyo nivîsek amade dide we ku hûn di sohbeta zîrekiya çêkirî ya ku hûn hildibijêrin de bixin, û paşê nexşeya ku hûn vedigerînin dixwîne. Di her du rewşan de jî, em berî çêkirinê her sêwiranê dîsa kontrol dikin."
+          "Nexş ji aliyê tîma me ya berhem, nermalav û hostayan ve li Batman, Tirkiyê tê birêvebirin. Ji bo fermanên stûdyoya taybet, pirsên teknîkî û bazirganî an piştgiriya fermanan bi dev@nexs.studio an WhatsApp bi me re têkilî daynin."
         ]
       }
     ]
   },
   "size-guide": {
     "title": "Rêbera mezinahiyê",
-    "description": "Pîvanên laş ji bo her mezinahiya Nexş, bi santîmetre.",
-    "lead": "Mezinahiyên me li ser pîvanên laş in, ne pîvanên cil. Xwe bipîvin, paşê mezinahiya herî nêzîkî sînga xwe hilbijêrin.",
+    "description": "Tabloya pîvanên laş bi santîmetre ji bo mezinahiyên standard ên Nexş û rêbernameya dayîna pîvanên kesane di stûdyoya taybet de.",
+    "lead": "Mezinahiyên me li ser pîvanên laş hatine avakirin, ne pîvanên rast ên cilê. Xwe bi baldarî bipîvin û mezinahiya herî nêzîk hilbijêrin, an jî hejmarên xwe yên rast li stûdyoya taybet binivîsin.",
     "sections": [
       {
         "heading": "Çawa bipîvin",
@@ -50,15 +51,16 @@
       {
         "heading": "Di navbera du mezinahiyan de ne?",
         "paragraphs": [
-          "Krochet ji cilên çinînê kêmtir dikişe. Ji bo cileke berfireh mezinahiya mezintir hilbijêrin, ji bo cileke nêzîktir ya piçûktir. An jî stûdyoya taybet bi kar bînin, ku perçe li gorî pîvanên we yên xwe tê çêkirin."
+          "Krochet ji cilên çinînê kêmtir dikişe. Ji bo cileke berfireh mezinahiya mezintir hilbijêrin, ji bo cileke nêzîktir ya piçûktir. An jî stûdyoya taybet vekin da ku nexşe rasterast li gorî pîvanên we were çêkirin."
         ]
       }
     ]
   },
   "care": {
     "title": "Lênêrîna krochetê",
-    "description": "Krochetê destçêkirî çawa bişon, ziwa bikin û hilînin da ku bimîne.",
+    "description": "Rêbera temam ji bo şûştina bi dest di ava sar de, ziwakirina dûz, tewandin û parastina cilên krochet ên pembû û merînos.",
     "lead": "Krochetê destçêkirî heke bi nermî were bikaranîn bi salan dimîne. Pêşî her gav etîketa lênêrînê ya li ser perçeya xwe kontrol bikin; ev rêzikên giştî ne.",
+    "imageAlt": "Guleyên rîsên pembû û merînos ên xwezayî yên ji bo cilên krochet ên Nexş hatine amadekirin.",
     "sections": [
       {
         "heading": "Şûştin",
@@ -71,8 +73,8 @@
       {
         "heading": "Ziwakirin",
         "items": [
-          "Perçeyê di destmalekê de bipêçin da ku piraniya avê derkeve.",
-          "Wê li ser destmalekeke zuha ya dûz deynin û dîsa bidin ser şeklê wê.",
+          "Perçeyê di destmaleke paqij de bipêçin da ku piraniya ava zêde derkeve.",
+          "Wê li ser destmaleke zuha ya dûz deynin û dîsa bidin ser şeklê wê.",
           "Wê ji tavê rasterast û ji radyatoran dûr bihêlin û tu carî makîneya ziwakirinê bi kar neynin."
         ]
       },
@@ -81,180 +83,209 @@
         "items": [
           "Krochetê bitewînin; nehelînin. Helandin bi demê re girekan dirêj dike.",
           "Wê paqij û zuha hilînin, bi darê sedirê an lawendê da ku kêzikên cilan nêzîk nebin.",
-          "Topikên piçûk ên tevn (pilling) bi bikaranînê re normal in û bi şeneya qumaşî dikarin werin rakirin."
+          "Topikên sivik ên tevnê (pilling) bi bikaranînê re normal in û bi şeneya qumaşî bi nermî dikarin werin rakirin."
         ]
       },
       {
         "heading": "Girekî kişandî",
         "paragraphs": [
-          "Rîsa şil nebirin. Wê ji hundir bi nermî dîsa bi cih bikin, an jî bi me re têkilî daynin û em ê alîkariyê bikin."
+          "Rîsa şil nebirin. Wê ji hundir bi nermî dîsa bi cih bikin, an jî bi dev@nexs.studio re têkilî daynin û em ê alîkariyê bikin."
         ]
       }
     ]
   },
   "delivery": {
     "title": "Şandin û vegerandin",
-    "description": "Em ji bo kû dişînin, çiqas dike, çiqas dem digire û vegerandin çawa dixebite.",
-    "lead": "Em li Herêma Kurdistanê ya Îraqê, Tirkiyê û derveyî welat dişînin. Şandin ji bo her herêmê yek bihayê rast e.",
+    "description": "Demên çêkirinê yên 7 heta 14 rojan li Nexş, bihayên şandinê yên rast bo Îraq, Tirkiye û cîhanê, gumrik û şertên vegerandinê.",
+    "lead": "Em perçeyan li gorî fermanê çêdikin û ji bo Herêma Kurdistanê ya Îraqê, Tirkiyê û derveyî welat bi yek bihayê rast ê şandinê ji bo her herêmê dişînin.",
+    "closingImageAlt": "Pakêtekî pêçayî yê Nexş ku ji bo şandina herêmî an navneteweyî amade ye.",
     "sections": [
       {
-        "heading": "Çiqas dem digire",
+        "heading": "Demên çêkirin û gihîştinê",
         "items": [
-          "Perçeyên amade di nav 2 heta 4 rojên kar de ji stûdyoya me derdikevin.",
-          "Perçeyên li gorî fermanê berî şandinê 1 heta 3 hefteyan wext digirin.",
-          "Perçeyên stûdyoya taybet bêtir wext digirin; em dem bi nirxê re ji we re dibêjin."
+          "Perçeyên li gorî fermanê berî şandinê 7 heta 14 roj (1 heta 2 hefte) wextê çinîna bi dest digirin.",
+          "Fermanên stûdyoya taybet li gorî hûrgiliyên girê diguherin; dema rastîn a çêkirinê bi pêşniyara nirxê re berî destpêkirinê tê ragihandin.",
+          "Piştî şandinê, gihîştin li Herêma Kurdistanê ya Îraqê 2 heta 4 roj, li Tirkiyê 3 heta 6 roj û li derveyî welat 7 heta 14 roj digire."
+        ]
+      },
+      {
+        "heading": "Kargo û gumrika navneteweyî",
+        "paragraphs": [
+          "Fermanên li Tirkiyê û Herêma Kurdistanê ya Îraqê bi hevkarên kargoyê yên herêmî û fermanên navneteweyî bi kargoya bi şopandin têne şandin.",
+          "Ji bo şandinên derveyî Tirkiyê, her baca gumrikê an baca îtxalatê ya herêmî ku ji aliyê welatê wergir ve were xwestin li ser wergir e."
         ]
       },
       {
         "heading": "Vegerandin",
         "paragraphs": [
-          "Perçeyên amade heta 14 rojan piştî teslîmkirinê dikarin werin vegerandin, heke nehatibin li xwekirin, nehatibin şûştin û di pakêta orîjînal de bin. Pêşî bi me re têkilî daynin û em ê rave bikin ka çawa bişînin.",
-          "Perçeyên li gorî fermanê û yên taybet ji bo we hatine çêkirin, ji ber vê nayên vegerandin, ji bilî ku zirar dîtibin an ji tiştê ku we ferman kiribû cuda bin."
+          "Perçeyên amade yên standard heta 14 rojan piştî teslîmkirinê dikarin werin vegerandin, heke nehatibin li xwekirin, nehatibin şûştin û di pakêta orîjînal de bin. Pêşî ji bo rêwerzan bi dev@nexs.studio re têkilî daynin.",
+          "Perçeyên li gorî fermanê û yên stûdyoya taybet li gorî bijarte û pîvanên we hatine çêkirin, ji ber vê nayên vegerandin ji bilî ku zirar dîtibin an ji sêwirana qebûlkirî bi eşkere cuda bin."
         ]
       },
       {
         "heading": "Perçeya zirardîtî an şaş",
         "paragraphs": [
-          "Heke tiştek zirardîtî digihîje an ne ya ku we ferman kiriye ye, di nav 7 rojan de piştî teslîmkirinê bi hejmara fermanê û wêneyekî bi me re têkilî daynin. Em ê serrast bikin, ji nû ve çêbikin an pereyê we vegerînin."
+          "Heke tiştek zirardîtî digihîje an li gorî fermana we nîne, di nav 7 rojan de piştî teslîmkirinê bi hejmara fermanê û wêneyekî zelal bi me re têkilî daynin. Em ê serrast bikin, ji nû ve çêbikin an pereyê we vegerînin."
         ]
       }
     ]
   },
   "faq": {
     "title": "Pirs",
-    "description": "Bersivên pirsên gelemperî li ser fermanên Nexş, perçeyên taybet û şandinê.",
-    "lead": "Heke pirsa we li vir tune be, ji me re binivîsin. Mirovek her peyamê dixwîne.",
+    "description": "Bersivên pirsên gelemperî li ser cilên krochet ên destçêkirî yên Nexş, stûdyoya CAD ya tora giran, şopandina mêvan, dayîn û şandinê.",
+    "lead": "Heke pirsa we li vir tune be, ji dev@nexs.studio re binivîsin an li ser WhatsApp peyam bişînin.",
     "sections": [
       {
         "heading": "Gelo her perçe bi rastî bi dest hatiye çêkirin?",
         "paragraphs": [
-          "Erê. Krochet bi makîneyê nayê çêkirin, ji ber vê her girê her perçeyê bi dest tê çêkirin."
+          "Erê. Girê krochet bi makîneyên çinînê yên pîşesaziyê nayên çêkirin, ji ber vê her girê her perçeyê li ser nexşeyên giran ên piştrastkirî bi dest tê çêkirin."
         ]
       },
       {
         "heading": "Ez çawa bidim?",
         "paragraphs": [
-          "Li Herêma Kurdistanê û Tirkiyê hûn dikarin dema fermana we digihîje bi nexdî bidin. Hûn dikarin dayînê bi me re li ser WhatsApp jî saz bikin. Dayîna bi kartê zû tê."
+          "Li Herêma Kurdistanê ya Îraqê û Tirkiyê hûn dikarin dema teslîmê bi nexdî bidin an jî dayînê li ser WhatsApp saz bikin. Fermanên navneteweyî li ser WhatsApp têne piştrastkirin û sazkirin. Dayîna serhêl a bi kartê ji bo nûvekirineke pêşerojê hatiye plankirin."
         ]
       },
       {
         "heading": "Gelo hesab hewce ye?",
         "paragraphs": [
-          "Na. Hûn dikarin wekî mêvan ferman bidin. Piştî fermanê hûn girêdanek taybet distînin ku hûn fermana xwe pê bişopînin."
+          "Na. Temamkirina fermanê û daxwazên stûdyoya taybet bi tevahî wekî mêvan dixebitin û tu hesab an têketin ne hewce ye. Piştî şandinê hûn girêdanek taybet û ewle distînin ku pêşketinê pê bişopînin."
         ]
       },
       {
-        "heading": "Perçeyek taybet çawa dixebite?",
+        "heading": "Stûdyoya taybet a giran çawa dixebite?",
         "paragraphs": [
-          "Stûdyoya taybet vekin, perçeyek û mezinahiya xwe hilbijêrin û her girê ku dixwazin biguherînin. Wêne û têbînî lê zêde bikin û bişînin. Em sêwiranê dinirxînin, bi nirx û demekê bersiv didin û tenê piştî ku hûn qebûl bikin dest pê dikin."
+          "Şabloneke vala an perçeyekî ji dikanê hilbijêrin, pîvanên laşê xwe binivîsin, celebên girê û rengên rîsê şane bi şane biguherînin û heke bixwazin wêneyên îlhamê lê zêde bikin. Em nexşeyê dinirxînin, bi nirx û dema çêkirinê bersiv didin û tenê piştî erêkirina we dest pê dikin."
         ]
       },
       {
         "heading": "Sêwiranêrê nexşan ê bi zîrekiya çêkirî çi ye?",
         "paragraphs": [
-          "Di stûdyoyê de hûn dikarin nexşekê bi peyvan rave bikin û bila zîrekiya çêkirî wê bi rîsên me bikişîne. Stûdyo nexşê berî ku hûn bidin kontrol dike û em jî berî çêkirinê dîsa kontrol dikin."
+          "Di stûdyoya me de çêkerekî motîfan ê zîrekiya çêkirî heye ku bi kontrola tora giran tê piştgirîkirin. Heta ku girêdana zindî ya Claude API temam bibe, çêkirina bi zîrekiya çêkirî agahdariyeke rewşê nîşan dide û rawestiyaye; hemû amûrên destî yên edîtora giran û mohrên amade bi tevahî çalak in."
         ]
       },
       {
         "heading": "Ez dikarim fermana xwe biguherînim an betal bikim?",
         "paragraphs": [
-          "Zûtirîn dem bi hejmara fermanê bi me re têkilî daynin. Heta em dest bi çêkirin an şandina perçeya we nekin, em bi gelemperî dikarin wê biguherînin an betal bikin."
+          "Zûtirîn dem bi hejmara fermanê (NX-xxxxxx) bi me re têkilî daynin. Heta ku çinîn an şandin dest pê nekiribe, em bi gelemperî dikarin wê biguherînin an betal bikin."
         ]
       },
       {
         "heading": "Çima du perçeyên heman sêwiranê hinekî cuda xuya dikin?",
         "paragraphs": [
-          "Ji ber ku bi dest têne çêkirin. Cudahiyên piçûk di tengî û rengan de beşek ji her perçeyeke destçêkirî ne."
+          "Ji ber ku her perçe bi dest tê çinîn. Cudahiyên piçûk di tengîya girê û partiyên rengên rîsê de taybetmendiya xwezayî ya krochetê destçêkirî ne."
         ]
       }
     ]
   },
   "contact": {
     "title": "Têkilî",
-    "description": "Çawa bigihînin Nexş.",
-    "lead": "Pirs li ser perçeyekê, fermanekê an ramanekî taybet: em kêfxweş dibin alîkariyê bikin. Heke hejmara fermana an daxwaza we hebe, ji kerema xwe wê binivîsin.",
+    "description": "Ji bo ferman, pêşniyarên stûdyoya taybet û pirsên teknîkî bi dev@nexs.studio an WhatsApp bi tîma Nexş re li Batman, Tirkiyê têkilî daynin.",
+    "lead": "Pirsên li ser fermanekê, nexşeya giran a taybet, mezinahî an pirsên bazirganî û teknîkî: li jêr bi me re têkilî daynin û heke hebe hejmara fermanê binivîsin.",
     "sections": [
       {
-        "heading": "Kengî bersiv didin",
+        "heading": "Demjimêrên piştgiriyê û ziman",
         "paragraphs": [
-          "Em bi gelemperî di nav yek rojê kar de bersiv didin, bi îngilîzî, kurdî, erebî an tirkî."
+          "Tîma me ji Duşem heta Şemiyê, 09:00–18:00 bi dema Tirkiyê (UTC+3) dixebite û bi gelemperî di nav yek rojê kar de bi îngilîzî, kurdî (soranî û kurmancî), erebî an tirkî bersiv dide."
+        ]
+      },
+      {
+        "heading": "Têkiliya rasterast",
+        "paragraphs": [
+          "Ji bo şopandina fermanan, pêşniyarên nirxê yên stûdyoya taybet, vegerandin an pirsên hevkarî û teknîkî, ji dev@nexs.studio re binivîsin an li ser hejmara fermî ya WhatsApp a jêrîn peyam bişînin."
         ]
       }
     ]
   },
   "privacy": {
     "title": "Nepenî",
-    "description": "Nexş çi agahiyên kesane berhev dike û çawa wan bi kar tîne.",
-    "lead": "Em tenê ya ku ji bo çêkirin û şandina fermana we hewce ye berhev dikin. Em agahiyên we nafroşin, reklamê nîşanî we nadin û çerezên şopandinê bi kar neynin.",
+    "description": "Polîtîkaya Nepeniyê ya Nexş: daneyên kesane, çereza fonksiyonel nexs-region, mafên qanûna KVKK 6698 a Tirkiyê û mazûvaniya Firebase.",
+    "lead": "Dîroka destpêkê: 11 Mijdar 2026. Nexş tenê agahiyên ku ji bo çêkirin, nirxandin û şandina fermanên we pêwîst in berhev dike û nepeniya we diparêze.",
     "sections": [
       {
-        "heading": "Em çi berhev dikin",
+        "heading": "Berpirsê daneyan",
+        "paragraphs": [
+          "Nexş ku li Batman, Tirkiyê dixebite (https://nexs.studio), berpirsê daneyan e ji bo daneyên kesane yên ku bi rêya vê malperê têne bikaranîn. Ji bo her pirsa nepeniyê bi dev@nexs.studio re têkilî daynin."
+        ]
+      },
+      {
+        "heading": "Em çi berhev dikin û çima",
         "items": [
-          "Dema hûn ferman didin: navê we, hejmara telefonê, e-name (heke bidin), navnîşana şandinê û ya ku we ferman kiriye.",
-          "Dema hûn daxwazeke taybet dişînin: heman agahiyên têkiliyê, sêwirana we, têbiniyên we û her wêneyê ku hûn bar dikin.",
-          "Ji bo demeke kurt, formeke tevlihev (hash) a navnîşana înternetê ya we, tenê ji bo rawestandina xerabkariyê wekî fermanên spamê yên dubare."
+          "Ferman: navê temam, hejmara telefonê, e-nameya bijarte, bajar û navnîşana şandinê, têbiniyên şandinê û berhemên fermanbarkirî — ji bo pêkanîna peymana kirrînê têne bikaranîn.",
+          "Daxwazên stûdyoya taybet: agahiyên têkiliyê, pîvanên laş, sêwirana tora giran, têbînî û wêneyên barkirî — ji bo nirxandin, dayîna nirx û çêkirina perçeyê têne bikaranîn.",
+          "Ewlehî û sînorkirina rêjeyê: formeke hashkirî ya demkurt a navnîşana torê ku tenê ji bo berjewendiya rewa ya rawestandina spam û fermanên otomatîk tê bikaranîn."
         ]
       },
       {
-        "heading": "Çi li ser cihaza we dimîne",
+        "heading": "Depoya gerokê û çereza pêwîst",
         "paragraphs": [
-          "Sela we, pêşnûmeya stûdyoya we û herêma şandinê ya hilbijartî di geroka we ya xwe de tên tomarkirin da ku dema hûn vegerin li wir bin. Heta hûn ferman nedin an daxwazê nebişînin ew ji me re nayên şandin."
+          "Sela we, perçeyên tomarkirî û pêşnûmeya stûdyoyê li ser cihaza we di depoya gerokê (localStorage) de têne hilanîn û heta hûn fermanekê an daxwazeke taybet neşînin ji serverên me re nayên şandin.",
+          "Dema hûn herêma şandinê hildibijêrin, tenê çerezeke fonksiyonel a pêwîst (nexs-region, heta 1 sal) tê tomarkirin da ku server dirav û bihayê şandinê yê rast nîşan bide. Em çerezên reklam, analîtîk an şopandinê bi kar naynin."
         ]
       },
       {
-        "heading": "Kî bi wan re mijûl dibe",
+        "heading": "Mazûvanî, pêvajokar û veguhastina navneteweyî",
         "paragraphs": [
-          "Malper û daneyên wê li ser Google Firebase têne cîh kirin. Hevkarên şandinê navê, hejmara telefonê û navnîşana ku ji bo teslîmkirina fermana we hewce ne distînin. Heke hûn sêwiranêrê nexşan ê bi zîrekiya çêkirî bi sohbeta xwe ya zîrekiya çêkirî bi kar bînin, ya ku hûn li wir dinivîsin li gorî şertên wê xizmetê tê parvekirin.",
-          "Dema ku sêwiranêrê nexşan li ser Claude API bixebite, danasîna nexşeyê ya ku hûn dinivîsin dê ji bo xêzkirinê ji Anthropic re were şandin, bêyî nav û agahiyên we yên têkiliyê."
+          "Ev malper û daneyên wê li ser binesaziya Google Firebase (App Hosting / Cloud Run li us-central1 û Firestore / Cloud Storage li nam5, Dewletên Yekbûyî) têne cîhkirin, ku di bin kontrolên guncaw ên ewlehiyê de veguhastina daneyan li derveyî Tirkiye û Îraqê digire nav xwe.",
+          "Hevkarên kargoyê tenê nav, hejmara telefonê û navnîşana wergir distînin. Dema di pêşerojê de Claude API di stûdyoyê de were çalakkirin, tenê nivîsa ravekirina nexşeyê — tu carî nav, telefon, e-name an navnîşana we na — dê ji Anthropic re were şandin."
         ]
       },
       {
-        "heading": "Em çiqas dem digirin",
+        "heading": "Dema hilanînê",
         "paragraphs": [
-          "Em tomarên ferman û daxwazan heta ku qanûn ji bo tomarên firotanê dixwaze digirin, û wêneyan tenê heta ku ji bo çêkirina perçeya we hewce ne. Navnîşanên înternetê yên hashkirî di nav rojekê de bixweber têne jêbirin."
+          "Tomarên ferman û danûstandinên bazirganî li gorî demên qanûnî yên muhasebe û bacê yên Tirkiyê têne parastin. Wêneyên referansê yên daxwazên taybet tenê heta qedandina nirxandin û çêkirina perçeyê dimînin. Tomarên hashkirî yên IP di nav 24 saetan de bixweber têne jêbirin."
         ]
       },
       {
-        "heading": "Mafên we",
+        "heading": "Mafên we (di nav de Qanûna KVKK a Tirkiyê hejmar 6698)",
         "paragraphs": [
-          "Hûn dikarin ji me bipirsin ku em çi li ser we digirin, bixwazin ku em wê rast bikin, an jî li cihê ku qanûn destûrê dide bixwazin ku em wê jê bibin. Bi agahiyên di rûpela têkiliyê de bi me re têkilî daynin."
+          "Li gorî Xala 11 a Qanûna Parastina Daneyên Kesane ya Tirkiyê hejmar 6698 (KVKK) û qanûnên pêwendîdar, mafê we heye bizanin gelo daneyên we têne bikaranîn, agahî bixwazin, li cihê ku qanûn destûrê dide serrastkirin an jêbirinê bixwazin û li dijî bikaranîna neqanûnî derkevin. Bi dev@nexs.studio re têkilî daynin."
         ]
       }
     ]
   },
   "terms": {
     "title": "Şertên firotanê",
-    "description": "Şertên ku dema hûn ji Nexş ferman didin derbas dibin.",
-    "lead": "Ev şert li ser her ferman û daxwazeke taybet a ku li vê malperê hatiye dayîn derbas dibin.",
+    "description": "Şertên firotanê yên Nexş ji bo fermanên amade û taybet, betalkirin, demên vegerandina pere, milkê ramanî yê stûdyoyê û qanûna Tirkiyê.",
+    "lead": "Dîroka destpêkê: 11 Mijdar 2026. Ev şert li ser her kirrîn û daxwaza stûdyoya taybet a ku bi rêya https://nexs.studio tê kirin derbas dibin, ku ji aliyê Nexş ve li Batman, Tirkiyê tê birêvebirin.",
     "sections": [
       {
-        "heading": "Ferman",
+        "heading": "Ferman û qebûlkirin",
         "paragraphs": [
-          "Fermana we dema em wê qebûl dikin tê piştrastkirin, ne dema hûn wê didin. Heke em nikaribin perçeyekê çêbikin an bişînin, em ê ji we re bibêjin û ji bo wê tu pere nayê standin."
+          "Fermana we tenê dema ku ji aliyê Nexş ve were qebûlkirin tê piştrastkirin, ne di dema şandinê de. Heke perçeyek nikaribe were çêkirin an gihandin, em ê demildest we agahdar bikin û tu pere nayê standin."
         ]
       },
       {
-        "heading": "Biha",
+        "heading": "Biha û dayîn",
         "paragraphs": [
-          "Biha bi diravê herêma şandinê ya we têne nîşandan û bihayê perçeyê tê de ye. Şandin dema temamkirina fermanê wekî yek bihayê rast ji bo her herêmê tê zêdekirin."
+          "Bihayên berheman bi diravê herêma şandinê ya hilbijartî (IQD, TRY an USD) têne nîşandan û bihayê rast ê şandinê di dema temamkirina fermanê de tê zêdekirin. Rêyên dayînê yên berdest Nexd dema teslîmê (Herêma Kurdistanê ya Îraqê û Tirkiye) û piştrastkirina fermanê bi WhatsApp in."
         ]
       },
       {
-        "heading": "Perçeyên taybet",
+        "heading": "Daxwazên stûdyoya taybet û mafê milkê ramanî",
         "paragraphs": [
-          "Daxwazeke taybet ferman nîne heta ku hûn nirxê me qebûl bikin. Ji ber ku perçeyeke taybet li gorî sêwirana we tê çêkirin, nayê vegerandin, ji bilî ku kêmasî hebe an ji sêwirana ku we qebûl kiriye cuda be. Sêwiranên ku logo, marqe an hunera kesekî din kopî dikin dibe ku werin redkirin."
+          "Şandina sêwiranê ji stûdyoyê daxwaza nirxê ye, ne fermanekî girêdayî, heta ku hûn nirx û dema çêkirinê qebûl bikin. Ji ber ku perçeyên taybet li gorî sêwiran û pîvanên we têne çinîn, nayên vegerandin ji bilî ku kêmasî hebe an ji nexşeya qebûlkirî bi eşkere cuda be.",
+          "Bi barkirina wêneyên referansê an şandina ravekirinên nexşan, hûn piştrast dikin ku mafên pêwîst li cem we hene û daxwaz marqe, logo an mafên kopîkirinê yên kesên din binpê nake; em mafê redkirina sêwiranên binpêker diparêzin. Hemû mafên malpera Nexş, motora CAD ya @nexs/stitch, şablon û nermalavên tora giran ên Nexş in."
+        ]
+      },
+      {
+        "heading": "Betalkirin, vegerandin û paşvegirtina pere",
+        "paragraphs": [
+          "Berî ku çinîn an şandin dest pê bike, hûn dikarin bi hejmara fermanê bi dev@nexs.studio an WhatsApp re têkilî daynin da ku biguherînin an betal bikin. Vegerandina perçeyên standard (heta 14 rojan) û daxwazên perçeyên zirardîtî/şaş (di nav 7 rojan de) wekî ku li rûpela Şandin û Vegerandinê hatiye ravekirin têne rêvebirin.",
+          "Dema ku paşvegirtina pereyê fermanekê hatî dayîn (nexd dema teslîmê an WhatsApp) were pejirandin, di nav 7 heta 14 rojên kar de piştî pejirandinê an wergirtina perçeya vegerandî bi veguhastina bankê an rêya lihevhatî tê şandin."
         ]
       },
       {
         "heading": "Cudahiyên destçêkirî",
         "paragraphs": [
-          "Her perçe bi dest tê çêkirin. Cudahiyên piçûk di mezinahî, tengî û rengan de li gorî wêneyan normal in û ne kêmasî ne."
+          "Her cil bi dest tê çinîn. Cudahiyên piçûk di mezinahî, tengiya girê û rengê rîsê de li gorî wêneyên referansê xwezayî ne û ne kêmasî ne."
         ]
       },
       {
-        "heading": "Vegerandin û kêmasî",
+        "heading": "Qanûna bikarhatî û nakokî",
         "paragraphs": [
-          "Vegerandin, perçeyên zirardîtî û perçeyên şaş wekî di rûpela şandin û vegerandinê de hatiye ravekirin têne birêvebirin."
+          "Ev şert li gorî qanûnên Komara Tirkiyê têne birêvebirin, bêyî ku zirarê bide bendên mecbûrî yên parastina xerîdar li herêma we. Nakokî têne pêşkêşkirin bo Desteyên Hakemtiya Xerîdaran û Dadgehên rayedar ên Batman, Tirkiyê."
         ]
       }
     ]

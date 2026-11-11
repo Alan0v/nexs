@@ -29,7 +29,7 @@ export function SavedPieces() {
       ) : (
         <div className="grid grid-cols-4 gap-x-5 gap-y-[34px] max-[1080px]:grid-cols-3 max-[640px]:grid-cols-2 max-[640px]:gap-x-3 max-[640px]:gap-y-6" data-testid="saved-grid">
           {pieces.map((product) => (
-            <ProductCard key={product.id} product={product} />
+            <ProductCard key={product.id} product={product} headingAs="h2" />
           ))}
         </div>
       )}

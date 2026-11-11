@@ -1,42 +1,43 @@
 {
   "about": {
     "title": "Our story",
-    "description": "Nexş makes crochet clothing by hand, one stitch at a time.",
-    "lead": "Nexş means pattern. Every piece we make starts as a grid of stitches and ends as something you can wear for years.",
+    "description": "Nexş builds parametric stitch-grid CAD software and crafts made-to-measure crochet garments in small batches from Batman, Türkiye.",
+    "lead": "Nexş means pattern. We combine proprietary stitch-grid CAD software with made-to-measure handcrafting so every garment starts as verified digital geometry and lasts for years.",
+    "closingImageAlt": "Artisan hands crocheting a handmade Nexş garment stitch by stitch.",
     "sections": [
       {
-        "heading": "Made by hand",
+        "heading": "A knitwear & crochet technology startup",
         "paragraphs": [
-          "Each piece is crocheted by hand from start to finish. No machine can make a crochet stitch, so every sweater, top and bag carries the hours of the person who made it.",
-          "That is also why small differences between two pieces of the same design are normal. They are the mark of the hand, not a flaw."
+          "Based in Batman, Türkiye (nexs.studio), Nexş serves customers across the Kurdistan Region of Iraq, Türkiye, and worldwide. No machine can replicate a true crochet stitch, so every finished garment still relies on skilled human hands—supported by software built specifically for crochet production.",
+          "Rather than mass-producing seasonal inventory, we craft pieces to order in small batches so nothing is produced without a buyer."
         ]
       },
       {
-        "heading": "Slow on purpose",
+        "heading": "Parametric stitch-grid CAD (@nexs/stitch)",
         "paragraphs": [
-          "We make in small drops instead of big seasons. Many pieces are made to order, so nothing is produced that nobody wants.",
-          "We choose yarns that wash well and wear in gently, and we tell you how to care for them so they last."
+          "Every garment on Nexş is backed by our stitch-grid data model. In the custom studio, body measurements compile directly into proportional garment panels—front, back, sleeves, and trim—where you can edit individual stitches and yarn colours cell by cell.",
+          "Before a request is sent, the studio runs automated maker feasibility checks (flagging excessive colour changes, uneven stitch heights, single-stitch floats, and textured seam edges) and generates exact SVG production charts for our makers."
         ]
       },
       {
-        "heading": "Yours, stitch by stitch",
+        "heading": "AI pattern module (in integration)",
         "paragraphs": [
-          "In the custom studio you can change every stitch of a piece: its colours, its texture, its size. We review every design, send you a price, and only start once you agree."
+          "Our studio includes an AI motif generator designed around strict JSON-schema stitch validation and Anthropic's Claude API. Live AI pattern generation is currently paused with a clear status notice in the studio while API credentials are finalized; external third-party chat prompting is not used.",
+          "While live AI motif generation is paused, every manual stitch-grid CAD tool—brush, fill, mirror, colour replacement, measurement sizing, and built-in motif stamps—is live and ready."
         ]
       },
       {
-        "heading": "Patterns drawn with Claude",
+        "heading": "Team & inquiries",
         "paragraphs": [
-          "The AI pattern designer in our custom studio will run on Claude, the AI model made by Anthropic, through the Claude API. You describe a pattern in your own words, Claude draws it as a grid of stitches in our yarns, and the studio checks that it can really be crocheted before you place it.",
-          "Until the Claude API is connected, the studio gives you a ready-made prompt to paste into the AI chat of your choice, and reads the pattern you paste back. Either way, we check every design again before we make it."
+          "Nexş is operated by our product, software, and maker team in Batman, Türkiye. For custom studio commissions, technical and business inquiries, or order support, contact us at dev@nexs.studio or via WhatsApp."
         ]
       }
     ]
   },
   "size-guide": {
     "title": "Size guide",
-    "description": "Body measurements for each Nexş size, in centimetres.",
-    "lead": "Our sizes are based on body measurements, not garment measurements. Measure yourself, then choose the size closest to your chest.",
+    "description": "Body measurement chart in centimetres for standard Nexş crochet sizes, plus how to order custom studio sizing tailored to your fit.",
+    "lead": "Our sizes are based on body measurements, not flat garment dimensions. Measure yourself carefully, then choose the closest size—or enter exact numbers in the custom studio.",
     "sections": [
       {
         "heading": "How to measure",
@@ -50,15 +51,16 @@
       {
         "heading": "Between two sizes?",
         "paragraphs": [
-          "Crochet has less stretch than knitwear. For a relaxed fit choose the larger size; for a closer fit choose the smaller one. Or use the custom studio, where the piece is made to your own measurements."
+          "Crochet has less stretch than standard knitwear. For a relaxed fit choose the larger size; for a closer fit choose the smaller one. Or open the custom studio to compile a pattern directly from your exact measurements."
         ]
       }
     ]
   },
   "care": {
     "title": "Caring for crochet",
-    "description": "How to wash, dry and store handmade crochet so it lasts.",
-    "lead": "Handmade crochet lasts for years if it is treated gently. Always check the care label on your piece first; these are the general rules.",
+    "description": "Complete care guide on how to hand wash in cool water, flat dry, fold, and maintain handmade cotton and merino crochet garments.",
+    "lead": "Handmade crochet lasts for years when treated gently. Always check the care label on your piece first; these are the general guidelines.",
+    "imageAlt": "Natural cotton and merino yarn skeins prepared for Nexş crochet garments.",
     "sections": [
       {
         "heading": "Washing",
@@ -71,190 +73,219 @@
       {
         "heading": "Drying",
         "items": [
-          "Roll the piece in a towel to take out most of the water.",
+          "Roll the piece in a clean towel to press out excess water.",
           "Lay it flat on a dry towel and ease it back into shape.",
-          "Keep it away from direct sun and radiators, and never use a tumble dryer."
+          "Keep it away from direct sunlight and radiators, and never use a tumble dryer."
         ]
       },
       {
         "heading": "Storing",
         "items": [
           "Fold crochet; do not hang it. Hanging stretches the stitches over time.",
-          "Store it clean and dry, with cedar or lavender to keep moths away.",
-          "Small bobbles of fibre (pilling) are normal with wear and can be removed with a fabric comb."
+          "Store clean and dry, with cedar or lavender to keep moths away.",
+          "Light fibre pilling is normal with wear and can be removed gently with a fabric comb."
         ]
       },
       {
         "heading": "A pulled stitch",
         "paragraphs": [
-          "Do not cut a loose loop. Ease it back into place from the inside, or contact us and we will help."
+          "Do not cut a loose loop. Ease it back into place from the inside, or contact dev@nexs.studio and we will help."
         ]
       }
     ]
   },
   "delivery": {
     "title": "Delivery and returns",
-    "description": "Where we deliver, what it costs, how long it takes and how returns work.",
-    "lead": "We deliver to the Kurdistan Region of Iraq, Türkiye and internationally. Delivery has one flat price per region.",
+    "description": "Nexş 7 to 14 day crafting lead times, regional flat-rate shipping across Iraq, Türkiye, and worldwide, customs rules, and return policies.",
+    "lead": "We craft pieces to order and deliver across the Kurdistan Region of Iraq, Türkiye, and internationally with one transparent flat shipping rate per region.",
+    "closingImageAlt": "A wrapped Nexş handmade parcel prepared for regional or international dispatch.",
     "sections": [
       {
-        "heading": "How long it takes",
+        "heading": "Production & transit times",
         "items": [
-          "Ready pieces leave our studio within 2 to 4 working days.",
-          "Made-to-order pieces take 1 to 3 weeks to make before they are sent.",
-          "Custom studio pieces take longer; we tell you the time with your price."
+          "Made-to-order pieces require 7 to 14 days (1 to 2 weeks) of handcrafting before dispatch.",
+          "Custom studio commissions vary by stitch complexity; your exact crafting timeline is sent with your quote before production begins.",
+          "Once dispatched, transit takes 2 to 4 days in the Kurdistan Region of Iraq, 3 to 6 days within Türkiye, and 7 to 14 days internationally."
+        ]
+      },
+      {
+        "heading": "Couriers & international customs",
+        "paragraphs": [
+          "Orders within Türkiye and the Kurdistan Region of Iraq ship via regional courier partners. International orders ship via tracked courier service.",
+          "For destinations outside Türkiye, any local import duties, VAT, or customs clearance fees charged by the destination country are the responsibility of the recipient."
         ]
       },
       {
         "heading": "Returns",
         "paragraphs": [
-          "Ready pieces can be returned within 14 days of delivery if they are unworn, unwashed and in their original packaging. Contact us first and we will explain how to send it back.",
-          "Made-to-order and custom pieces are made for you, so they cannot be returned unless they arrive damaged or different from what you ordered."
+          "Standard ready-to-ship pieces can be returned within 14 days of delivery if unworn, unwashed, and in their original packaging. Contact dev@nexs.studio first for return instructions.",
+          "Made-to-order and custom studio pieces are crafted specifically to your selection and measurements, so they cannot be returned unless they arrive damaged or materially different from what you ordered."
         ]
       },
       {
         "heading": "Damaged or wrong piece",
         "paragraphs": [
-          "If something arrives damaged or is not what you ordered, contact us within 7 days of delivery with your order number and a photo. We will repair, remake or refund it."
+          "If something arrives damaged or does not match your order, contact us within 7 days of delivery with your order number and a clear photo. We will repair, remake, or refund it."
         ]
       }
     ]
   },
   "faq": {
     "title": "Questions",
-    "description": "Answers to common questions about Nexş orders, custom pieces and delivery.",
-    "lead": "If your question is not here, write to us. A person reads every message.",
+    "description": "Answers to common questions about Nexş handmade crochet garments, the stitch-grid CAD studio, guest tracking, payments, and shipping.",
+    "lead": "If your question is not listed here, write to dev@nexs.studio or message us on WhatsApp.",
     "sections": [
       {
         "heading": "Is every piece really handmade?",
         "paragraphs": [
-          "Yes. Crochet cannot be made by machine, so every stitch of every piece is made by hand."
+          "Yes. Crochet stitches cannot be produced by industrial knitting machines, so every stitch of every piece is crocheted by hand from verified stitch charts."
         ]
       },
       {
         "heading": "How do I pay?",
         "paragraphs": [
-          "In the Kurdistan Region and Türkiye you can pay in cash when your order arrives. You can also arrange payment with us on WhatsApp. Card payment is coming soon."
+          "In the Kurdistan Region of Iraq and Türkiye, you can pay in cash on delivery or arrange payment via WhatsApp. International orders are confirmed and arranged via WhatsApp. Online card checkout is planned for a future update."
         ]
       },
       {
         "heading": "Do I need an account?",
         "paragraphs": [
-          "No. You can order as a guest. After you order you get a private link where you can follow it."
+          "No. Checkout and custom studio requests work entirely as a guest—no account or login is required. After submitting, you receive a private, tokenized link to track production and delivery."
         ]
       },
       {
-        "heading": "How does a custom piece work?",
+        "heading": "How does the custom stitch studio work?",
         "paragraphs": [
-          "Open the custom studio, choose a piece and your size, and change any stitch you like. Add photos and notes, and send it. We review the design, reply with a price and a time, and start only after you accept."
+          "Choose a blank garment template or a piece from the shop, enter your body measurements, edit stitch types and yarn colours cell by cell, and attach optional inspiration photos. We review the chart, reply with a price and crafting timeline, and start production only after you accept."
         ]
       },
       {
         "heading": "What is the AI pattern designer?",
         "paragraphs": [
-          "In the studio you can describe a pattern in words and have an AI draw it in our yarns. The studio checks the pattern before you place it, and we check it again before we make it."
+          "Our studio includes an AI motif generator backed by stitch-grid validation. While the live Claude API connection is being finalized, AI generation displays a status notice and is paused; all manual stitch editing tools and built-in motif stamps are fully active."
         ]
       },
       {
         "heading": "Can I change or cancel my order?",
         "paragraphs": [
-          "Contact us as soon as possible with your order number. Until we start making or sending your piece, we can usually change or cancel it."
+          "Contact us as soon as possible with your order number (NX-xxxxxx). As long as crafting or dispatch has not started, we can usually adjust or cancel your order."
         ]
       },
       {
         "heading": "Why do two pieces of the same design look slightly different?",
         "paragraphs": [
-          "Because they are made by hand. Small differences in tension and colour are part of every handmade piece."
+          "Because every piece is crafted by hand. Subtle variations in stitch tension and yarn dye lots are natural characteristics of handmade crochet."
         ]
       }
     ]
   },
   "contact": {
     "title": "Contact",
-    "description": "How to reach Nexş.",
-    "lead": "Questions about a piece, an order or a custom idea: we are happy to help. Please include your order or request number if you have one.",
+    "description": "Contact the Nexş team in Batman, Türkiye via dev@nexs.studio or WhatsApp for orders, custom stitch studio quotes, and tech inquiries.",
+    "lead": "Questions about an order, custom stitch chart, sizing, or business and technology inquiries: reach us directly below and include your order or request number if applicable.",
     "sections": [
       {
-        "heading": "When we reply",
+        "heading": "Support hours & languages",
         "paragraphs": [
-          "We usually reply within one working day, in English, Kurdish, Arabic or Turkish."
+          "Our team operates Monday to Saturday, 09:00–18:00 TRT (UTC+3), and typically replies within one working day in English, Kurdish (Sorani and Kurmanji), Arabic, or Turkish."
+        ]
+      },
+      {
+        "heading": "Direct inquiries",
+        "paragraphs": [
+          "For order tracking, custom studio quotes, returns, or partnership and technical inquiries, email dev@nexs.studio or message our official WhatsApp number listed below."
         ]
       }
     ]
   },
   "privacy": {
     "title": "Privacy",
-    "description": "What personal information Nexş collects and how it is used.",
-    "lead": "We only collect what we need to make and deliver your order. We do not sell your information, show you ads or use tracking cookies.",
+    "description": "Nexş Privacy Policy: personal data collected, nexs-region functional cookie, Turkish KVKK Law No. 6698 rights, and cross-border hosting.",
+    "lead": "Effective date: November 11, 2026. Nexş collects only the information needed to craft, quote, and deliver your orders while protecting your privacy.",
     "sections": [
       {
-        "heading": "What we collect",
+        "heading": "Data controller",
+        "paragraphs": [
+          "Nexş, operating from Batman, Türkiye (https://nexs.studio), is the data controller responsible for personal data processed through this site. For any privacy inquiry, contact dev@nexs.studio."
+        ]
+      },
+      {
+        "heading": "What we collect and why",
         "items": [
-          "When you order: your name, phone number, email (if you give one), delivery address, and what you ordered.",
-          "When you send a custom request: the same contact details, your design, your notes and any photos you upload.",
-          "For a short time, a scrambled (hashed) form of your internet address, used only to stop abuse such as repeated spam orders."
+          "Orders: your full name, phone number, optional email address, delivery city and street address, delivery notes, and ordered items—processed to fulfil your purchase contract.",
+          "Custom studio requests: your contact details, garment measurements, stitch-grid design, notes, and uploaded inspiration photos—processed to evaluate feasibility, prepare a quote, and craft your garment.",
+          "Security & rate limiting: a short-lived cryptographic hash of your network address used strictly for legitimate-interest abuse prevention against automated spam orders and uploads."
         ]
       },
       {
-        "heading": "What stays on your device",
+        "heading": "Browser storage vs. essential cookie",
         "paragraphs": [
-          "Your bag, your studio draft and your chosen delivery region are saved in your own browser so they are still there when you come back. They are not sent to us until you order or send a request."
+          "Your shopping bag, saved pieces list, and unfinished studio draft are stored locally in your browser's storage (localStorage) and are not transmitted to our servers until you submit an order or custom request.",
+          "When you select a delivery region, we store a single strictly necessary functional cookie (nexs-region, valid for up to 1 year) so the server renders accurate currency and shipping rates across requests. We do not use advertising, analytics, or cross-site tracking cookies."
         ]
       },
       {
-        "heading": "Who handles it",
+        "heading": "Hosting, processors & cross-border transfers",
         "paragraphs": [
-          "The site and its data are hosted by Google Firebase. Delivery partners receive the name, phone number and address they need to deliver your order. If you use the AI pattern designer with your own AI chat, what you type there is shared with that service under its own terms.",
-          "Once the AI pattern designer runs on the Claude API, the pattern description you type will be sent to Anthropic to draw it. Your name and contact details are not sent with it."
+          "This website and its application data are hosted on Google Firebase infrastructure (App Hosting / Cloud Run in us-central1 and Firestore / Cloud Storage in nam5, United States), which involves cross-border data processing outside Türkiye and Iraq under appropriate technical access controls.",
+          "Delivery couriers receive only the recipient name, phone number, and address required to deliver your parcel. When the Claude API pattern designer is enabled in the studio, only the pattern description text—never your name, phone, email, or address—is sent to Anthropic."
         ]
       },
       {
-        "heading": "How long we keep it",
+        "heading": "Retention",
         "paragraphs": [
-          "We keep order and request records for as long as the law requires for sales records, and photos only as long as they are needed to make your piece. Hashed internet addresses are deleted automatically within a day."
+          "Order and commercial transaction records are retained for statutory accounting and tax retention periods required under Turkish law. Uploaded custom-request reference photos are retained only while needed to review and craft your piece. Hashed IP rate-limit records expire automatically within 24 hours."
         ]
       },
       {
-        "heading": "Your rights",
+        "heading": "Your rights (including Turkish KVKK Law No. 6698)",
         "paragraphs": [
-          "You can ask us what we hold about you, ask us to correct it, or ask us to delete it where the law allows. Contact us using the details on the contact page."
+          "Under Article 11 of Turkish Law No. 6698 on the Protection of Personal Data (KVKK) and applicable privacy laws, you have the right to learn whether your personal data are processed, request information, request correction or deletion where permitted by law, and object to unlawful processing. Contact dev@nexs.studio to exercise these rights."
         ]
       }
     ]
   },
   "terms": {
     "title": "Terms of sale",
-    "description": "The terms that apply when you order from Nexş.",
-    "lead": "These terms apply to every order and custom request placed on this site.",
+    "description": "Nexş Terms of Sale covering ready-made and custom crochet orders, cancellations, refunds, studio intellectual property, and Turkish law.",
+    "lead": "Effective date: November 11, 2026. These terms govern every purchase and custom studio request placed through https://nexs.studio, operated by Nexş in Batman, Türkiye.",
     "sections": [
       {
-        "heading": "Orders",
+        "heading": "Orders & acceptance",
         "paragraphs": [
-          "Your order is confirmed when we accept it, not when you place it. If we cannot make or deliver a piece, we will tell you and you will not be charged for it."
+          "An order is confirmed only once accepted by Nexş, not at the moment of submission. If a piece cannot be crafted or delivered to your location, we will notify you promptly and no payment will be collected."
         ]
       },
       {
-        "heading": "Prices",
+        "heading": "Pricing & payment",
         "paragraphs": [
-          "Prices are shown in the currency of your delivery region and include the price of the piece. Delivery is added at checkout as one flat price per region."
+          "Product prices are displayed in the currency of your selected delivery region (IQD, TRY, or USD) and exclude flat regional delivery fees until added at checkout. Available payment methods are Cash on Delivery (Iraq KRG and Türkiye) and WhatsApp order confirmation."
         ]
       },
       {
-        "heading": "Custom pieces",
+        "heading": "Custom studio requests & intellectual property",
         "paragraphs": [
-          "A custom request is not an order until you accept our price. Because a custom piece is made to your design, it cannot be returned unless it is faulty or differs from the design you accepted. Designs that copy someone else's logo, brand or artwork may be declined."
+          "A custom studio submission is a quote request, not a binding order, until you accept our quoted price and crafting timeline. Because custom pieces are crocheted specifically to your design and measurements, they are non-returnable unless faulty or materially different from the accepted chart.",
+          "By uploading reference photos or submitting pattern prompts, you warrant that you hold the necessary rights and that the request does not infringe third-party trademarks, logos, or copyrights; we reserve the right to decline infringing designs. All rights in the Nexş website, @nexs/stitch CAD engine, built-in templates, and stitch-grid software remain the property of Nexş."
         ]
       },
       {
-        "heading": "Handmade differences",
+        "heading": "Cancellations, returns & refunds",
         "paragraphs": [
-          "Every piece is made by hand. Small differences in size, tension and colour from the photos are normal and are not a fault."
+          "You may request cancellation or changes before crafting or dispatch begins by contacting dev@nexs.studio or WhatsApp with your order number. Eligible returns for standard ready-to-ship pieces (within 14 days of delivery) and confirmed faulty/damaged claims (reported within 7 days) are handled as described on the Delivery and Returns page.",
+          "Where a refund is approved on a paid Cash on Delivery or WhatsApp order, it is issued via bank transfer or the agreed payout channel within 7 to 14 business days after approval or receipt of the returned item."
         ]
       },
       {
-        "heading": "Returns and faults",
+        "heading": "Handmade tolerances",
         "paragraphs": [
-          "Returns, damaged pieces and wrong pieces are handled as described on the delivery and returns page."
+          "Every garment is crocheted by hand. Minor variations in dimension, stitch tension, and yarn shade compared to reference photography are inherent to handmade work and do not constitute a defect."
+        ]
+      },
+      {
+        "heading": "Governing law & disputes",
+        "paragraphs": [
+          "These terms are governed by the laws of the Republic of Türkiye, without prejudice to mandatory consumer protection provisions applicable in your jurisdiction. Disputes shall be submitted to the competent Consumer Arbitration Committees and Courts of Batman, Türkiye."
         ]
       }
     ]

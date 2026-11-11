@@ -1,6 +1,16 @@
+import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { LoopVideo } from '@/components/brand/LoopVideo';
 import { ButtonLink } from '@/components/ui/Button';
+
+export async function generateMetadata(): Promise<Metadata> {
+  try {
+    const t = await getTranslations('notFound');
+    return { title: t('eyebrow'), robots: { index: false, follow: false } };
+  } catch {
+    return { title: '404', robots: { index: false, follow: false } };
+  }
+}
 
 /** Unknown addresses inside a locale (and missing orders or requests), with the site around them. */
 export default async function LocaleNotFound() {

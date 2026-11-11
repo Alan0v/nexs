@@ -141,9 +141,31 @@ test('submitting an empty form shows field errors, focuses the first and does no
   await expect(page.getByTestId('form-summary')).toContainText('Please fix these fields');
   await expect(page).toHaveURL(/\/en\/checkout$/);
 
-  // Typing into a field clears its error.
+  // Typing into a field clears its error; clearing the last error clears the summary banner.
   await page.locator('#checkout-name').fill('Layla Hassan');
   await expect(page.locator('#checkout-name-error')).toHaveCount(0);
+  await page.locator('#checkout-phone').fill('0750 123 4567');
+  await page.locator('#checkout-city').fill('Erbil');
+  await page.locator('#checkout-address').fill('100 Meter Road, building 4');
+  await expect(page.getByTestId('form-summary')).toBeEmpty();
+});
+
+test('phone normalisation handles country prefix without + and directional marks, and cart caps at 10', async ({ page }) => {
+  await seedBag(page, { lines: [{ productId: 'bobble-cardigan', colorwayId: 'rose', size: 'M', quantity: 10 }] });
+  await page.goto('/en/checkout');
+  await expect(page.getByTestId('summary-total')).toBeVisible();
+
+  const phone = page.getByLabel('Phone number');
+  await phone.fill('964 750 123 4567');
+  await phone.blur();
+  await expect(page.getByTestId('phone-normalized')).toContainText('+9647501234567');
+
+  await phone.fill('\u2066+964 750 123 4567\u2069');
+  await expect(page.getByTestId('phone-normalized')).toContainText('+9647501234567');
+
+  await page.getByRole('button', { name: 'Bag', exact: true }).click();
+  const drawer = page.getByTestId('cart-drawer');
+  await expect(drawer.getByRole('button', { name: 'Increase quantity' })).toBeDisabled();
 });
 
 test('a phone number that does not fit the region is refused', async ({ page }) => {

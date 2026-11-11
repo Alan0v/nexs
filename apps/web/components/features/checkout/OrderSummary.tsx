@@ -48,7 +48,7 @@ export function OrderSummary({ state }: { state: QuoteState }) {
 
       {!quote && status !== 'error' && <p className="text-muted">{t('loading')}</p>}
 
-      {quote && (
+      {quote && status !== 'error' && (
         <div className={cn('grid gap-4 transition-opacity', status === 'loading' && 'opacity-50')}>
           {quote.unavailable.length > 0 && <UnavailableNotice items={quote.unavailable} />}
           {quote.lines.length > 0 && (

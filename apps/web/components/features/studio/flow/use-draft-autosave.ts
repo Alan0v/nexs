@@ -19,7 +19,6 @@ function save() {
     references: s.references,
     contact: s.contact,
     aiMotifs: s.aiMotifs,
-    aiExternal: s.aiExternal,
   });
 }
 

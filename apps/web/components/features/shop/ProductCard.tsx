@@ -30,6 +30,8 @@ type Props = {
   hidden?: boolean;
   /** Shows this yarn first, when the shop is filtered to it. */
   yarnId?: string;
+  /** Heading level matching the parent section hierarchy (`h2` under page `h1`, `h3` under `h2`). */
+  headingAs?: 'h2' | 'h3';
 };
 
 /**
@@ -37,7 +39,7 @@ type Props = {
  * piece's page. A phone swipes the photo to see it worn and adds with the "+"; a mouse fades to the
  * worn photo and picks a size on the card. Swatches change the colourway, and adding uses it.
  */
-export function ProductCard({ product, hidden = false, yarnId }: Props) {
+export function ProductCard({ product, hidden = false, yarnId, headingAs: Heading = 'h3' }: Props) {
   const t = useTranslations('product');
   const { yarnById } = useShop();
   const { text, price, categoryName } = useShopText();
@@ -61,6 +63,8 @@ export function ProductCard({ product, hidden = false, yarnId }: Props) {
     return yarn ? text(yarn.name) : '';
   };
   const label = text(name);
+  const shownYarn = yarnName(shown.yarnId);
+  const frontAlt = shown.alt ? text(shown.alt) : shownYarn ? `${label} — ${shownYarn}` : label;
   const cardBadges = CARD_BADGES.filter((badge) => badges.includes(badge)).slice(0, 1);
 
   const pick = (id: string) => {
@@ -92,11 +96,11 @@ export function ProductCard({ product, hidden = false, yarnId }: Props) {
             className="flex size-full snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] mouse:relative mouse:overflow-hidden [&::-webkit-scrollbar]:hidden"
           >
             <span className={cn(slide, worn ? 'mouse:group-hover/card:scale-[1.03] mouse:group-hover/card:opacity-0' : 'mouse:duration-[1400ms] mouse:group-hover/card:scale-[1.08]')}>
-              <ProductArt product={product} colorwayId={shown.id} className="w-[80%]" />
+              <ProductArt product={product} colorwayId={shown.id} alt={frontAlt} className="w-[80%]" />
             </span>
             {worn ? (
               <span className={cn(slide, 'mouse:scale-[1.03] mouse:opacity-0 mouse:group-hover/card:scale-100 mouse:group-hover/card:opacity-100')}>
-                <Image src={worn.src} loader={photoLoader} alt="" fill sizes="(max-width: 640px) 50vw, 25vw" draggable={false} className="object-cover select-none" />
+                <Image src={worn.src} loader={photoLoader} alt={text(worn.alt)} fill sizes="(max-width: 640px) 50vw, 25vw" draggable={false} className="object-cover select-none" />
               </span>
             ) : null}
           </div>
@@ -152,12 +156,12 @@ export function ProductCard({ product, hidden = false, yarnId }: Props) {
       </div>
       <div data-meta className="relative grid gap-1 touchy:gap-0">
         <div className="flex items-baseline justify-between gap-2.5 touchy:grid touchy:gap-0">
-          <h3 className="min-w-0 font-latin text-[1.15rem] font-[650] tracking-[-0.02em] touchy:truncate touchy:text-[1rem]">
+          <Heading className="min-w-0 font-latin text-[1.15rem] font-[650] tracking-[-0.02em] touchy:truncate touchy:text-[1rem]">
             {/* Stretched over the words, so the whole text block opens the piece. */}
             <Link href={href} className="no-underline after:absolute after:inset-0 hover:underline">
               {label}
             </Link>
-          </h3>
+          </Heading>
           <span className="font-bold tabular-nums whitespace-nowrap [unicode-bidi:plaintext] touchy:text-[.95rem]">{price(product)}</span>
         </div>
         <span className="text-[.88rem] text-muted touchy:hidden">{text(product.data.material)}</span>

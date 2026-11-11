@@ -15,7 +15,6 @@ import type { PatternMode } from '@/lib/studio/pattern-mode';
 import { needsMeasurements } from '@/lib/studio/steps';
 import type { Cell } from '@/lib/studio/view';
 import { AiPatternPanel } from './ai/AiPatternPanel';
-import { ExternalPatternPanel } from './ai/external/ExternalPatternPanel';
 import { AnalysisPanel } from './AnalysisPanel';
 import { EditorCanvas, type CanvasHandle } from './EditorCanvas';
 import { PanelTabs } from './PanelTabs';
@@ -76,7 +75,7 @@ function DesignEditor({ design, patternMode }: { design: StitchDesign; patternMo
   const hexOf = useCallback((id: string) => yarnById.get(id)?.hex ?? FALLBACK_HEX, [yarnById]);
   const base = design.palette[0]!;
   const tools = useEditorTools(design, yarns.find((y) => y.id !== base)?.id ?? base);
-  // Both AI panels end the same way: the new motif becomes the stamp, with the repeat it was designed for.
+  // When the AI designer makes a motif, it becomes the stamp with the repeat it was designed for.
   const stampGenerated = (choice: StampChoice, tile: TileMode) => {
     tools.setMotifId(choice);
     tools.setTile(tile);
@@ -185,8 +184,7 @@ function DesignEditor({ design, patternMode }: { design: StitchDesign; patternMo
               onTile={tools.setTile}
             />
           )}
-          {patternMode === 'api' && <AiPatternPanel onStamp={stampGenerated} />}
-          {patternMode === 'external' && <ExternalPatternPanel onStamp={stampGenerated} />}
+          {patternMode !== 'off' && <AiPatternPanel available={patternMode === 'api'} onStamp={stampGenerated} />}
           <ReplaceColour design={design} panelId={panelId} onCommit={commit} />
           <AnalysisPanel
             design={design}

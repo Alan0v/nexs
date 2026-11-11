@@ -51,6 +51,16 @@ describe('ClaudePatternGenerator', () => {
   it('turns API errors into failed instead of throwing', async () => {
     expect(await new ClaudePatternGenerator(fakeClient(new Error('network down')).client).generate(request)).toEqual({ kind: 'failed' });
   });
+
+  it('fast-fails without calling the SDK when no client or API key is configured', async () => {
+    const prev = process.env.ANTHROPIC_API_KEY;
+    delete process.env.ANTHROPIC_API_KEY;
+    try {
+      expect(await new ClaudePatternGenerator().generate(request)).toEqual({ kind: 'failed' });
+    } finally {
+      if (prev !== undefined) process.env.ANTHROPIC_API_KEY = prev;
+    }
+  });
 });
 
 describe('PatternDesignService', () => {

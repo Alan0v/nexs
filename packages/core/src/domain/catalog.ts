@@ -41,7 +41,9 @@ export const productDataSchema = z.object({
   /** Price per currency in minor units. A product without a price in a region's currency is not sold there. */
   prices: z.partialRecord(currencyCodeSchema, z.number().int().nonnegative()),
   /** `image` is that colourway's picture; without one the product falls back to `placeholderArt`. */
-  colorways: z.array(z.object({ id: idSchema, yarnId: idSchema, image: z.string().min(1).optional() })).min(1),
+  colorways: z
+    .array(z.object({ id: idSchema, yarnId: idSchema, image: z.string().min(1).optional(), alt: localizedTextSchema.optional() }))
+    .min(1),
   sizes: z.array(sizeSchema).min(1),
   /** Whether "made to my measurements" is offered (goes through a custom request, not the cart). */
   customSizing: z.boolean(),

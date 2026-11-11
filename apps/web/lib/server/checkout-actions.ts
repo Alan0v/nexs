@@ -2,8 +2,8 @@
 
 import { getTranslations } from 'next-intl/server';
 import { DEFAULT_LOCALE, localeCodeSchema, paymentMethodIdSchema, regionIdSchema } from '@nexs/config';
-import { DomainError, type CheckoutQuote } from '@nexs/core';
-import { FIELD_NAMES, fieldOfIssue, toCustomer, type FieldName, type FormValues } from '@/lib/checkout/customer-form';
+import { Cart, DomainError, type CheckoutQuote, type PaymentInstruction } from '@nexs/core';
+import { FIELD_NAMES, fieldOfIssue, invalidFields, toCustomer, type FieldName, type FormValues } from '@/lib/checkout/customer-form';
 import { clientAddress, issuesOf } from './action-support';
 import { checkout, rateLimits } from './shop';
 
@@ -22,8 +22,8 @@ export type PlaceOrderInput = {
 };
 
 export type PlaceOrderResult =
-  | { ok: true; number: string; token: string }
-  | { ok: false; message: string; fields?: Partial<Record<FieldName, string>> };
+  | { ok: true; number: string; token: string; payment: PaymentInstruction }
+  | { ok: false; message: string; fields?: Partial<Record<FieldName, string>>; code?: string };
 
 /** Domain error codes that have a message of their own; anything else gets the generic one. */
 const DOMAIN_CODES = [
@@ -52,30 +52,52 @@ export async function quoteAction(cart: unknown, regionId: unknown): Promise<Che
 export async function placeOrderAction(input: PlaceOrderInput): Promise<PlaceOrderResult> {
   const locale = localeCodeSchema.safeParse(input.locale);
   const t = await getTranslations({ locale: locale.success ? locale.data : DEFAULT_LOCALE, namespace: 'errors' });
-  const fail = (message: string, fields?: Partial<Record<FieldName, string>>): PlaceOrderResult => ({ ok: false, message, fields });
+  const fail = (message: string, fields?: Partial<Record<FieldName, string>>, code?: string): PlaceOrderResult => ({
+    ok: false,
+    message,
+    fields,
+    code,
+  });
 
   // A real shopper never sees this input. Say nothing useful to a bot that filled it in.
   if (typeof input.website === 'string' && input.website !== '') return fail(t('generic'));
-
-  if (!(await rateLimits.take(`order:${await clientAddress()}`, ORDER_LIMIT))) return fail(t('rateLimited'));
 
   const region = regionIdSchema.safeParse(input.regionId);
   const method = paymentMethodIdSchema.safeParse(input.paymentMethod);
   if (!locale.success || !region.success || !method.success) return fail(t('generic'));
 
+  let cart: Cart;
+  try {
+    cart = Cart.fromData(input.cart);
+  } catch (error) {
+    if (issuesOf(error)) return fail(t('generic'));
+    throw error;
+  }
+  if (cart.isEmpty) return fail(t('cart_empty'), undefined, 'cart_empty');
+
   const values = Object.fromEntries(
     FIELD_NAMES.map((name) => [name, typeof input.values?.[name] === 'string' ? input.values[name] : '']),
   ) as FormValues;
 
+  const bad = invalidFields(values, region.data);
+  if (bad.length) {
+    return fail(
+      t('summary'),
+      Object.fromEntries(bad.map((name) => [name, t(`fields.${name}`)])),
+    );
+  }
+
   try {
-    const { order } = await checkout.placeOrder({
-      cart: input.cart,
+    if (!(await rateLimits.take(`order:${await clientAddress()}`, ORDER_LIMIT))) return fail(t('rateLimited'));
+
+    const { order, payment } = await checkout.placeOrder({
+      cart: cart.toData(),
       regionId: region.data,
       paymentMethod: method.data,
       customer: toCustomer(values),
       locale: locale.data,
     });
-    return { ok: true, number: order.number, token: order.data.trackingToken };
+    return { ok: true, number: order.number, token: order.data.trackingToken, payment };
   } catch (error) {
     const issues = issuesOf(error);
     if (issues) {
@@ -88,8 +110,8 @@ export async function placeOrderAction(input: PlaceOrderInput): Promise<PlaceOrd
     }
     if (error instanceof DomainError) {
       const code = domainCode(error.code);
-      if (code === 'phone_invalid') return fail(t('summary'), { phone: t('fields.phone') });
-      return fail(t(code ?? 'generic'));
+      if (code === 'phone_invalid') return fail(t('summary'), { phone: t('fields.phone') }, code);
+      return fail(t(code ?? 'generic'), undefined, code);
     }
     // Only the error's type is logged: messages and stacks can carry what the shopper typed.
     console.error('[nexs] placing an order failed:', error instanceof Error ? error.name : 'unknown');

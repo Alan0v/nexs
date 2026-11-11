@@ -1,10 +1,10 @@
 import { defineConfig, devices } from '@playwright/test';
 
 // One production build serves two servers that differ only in how the AI pattern designer is
-// offered: the API designer on a canned generator, and the copy-and-paste flow with no server work.
+// configured: the canned e2e generator (`fake`) and the default server without API credentials.
 const API_PORT = 3100;
-const EXTERNAL_PORT = 3101;
-const EXTERNAL_SPEC = /ai-external\.spec\.ts/;
+const DEFAULT_PORT = 3101;
+const WARNING_SPEC = /ai-warning\.spec\.ts/;
 
 export default defineConfig({
   testDir: './e2e',
@@ -16,12 +16,11 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
   projects: [
-    { name: 'chromium', testIgnore: EXTERNAL_SPEC, use: { ...devices['Desktop Chrome'], baseURL: `http://localhost:${API_PORT}` } },
+    { name: 'chromium', testIgnore: WARNING_SPEC, use: { ...devices['Desktop Chrome'], baseURL: `http://localhost:${API_PORT}` } },
     {
-      name: 'chromium-external',
-      testMatch: EXTERNAL_SPEC,
-      // Reading the clipboard back in a test needs these; the page itself asks for nothing.
-      use: { ...devices['Desktop Chrome'], baseURL: `http://localhost:${EXTERNAL_PORT}`, permissions: ['clipboard-read', 'clipboard-write'] },
+      name: 'chromium-unconfigured',
+      testMatch: WARNING_SPEC,
+      use: { ...devices['Desktop Chrome'], baseURL: `http://localhost:${DEFAULT_PORT}` },
     },
   ],
   webServer: [
@@ -37,10 +36,10 @@ export default defineConfig({
     },
     {
       // Playwright starts these in order and waits for each, so the build above has finished and
-      // this only has to start. It reads the same `.next` output.
-      command: `pnpm exec next start --port ${EXTERNAL_PORT}`,
-      url: `http://localhost:${EXTERNAL_PORT}/en`,
-      env: { NEXS_AI_PATTERNS: 'external' },
+      // this only has to start. It reads the same `.next` output without AI API credentials.
+      command: `pnpm exec next start --port ${DEFAULT_PORT}`,
+      url: `http://localhost:${DEFAULT_PORT}/en`,
+      env: { NEXS_AI_PATTERNS: '', ANTHROPIC_API_KEY: '' },
       reuseExistingServer: !process.env.CI,
       timeout: 60_000,
     },

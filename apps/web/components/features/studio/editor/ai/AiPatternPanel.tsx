@@ -18,6 +18,8 @@ import { YarnChoice } from './YarnChoice';
 const PROMPT_ID = 'ai-prompt';
 
 type Props = {
+  /** Whether the Claude API (or test fake) is ready to generate new patterns. */
+  available?: boolean;
   /** The shopper chose "Use as stamp": select this motif and its repeat on the stamp tool. */
   onStamp: (choice: StampChoice, tile: TileMode) => void;
 };
@@ -26,7 +28,7 @@ type Props = {
  * The AI pattern designer in the editor's side panel: describe a motif, wait for the design, then
  * stamp it onto the garment. Everything here is private to the shopper until they send the request.
  */
-export function AiPatternPanel({ onStamp }: Props) {
+export function AiPatternPanel({ available = true, onStamp }: Props) {
   const t = useTranslations('aiPattern');
   const { yarns } = useShop();
   const aiMotifs = useStudioStore((s) => s.aiMotifs);
@@ -64,6 +66,7 @@ export function AiPatternPanel({ onStamp }: Props) {
   }, [promptError]);
 
   const run = async (text: string) => {
+    if (!available) return;
     setLive(t('generating'));
     const id = await design(text, yarnIds);
     setLive('');
@@ -89,13 +92,25 @@ export function AiPatternPanel({ onStamp }: Props) {
   };
 
   return (
-    <section aria-labelledby="ai-title" aria-busy={busy} className="grid gap-4 rounded-3xl border-[1.5px] border-dashed border-coal/35 p-4" data-testid="ai-panel">
+    <section
+      aria-labelledby="ai-title"
+      aria-busy={busy}
+      className="grid gap-4 rounded-3xl border-[1.5px] border-dashed border-coal/35 p-4"
+      data-testid="ai-panel"
+      data-mode={available ? 'api' : 'unavailable'}
+    >
       <div className="grid gap-1">
         <h2 id="ai-title" className="text-xl">
           {t('title')}
         </h2>
         <p className="text-[.9rem] text-muted">{t('intro')}</p>
       </div>
+      {!available && (
+        <div role="status" data-testid="ai-warning" className="grid gap-2 rounded-2xl border-[1.5px] border-solid border-gold bg-gold/10 p-4">
+          <p className="font-semibold">{t('warning.title')}</p>
+          <p className="text-[.9rem] text-muted">{t('warning.body')}</p>
+        </div>
+      )}
       <p role="status" aria-live="polite" className="sr-only" data-testid="ai-live">
         {live}
       </p>
@@ -107,7 +122,7 @@ export function AiPatternPanel({ onStamp }: Props) {
         }}
         noValidate
       >
-        <fieldset disabled={busy} className="m-0 grid min-w-0 gap-4 border-0 p-0">
+        <fieldset disabled={busy || !available} className="m-0 grid min-w-0 gap-4 border-0 p-0">
           <legend className="sr-only">{t('title')}</legend>
           <PromptField
             id={PROMPT_ID}
@@ -127,7 +142,7 @@ export function AiPatternPanel({ onStamp }: Props) {
             }}
           />
           <YarnChoice selected={yarnIds} onChange={setYarnIds} />
-          <Button type="submit" data-testid="ai-generate" className="justify-self-start">
+          <Button type="submit" data-testid="ai-generate" className="justify-self-start disabled:pointer-events-none disabled:opacity-60">
             {t('generate')}
           </Button>
         </fieldset>
@@ -154,10 +169,14 @@ export function AiPatternPanel({ onStamp }: Props) {
           motif={shownMotif.motif}
           heading={resultHeading}
           onUseAsStamp={useAsStamp}
-          onTryAgain={() => {
-            setPrompt(shown.prompt);
-            void run(shown.prompt);
-          }}
+          onTryAgain={
+            available
+              ? () => {
+                  setPrompt(shown.prompt);
+                  void run(shown.prompt);
+                }
+              : undefined
+          }
           onDiscard={discard}
         />
       )}

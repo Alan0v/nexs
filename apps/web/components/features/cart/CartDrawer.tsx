@@ -2,7 +2,7 @@
 
 import { useMemo } from 'react';
 import { useTranslations } from 'next-intl';
-import { Cart, DomainError, type CartLine } from '@nexs/core';
+import { Cart, MAX_LINE_QUANTITY, Money, type CartLine } from '@nexs/core';
 import { Spot } from '@/components/brand/Spot';
 import { CloseIcon } from '@/components/ui/icons';
 import { ButtonLink } from '@/components/ui/Button';
@@ -18,12 +18,13 @@ import { useUiStore } from '@/lib/stores/ui-store';
 
 function CartLineItem({ line }: { line: CartLine }) {
   const t = useTranslations('cart');
-  const { productById, yarnById, currency } = useShop();
+  const reason = useTranslations('checkout.unavailable.reason');
+  const { allProductById, yarnById, currency } = useShop();
   const { text, locale } = useShopText();
   const sizeLabel = useSizeLabel();
   const setQuantity = useCartStore((s) => s.setQuantity);
   const remove = useCartStore((s) => s.remove);
-  const product = productById.get(line.productId);
+  const product = allProductById.get(line.productId);
   const key = Cart.keyOf(line);
 
   // A saved bag can hold a piece the shop no longer sells. Keep the row so it can be removed.
@@ -43,7 +44,8 @@ function CartLineItem({ line }: { line: CartLine }) {
   }
 
   const yarn = yarnById.get(product.data.colorways.find((c) => c.id === line.colorwayId)?.yarnId ?? '');
-  const total = product.priceIn(currency)?.multiply(line.quantity).format(locale) ?? '';
+  const linePrice = product.priceIn(currency);
+  const total = linePrice ? linePrice.multiply(line.quantity).format(locale) : reason('price_missing');
 
   return (
     <li className="grid grid-cols-[84px_minmax(0,1fr)_auto] items-center gap-3.5 border-b border-dashed border-line py-3.5">
@@ -71,8 +73,9 @@ function CartLineItem({ line }: { line: CartLine }) {
           <button
             type="button"
             aria-label={t('increase')}
+            disabled={line.quantity >= MAX_LINE_QUANTITY}
             onClick={() => setQuantity(key, line.quantity + 1)}
-            className="size-[30px] rounded-full border-0 bg-transparent"
+            className="size-[30px] rounded-full border-0 bg-transparent disabled:opacity-40"
           >
             +
           </button>
@@ -97,18 +100,28 @@ export function CartDrawer() {
   const t = useTranslations();
   const open = useUiStore((s) => s.cartOpen);
   const setOpen = useUiStore((s) => s.setCartOpen);
-  const { productById, currency } = useShop();
+  const { allProductById, currency } = useShop();
   const { locale } = useShopText();
   const { cart } = useBag();
 
-  const subtotal = useMemo(() => {
-    try {
-      return cart.subtotal(productById, currency).format(locale);
-    } catch (error) {
-      if (error instanceof DomainError) return '';
-      throw error;
+  const { subtotal, hasUnavailable } = useMemo(() => {
+    let sum = Money.zero(currency);
+    let priced = 0;
+    let missing = false;
+    for (const line of cart.lines) {
+      const price = allProductById.get(line.productId)?.priceIn(currency);
+      if (!price) {
+        missing = true;
+        continue;
+      }
+      sum = sum.add(price.multiply(line.quantity));
+      priced += 1;
     }
-  }, [cart, productById, currency, locale]);
+    return {
+      subtotal: priced > 0 ? sum.format(locale) : '—',
+      hasUnavailable: missing,
+    };
+  }, [cart, allProductById, currency, locale]);
 
   return (
     <Drawer
@@ -154,7 +167,7 @@ export function CartDrawer() {
                 {subtotal}
               </span>
             </div>
-            <p className="text-[.85rem] text-muted">{t('cart.note')}</p>
+            <p className="text-[.85rem] text-muted">{hasUnavailable ? t('checkout.unavailable.title') : t('cart.note')}</p>
             <ButtonLink variant="primary" wide href="/checkout" onClick={() => setOpen(false)}>
               {t('cart.checkout')}
             </ButtonLink>

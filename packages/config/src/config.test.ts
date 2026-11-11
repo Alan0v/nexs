@@ -40,7 +40,10 @@ describe('@nexs/config', () => {
   });
 
   it('exposes flags and brand', () => {
-    expect(featureFlags).toEqual({ aiPatternDesigner: false, accounts: true });
+    expect(featureFlags).toEqual({ aiPatternDesigner: false, accounts: false });
     expect(brand.name).toBe('Nexş');
+    expect(brand.url).toBe('https://nexs.studio');
+    expect(brand.location).toBe('Batman, Türkiye');
+    expect(brand.contact.email).toBe('dev@nexs.studio');
   });
 });

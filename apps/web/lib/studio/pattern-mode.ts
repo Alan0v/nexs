@@ -1,5 +1,7 @@
 /**
- * How the studio offers the AI pattern designer, decided on the server: not at all, through
- * the shopper's own AI chat (copy a prompt, paste the reply), or through the shop's Claude API.
+ * How the studio shows the AI pattern designer, decided on the server:
+ * - `api`: live Claude API (or the e2e test fake) is ready to generate patterns.
+ * - `unavailable`: shown in the studio with a warning while no Claude API key is configured.
+ * - `off`: hidden completely.
  */
-export type PatternMode = 'off' | 'external' | 'api';
+export type PatternMode = 'unavailable' | 'api' | 'off';

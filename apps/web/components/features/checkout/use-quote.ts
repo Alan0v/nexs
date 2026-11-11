@@ -6,16 +6,17 @@ import { quoteAction } from '@/lib/server/checkout-actions';
 type Result = { key: string; quote: CheckoutQuote | null };
 
 export type QuoteState = {
-  /** The latest price that came back. Kept while a newer one loads, so the summary does not flash empty. */
+  /** The latest price that came back for the active region, or null on region switch / error. */
   quote: CheckoutQuote | null;
   status: 'loading' | 'ready' | 'error';
   retry: () => void;
+  refresh: () => void;
 };
 
 /**
  * The server's price for the bag in a region. It is asked again whenever the bag or region changes;
- * an answer for an older bag or region is dropped. An empty bag has nothing to price, so the last
- * quote is left alone (the page is about to show the empty state).
+ * an answer for an older bag or region is dropped, and stale quotes from a previous region or a
+ * failed fetch are never shown alongside the current form or error state.
  */
 export function useQuote(cart: CartData, regionId: RegionId): QuoteState {
   const [attempt, setAttempt] = useState(0);
@@ -39,6 +40,8 @@ export function useQuote(cart: CartData, regionId: RegionId): QuoteState {
   }, [cart, regionId, key, empty]);
 
   const retry = useCallback(() => setAttempt((n) => n + 1), []);
-  const status = result?.key !== key ? 'loading' : result.quote ? 'ready' : 'error';
-  return { quote: latest, status, retry };
+  const status = empty ? 'ready' : result?.key !== key ? 'loading' : result.quote ? 'ready' : 'error';
+  const sameRegionLatest = latest?.regionId === regionId ? latest : null;
+  const quote = status === 'error' ? null : result?.key === key ? result.quote : sameRegionLatest;
+  return { quote, status, retry, refresh: retry };
 }

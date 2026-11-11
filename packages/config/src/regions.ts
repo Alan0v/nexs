@@ -30,7 +30,7 @@ export const regions: readonly RegionConfig[] = z.array(regionSchema).parse([
   { id: 'international', name: 'International', currency: 'USD', flatRate: 25, deliveryDays: { min: 7, max: 14 } },
 ]);
 
-/** PLACEHOLDER: days to crochet a piece to order, until the makers confirm their real times. */
+/** Standard made-to-order production window (7–14 days / 1–2 weeks), aligned with delivery page copy. */
 export const MAKE_DAYS = { min: 7, max: 14 } as const;
 
 export function getRegion(id: RegionId): RegionConfig {
