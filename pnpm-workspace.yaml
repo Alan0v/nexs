@@ -23,3 +23,9 @@ minimumReleaseAgeExclude:
   - firebase@13.2.0
   - next@16.4.4
   - vitest@5.1.0
+
+overrides:
+  fast-xml-parser@<=5.11.2: ^5.12.0
+  glob@>=9.0.0 <=14.0.1: ^14.0.2
+  minimatch@>=7.0.0 <11.0.1: ^11.0.1
+  next@>=16.3.0 <=16.4.4: ^16.4.5
