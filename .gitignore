@@ -28,5 +28,9 @@ assets/videos
 
 # Private planning and design material (kept local only)
 PLAN.md
-.claude/
 docs/design/
+
+# Claude Code: share settings.json and CLAUDE.md, keep personal files local
+.claude/*
+!.claude/settings.json
+CLAUDE.local.md
