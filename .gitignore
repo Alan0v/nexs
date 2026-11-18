@@ -25,3 +25,8 @@ assets/videos
 *service-account*.json
 *.pem
 *.key
+
+# Private planning and design material (kept local only)
+PLAN.md
+.claude/
+docs/design/
